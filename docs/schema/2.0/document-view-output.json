@@ -120,11 +120,11 @@
         "depth": {
           "type": "integer",
           "minimum": 1,
-          "description": "RFC-043 [R11]. The effective nesting depth of this record in an arranged section, in sequence, so a consumer can rebuild the outline from the flat list. Present only when above 0; absent for depth 0 and for every flat arrangement."
+          "description": "RFC-043 [R11]. The effective nesting depth of this record in an arranged section, in sequence, so a consumer can rebuild the outline from the flat list. Present only when above 0; absent for depth 0 and for every flat arrangement. Also the effective depth of a section-container entry under an RFC-057 expansion, after its promoting removals."
         },
         "recordHeading": {
           "type": "string",
-          "description": "Value of the titleFieldId field, if the section declares one and the record has it."
+          "description": "The record's per-record heading by RFC-020 [N+1]/[N+37]: the section's titleFieldId value where it resolves in the record's type, otherwise the type's identity field (RFC-057 widens this description to every record, expanded targets included)."
         },
         "preamble": {
           "type": "string",
@@ -147,7 +147,7 @@
           "items": {
             "$ref": "#/$defs/ProjectedRelationRow"
           },
-          "description": "RFC-027 [I-027-8]. Present only when the section declares relationsPresentation and this record has surviving link rows; rows in display order. Omitted when no edges survive selection."
+          "description": "RFC-027 [I-027-8]. Present only when the section declares relationsPresentation and this record has surviving link rows; rows in display order. Omitted when no edges survive selection. An RFC-057 expanding entry's Tier 2 targets rendered in full are emitted in `expanded` instead; its label fallbacks (cycle, depth budget) and Tier 0 targets remain rows here ([R14])."
         },
         "properties": {
           "type": "array",
@@ -155,6 +155,13 @@
             "$ref": "#/$defs/ProjectedPropertyRow"
           },
           "description": "RFC-041 [R8]. Present only when the section's render view declares at least one RecordPropertyView row and this record has at least one surviving (non-omitted, [R4]) row; rows in ascending View.fieldViews[].order. Omitted when no property row survives selection."
+        },
+        "expanded": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ProjectedExpansion"
+          },
+          "description": "RFC-057 Change E, [R14]. One item per expanding relationsPresentation entry and direction with at least one target rendered in full, in include[] order, forward before inverse."
         }
       }
     },
@@ -243,6 +250,58 @@
         "displayLabel": {
           "type": "string",
           "description": "Resolved per RFC-027 Change C rule 5 (effective identityFieldId → section titleFieldId → instanceId)."
+        }
+      }
+    },
+    "ProjectedExpansion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relationType",
+        "direction",
+        "label",
+        "targets"
+      ],
+      "description": "RFC-057 Change E. The targets one expanding relationsPresentation entry renders in place, in one direction.",
+      "properties": {
+        "relationType": {
+          "type": "string",
+          "description": "The entry's relation type key."
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "forward",
+            "inverse"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "description": "The entry's row label (RFC-027 Change B ladder), or the empty string when the author suppressed the lead line."
+        },
+        "targets": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Tier 2 targets rendered in full, in RFC-027 [I-027-5] order.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "record"
+            ],
+            "properties": {
+              "record": {
+                "$ref": "#/$defs/ProjectedRecord"
+              },
+              "entries": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/ProjectedRecord"
+                },
+                "description": "RFC-057 [R6]. The Tier 2 entries of the container anchored on the target, when expand.container is true and exactly one container is anchored on it; each carries its effective depth. A cycle-hit entry carries its identifiers, recordHeading and depth with empty fields and orderedFieldKeys, and no expanded ([R11]). Omitted when no such container."
+              }
+            }
+          }
         }
       }
     }

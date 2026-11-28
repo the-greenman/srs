@@ -260,6 +260,43 @@
         "inverseLabel": {
           "type": "string",
           "description": "Row-label override for edges where the member is the target. Default ladder: humanized declared inverseType query label (RFC-005), then forward label + ' (incoming)' (RFC-027 Change B)."
+        },
+        "expand": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "RFC-057. When present, render each related instance this entry selects in place, beneath the member, instead of as a label in this entry's row (RFC-057 Change A, [R2]). Absent: the entry renders as an RFC-027 label row.",
+          "properties": {
+            "viewId": {
+              "type": "string",
+              "format": "uuid",
+              "description": "RFC-057 [R4]. View used to render each target. Absent: the section's typeDispatch, then renderViewId, then the baseline. A non-resolving id is a repository-validation warning (expand-view-unresolved) and falls back to the section's resolution at render time."
+            },
+            "container": {
+              "type": "boolean",
+              "default": false,
+              "description": "RFC-057 [R6]. When true, after each target render the entries of the container anchored on it (RFC-043 [R19]) in arranged order, the anchor and filtered-out entries removed by promoting removal. Honoured from dataModelRevision 8."
+            },
+            "typeFilter": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "RFC-057 [R3]. Type keys (namespace/name) that targets and section-container entries must match. Absent or empty: all. The section's own member filters never apply to targets."
+            },
+            "fieldFilters": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/FieldFilter"
+              },
+              "description": "RFC-057 [R3]. RFC-056 field filters, all of which must hold, applied to targets and section-container entries. A Tier 0 note never matches a non-empty list."
+            },
+            "depth": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "description": "RFC-057 Change C, [R10]. Expansion budget: each target's budget is min(inherited budget, depth) - 1; unlimited at a section member."
+            }
+          }
         }
       }
     },
