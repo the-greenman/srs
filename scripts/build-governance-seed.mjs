@@ -68,7 +68,7 @@ const STAMP_TIME = '2026-01-01T00:00:00Z';
 // the current data-model generation (docs/schema/2.0/manifest.json's
 // dataModelRevision description) so the seed doesn't ship pre-declared as an
 // older, narrower generation than the shapes it actually contains.
-const SEED_DATA_MODEL_REVISION = 11;
+const SEED_DATA_MODEL_REVISION = 12;
 
 // SRS_BIN wins if set (this script's own long-standing override); SRS_CLI_PATH is the shared
 // pinned-CLI convention (scripts/lib/pinned-srs.mjs, fetch-pinned-srs.mjs) so a caller that already
