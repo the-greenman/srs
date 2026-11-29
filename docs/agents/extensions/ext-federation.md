@@ -2,7 +2,7 @@
 
 > Status: Dormant (removed under rfc-decision-4f1e12e5, 2026-08-22): the 2026-08-21 usage attestation found zero registries, events, or cross-repository relations in the corpus; the mechanism was specu…
 
-Specification: SRS 2.0-draft, data model revision 11. Part of the [SRS specification index](/llms.txt). Up: [Extensions](/agents/extensions.md).
+Specification: SRS 2.0-draft, data model revision 12. Part of the [SRS specification index](/llms.txt). Up: [Extensions](/agents/extensions.md).
 
 **Status: Dormant** (removed under `rfc-decision-4f1e12e5`, 2026-08-22): the 2026-08-21 usage attestation found zero registries, events, or cross-repository relations in the corpus; the mechanism was speculative and never exercised.
 

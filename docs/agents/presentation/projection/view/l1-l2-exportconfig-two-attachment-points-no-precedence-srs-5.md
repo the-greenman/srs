@@ -2,7 +2,7 @@
 
 > There is no property either attachment "wins": Composition.exportConfig.format is the only format that applies in section rendering because it is the only one describing that concern; a dispatched Vi…
 
-Specification: SRS 2.0-draft, data model revision 11. Part of the [SRS specification index](/llms.txt). Up: [View](/agents/presentation/projection/view.md).
+Specification: SRS 2.0-draft, data model revision 12. Part of the [SRS specification index](/llms.txt). Up: [View](/agents/presentation/projection/view.md).
 
 `ExportConfig` (ext:views-l1) is one shared shape attached at two points: `View.exportConfig` and `Composition.exportConfig`. Each attachment governs its own render context; neither overrides the other, because they never describe the same concern:
 

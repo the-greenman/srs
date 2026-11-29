@@ -2,7 +2,7 @@
 
 > A SourceDocument records one piece of raw material a Record refers to but does not itself carry: a documentId, a contentPath, and a .meta.json sidecar with its provenance (title, media type, checksum…
 
-Specification: SRS 2.0-draft, data model revision 11. Part of the [SRS specification index](/llms.txt). Up: [Repository](/agents/distribution/repository.md).
+Specification: SRS 2.0-draft, data model revision 12. Part of the [SRS specification index](/llms.txt). Up: [Repository](/agents/distribution/repository.md).
 
 A `SourceDocument` records one piece of raw material a Record refers to but does not itself carry: a `documentId`, a `contentPath`, and a `.meta.json` sidecar with its provenance (title, media type, checksum) and where in a Tier 2 Record's content it was used, via a `SourceAnchor`. It lives under `sourceDocumentsPath` (default `source-documents/`); the sidecar sits in the same directory as its content file, and `contentPath` may name a subdirectory beneath that root but never escape it.
 

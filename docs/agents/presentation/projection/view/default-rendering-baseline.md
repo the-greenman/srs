@@ -2,7 +2,7 @@
 
 > When DocumentSection.renderViewId is absent, implementations MUST render each instance using the following baseline.
 
-Specification: SRS 2.0-draft, data model revision 11. Part of the [SRS specification index](/llms.txt). Up: [View](/agents/presentation/projection/view.md).
+Specification: SRS 2.0-draft, data model revision 12. Part of the [SRS specification index](/llms.txt). Up: [View](/agents/presentation/projection/view.md).
 
 When `DocumentSection.renderViewId` is absent, implementations MUST render each instance using the following baseline. No L1 View influences this path.
 

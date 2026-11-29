@@ -2,7 +2,7 @@
 
 > SRS repositories may evolve over time.
 
-Specification: SRS 2.0-draft, data model revision 11. Part of the [SRS specification index](/llms.txt). Up: [Repository](/agents/distribution/repository.md).
+Specification: SRS 2.0-draft, data model revision 12. Part of the [SRS specification index](/llms.txt). Up: [Repository](/agents/distribution/repository.md).
 
 SRS repositories may evolve over time. Mutation policy is tiered:
 

@@ -2,7 +2,7 @@
 
 > A composite-range Field that resolves to no renderer — unbound per [CR-036-6], or fallen back per
 
-Specification: SRS 2.0-draft, data model revision 11. Part of the [SRS specification index](/llms.txt). Up: [View](/agents/presentation/projection/view.md).
+Specification: SRS 2.0-draft, data model revision 12. Part of the [SRS specification index](/llms.txt). Up: [View](/agents/presentation/projection/view.md).
 
 A composite-range Field that resolves to no renderer — unbound per [CR-036-6], or fallen back per
 [CR-036-7] or [CR-036-9] — is rendered by the **composite baseline**: a heading when a label resolves

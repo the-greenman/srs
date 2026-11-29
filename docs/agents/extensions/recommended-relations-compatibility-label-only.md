@@ -2,7 +2,7 @@
 
 > Historically, a recommended (not required) set of seven canonical relation types for a repository to declare.
 
-Specification: SRS 2.0-draft, data model revision 11. Part of the [SRS specification index](/llms.txt). Up: [Extensions](/agents/extensions.md).
+Specification: SRS 2.0-draft, data model revision 12. Part of the [SRS specification index](/llms.txt). Up: [Extensions](/agents/extensions.md).
 
 **Extension ID**: ext:recommended-relations
 

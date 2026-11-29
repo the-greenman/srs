@@ -90,7 +90,13 @@ env:
   # head plus one entry file per member) and the rfc051-container-entries
   # registry migration. A build.545 binary refuses revision-11 data, so the
   # corpus migration and this bump land together (srs#949).
-  SRS_RUST_CLI_TAG: v0.1.0-build.680
+  # `v0.1.0-build.705` (srs-rust 1c2f225) is the first promoted release carrying
+  # srs-rust#1638: dataModelRevision 12 (RFC-006 Revision 9, a lifecycle state
+  # carries id, version and namespace) and the rfc006-lifecycle-state-identity
+  # registry migration. It refuses revision-11 data and build.680 refuses
+  # revision-12 data, so the corpus migration and this bump land together
+  # (srs#1027). Builds 696 to 704 carry the same support but stayed drafts.
+  SRS_RUST_CLI_TAG: v0.1.0-build.705
 
 jobs:
   check-release-drift:

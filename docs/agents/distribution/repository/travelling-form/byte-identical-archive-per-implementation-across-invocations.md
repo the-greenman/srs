@@ -2,7 +2,7 @@
 
 > Given identical repository content, a conformant archive producer MUST produce a byte-for-byte identical .srs file across invocations of the same implementation.
 
-Specification: SRS 2.0-draft, data model revision 11. Part of the [SRS specification index](/llms.txt). Up: [Travelling form](/agents/distribution/repository/travelling-form.md).
+Specification: SRS 2.0-draft, data model revision 12. Part of the [SRS specification index](/llms.txt). Up: [Travelling form](/agents/distribution/repository/travelling-form.md).
 
 **Number**: I-106
 

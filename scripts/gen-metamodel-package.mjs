@@ -680,7 +680,8 @@ const TYPE_SPECS = {
     description: 'A lifecycle state (VocabularyEntry specialization). key is the unified substrate field (was name pre-RFC-006).',
     purpose: 'Describes one state in a TypeLifecycle: its key, labels, and optional relational obligation.',
     assignments: [
-      a('id', false), a('version', false), a('namespace', false),
+      // RFC-006 Revision 9 [S1] (srs#1027, dataModelRevision 12): the full substrate identity is required.
+      a('id', true), a('version', true), a('namespace', true),
       a('key', true, undefined, 'Machine-readable state key. Unified substrate field (was name).'),
       a('label', false), a('description', false), a('aliases', false),
       a('is_initial', false, 'Is Initial'), a('is_final', false, 'Is Final'),
@@ -1359,7 +1360,7 @@ function packageIndex() {
     // migration #2 (toRevision 2); this train's definition-layer removals under reject-unknown
     // (defaultValue both sites, deprecatedAt) and additions (FieldAssignment.description,
     // Type.lineage/provenance) are migration #3, stamped once here at Unit 1 landing.
-    dataModelRevision: 11,
+    dataModelRevision: 12,
     description: 'The self-hosted SRS meta-model (RFC-033/RFC-040): Field, Type, FieldAssignment, and value-objects expressed as SRS Type definitions. Frozen-seed source for docs/schema/2.0/{field,type}.json.',
     fields: FIELD_SPECS.map(([, name]) => `fields/${name}.json`),
     id: PACKAGE_ID,

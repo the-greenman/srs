@@ -9,17 +9,17 @@
     {
       "fieldId": "4b000001-0000-4000-a000-000000000001",
       "order": 0,
-      "required": false
+      "required": true
     },
     {
       "fieldId": "4b000004-0000-4000-a000-000000000004",
       "order": 1,
-      "required": false
+      "required": true
     },
     {
       "fieldId": "4b000002-0000-4000-a000-000000000002",
       "order": 2,
-      "required": false
+      "required": true
     },
     {
       "fieldId": "4b000039-0000-4000-a000-000000000039",

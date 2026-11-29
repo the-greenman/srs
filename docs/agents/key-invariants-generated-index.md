@@ -2,7 +2,7 @@
 
 > Generated index — not normative prose in its own right.
 
-Specification: SRS 2.0-draft, data model revision 11. Part of the [SRS specification index](/llms.txt). Read first: [Reading this specification](/agents/reading-this-specification.md), [Governance](/agents/governance.md).
+Specification: SRS 2.0-draft, data model revision 12. Part of the [SRS specification index](/llms.txt). Read first: [Reading this specification](/agents/reading-this-specification.md), [Governance](/agents/governance.md).
 
 *Generated index — not normative prose in its own right. Every invariant's authoritative text is the copy rendered earlier, under the concept heading named below.*
 

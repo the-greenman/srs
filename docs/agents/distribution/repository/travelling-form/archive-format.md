@@ -2,7 +2,7 @@
 
 > An archive is a self-contained, shareable snapshot of a live repository.
 
-Specification: SRS 2.0-draft, data model revision 11. Part of the [SRS specification index](/llms.txt). Up: [Travelling form](/agents/distribution/repository/travelling-form.md).
+Specification: SRS 2.0-draft, data model revision 12. Part of the [SRS specification index](/llms.txt). Up: [Travelling form](/agents/distribution/repository/travelling-form.md).
 
 An archive is a self-contained, shareable snapshot of a live repository.
 

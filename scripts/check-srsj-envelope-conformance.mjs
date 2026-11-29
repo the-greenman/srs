@@ -36,10 +36,10 @@ const SCHEMA_PATH = join(HERE, "..", "docs/schema/2.0/srsj-envelope.json");
 // .srsj membership rule does not apply to it" — the one named, permanent exclusion from this check.
 const EXCLUDED = new Set([join(REPO, "packages/com.semanticops.core/1.0.0/core-bundle.srspkg")]);
 
-// RFC-052 Change C (srs#948) and RFC-051 (srs#949), owner seed ruling 2026-10-23: a published
-// com.mudemocracy.governance seed below the current dataModelRevision (11) is immutable history. It is
-// never rewritten and opens through the loader's in-memory migration, so it is not held to this
-// revision's envelope schema. Pinned to the exact six published files by path AND sha256 (srs#957
+// RFC-052 Change C (srs#948), RFC-051 (srs#949) and RFC-006 Revision 9 (srs#1027), owner seed ruling
+// 2026-10-23: a published com.mudemocracy.governance seed below the current dataModelRevision (12) is
+// immutable history. It is never rewritten and opens through the loader's in-memory migration, so it
+// is not held to this revision's envelope schema. Pinned to the exact seven published files by path AND sha256 (srs#957
 // review N3): any other file, or one of these paths with different bytes, is checked like everything
 // else. Never the CURRENT version.
 const PUBLISHED_HISTORY = new Map([
@@ -49,6 +49,7 @@ const PUBLISHED_HISTORY = new Map([
   ["packages/com.mudemocracy.governance/1.2.1/seed/empty-governance-document.srsj", "4640a7251a35cda4efcd9db51ad16f2502b41b48ef3fb237bfcd60aa5cff6193"],
   ["packages/com.mudemocracy.governance/1.2.2/seed/empty-governance-document.srsj", "4f5578b7bc41f08f6cebb15866d853515182f719a5ac11f8b96c790a1fad663a"],
   ["packages/com.mudemocracy.governance/1.2.3/seed/empty-governance-document.srsj", "e75705ce69a2664a55698b5454bb9a7ca1e8d8e8f29756cb51ddc8995044bfaa"],
+  ["packages/com.mudemocracy.governance/1.2.4/seed/empty-governance-document.srsj", "69dc1173c73a084477b595fabfd3a91092e26250823ecc308b169ba02e8d85b0"],
 ]);
 const CURRENT_GOVERNANCE = latestGovernanceVersion(REPO);
 const isPublishedHistory = (rel, text) =>
@@ -124,7 +125,7 @@ for (const path of targets) {
 }
 
 console.log(`\nchecked ${targets.length - historical.length} genuine .srsj envelope instance(s) against srsj-envelope.json`);
-console.log(`exempt (published governance seed history below revision 11, RFC-052 Change C / RFC-051): ${historical.join(", ") || "none"}`);
+console.log(`exempt (published governance seed history below revision 12, RFC-052 Change C / RFC-051 / RFC-006 Revision 9): ${historical.join(", ") || "none"}`);
 console.log(`excluded (bare package-bundle, no envelope): ${[...EXCLUDED].map((p) => p.slice(REPO.length + 1)).join(", ") || "none"}`);
 
 if (fail) {

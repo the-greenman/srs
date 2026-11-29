@@ -2699,6 +2699,56 @@ async function srsjEnvelopeExemptionCases(root) {
   });
 }
 
+// ---- srs#1027 — validate-package.mjs: the frozen-lifecycle exemption is pinned by path AND sha256 --
+async function frozenLifecycleExemptionCases(root) {
+  console.log("srs#1027 — validate-package.mjs: published-history lifecycle exemption is pinned, not a pattern");
+  await cp(join(REPO, "docs/schema/2.0"), join(root, "docs/schema/2.0"), { recursive: true });
+  const LIFECYCLE = "lifecycles/governance-lifecycle-3c504040.json";
+  const published = join(REPO, "packages/com.mudemocracy.governance/1.2.4/package", LIFECYCLE);
+  const manifest = (version) => ({
+    $schema: "https://srs.semanticops.com/schema/2.0/package-manifest.json",
+    id: "00000000-0000-4000-8000-0000000a1027",
+    namespace: "com.example.fixture",
+    name: "fixture",
+    version,
+    title: "Fixture",
+    description: "fixture package",
+    status: "draft",
+    fields: [],
+    types: [],
+    lifecycles: [LIFECYCLE],
+    createdAt: "2026-11-29T00:00:00Z",
+  });
+  const pkg = (version) => join(root, "packages/com.mudemocracy.governance", version, "package");
+  const run = (version) => runScript("validate-package.mjs", `../packages/com.mudemocracy.governance/${version}/package`, root);
+
+  // Baseline: the published bytes at a frozen path are exempt. Without this the cases below could
+  // not tell a pinned exemption from a check that rejects every pre-revision-12 lifecycle.
+  await writeJson(join(pkg("1.2.4"), "package.json"), manifest("1.2.4"));
+  await cp(published, join(pkg("1.2.4"), LIFECYCLE));
+  expect("exempts the published lifecycle bytes at a frozen path", run("1.2.4"), {
+    exit: 0,
+    contains: ["exempt (published history below revision 12", "✓ Package is valid"],
+  });
+
+  // The frozen PATH with other bytes: a state without version and namespace is validated and fails.
+  const edited = JSON.parse(await readFile(published, "utf8"));
+  edited.states[0].label = "Edited after publication";
+  await writeJson(join(pkg("1.2.4"), LIFECYCLE), edited);
+  expect("checks a frozen path whose bytes are not the published file", run("1.2.4"), {
+    exit: 1,
+    contains: ["$.states[0] is missing required property version", "✗ Package validation failed"],
+  });
+
+  // The published bytes at any other path, here a later version: never exempt.
+  await writeJson(join(pkg("1.2.5"), "package.json"), manifest("1.2.5"));
+  await cp(published, join(pkg("1.2.5"), LIFECYCLE));
+  expect("checks the published bytes under a version that is not frozen history", run("1.2.5"), {
+    exit: 1,
+    contains: ["$.states[0] is missing required property namespace", "✗ Package validation failed"],
+  });
+}
+
 // ---- srs#716 — check-pr-classification.mjs: the PR body's Mode/Cell/Door line resolves ----------
 // ---- against the closed vocabularies it claims, and against a gate:auto-merge label -------------
 async function prClassificationCases(root) {
@@ -2785,6 +2835,7 @@ try {
   await compositionContainerLiteralCases(join(root, "composition-container-literal"));
   await partContainerMembershipCases(join(root, "part-container-membership"));
   await srsjEnvelopeExemptionCases(join(root, "srsj-envelope-exemption"));
+  await frozenLifecycleExemptionCases(join(root, "frozen-lifecycle-exemption"));
   await prClassificationCases(join(root, "pr-classification"));
 } finally {
   await rm(root, { recursive: true, force: true });

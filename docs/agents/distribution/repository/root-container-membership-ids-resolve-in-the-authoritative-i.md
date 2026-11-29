@@ -2,7 +2,7 @@
 
 > Every entry instanceId in the root container's memberInstanceIds MUST resolve to a member of the repository's authoritative instance set ([R2]); rootInstanceIds is removed ([R4]).
 
-Specification: SRS 2.0-draft, data model revision 11. Part of the [SRS specification index](/llms.txt). Up: [Repository](/agents/distribution/repository.md).
+Specification: SRS 2.0-draft, data model revision 12. Part of the [SRS specification index](/llms.txt). Up: [Repository](/agents/distribution/repository.md).
 
 **Number**: I-80
 

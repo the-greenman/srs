@@ -1,6 +1,6 @@
 # SRS specification
 
-> The normative specification of SRS (Semantic Record System), SRS 2.0-draft, data model revision 11, one page per concept, each under 30,000 characters. Generated from the records of the specification repository; the records, not these pages, are authoritative.
+> The normative specification of SRS (Semantic Record System), SRS 2.0-draft, data model revision 12, one page per concept, each under 30,000 characters. Generated from the records of the specification repository; the records, not these pages, are authoritative.
 
 ## Get running
 

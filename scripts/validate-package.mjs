@@ -23,6 +23,7 @@
  *   node scripts/validate-package.mjs package/spec-authoring-core
  *   node scripts/validate-package.mjs package/spec-authoring-core /path/to/root   # tests only
  */
+import { createHash } from 'crypto';
 import { access, readdir, readFile } from 'fs/promises';
 import { dirname, join, resolve } from 'path';
 import { fileURLToPath } from 'url';
@@ -40,6 +41,29 @@ const ROOT = process.argv[3]
 const SCHEMA_DIR = join(ROOT, 'docs/schema/2.0');
 const SRS_REPO = join(ROOT, 'srs');
 const packageDir = process.argv[2] ?? 'package/spec-authoring-core';
+
+// RFC-006 Revision 9 (srs#1027), owner seed ruling 2026-10-23 ("a new revision republishes the current
+// package at that revision; older versions stay frozen"): the lifecycle file of a
+// com.mudemocracy.governance version published below dataModelRevision 12 carries states without
+// `version` and `namespace`, so it cannot satisfy the revision-12 lifecycle.json. It is immutable
+// history: never rewritten, and filled by the loader's in-memory migration when opened. Pinned to the
+// exact seven published files by path AND sha256, the rule check-srsj-envelope-conformance.mjs follows
+// for the seeds (srs#957 review N3): any other file, or one of these paths with different bytes, is
+// validated like everything else. Never the current version, which is published at revision 12.
+const FROZEN_LIFECYCLE_SHA256 = '06ed98555a772464f73681cc5812cfa509bcac350395243978bfd0164a33b693';
+const FROZEN_BELOW_REVISION_12 = new Map(
+  ['1.0.0', '1.1.0', '1.2.0', '1.2.1', '1.2.2', '1.2.3', '1.2.4'].map((version) => [
+    `packages/com.mudemocracy.governance/${version}/package/lifecycles/governance-lifecycle-3c504040.json`,
+    FROZEN_LIFECYCLE_SHA256,
+  ]),
+);
+
+async function isFrozenHistory(fullPath) {
+  const expected = FROZEN_BELOW_REVISION_12.get(rel(fullPath));
+  if (!expected) return false;
+  const bytes = await readFile(fullPath).catch(() => null);
+  return bytes !== null && createHash('sha256').update(bytes).digest('hex') === expected;
+}
 
 const errors = [];
 const warnings = [];
@@ -268,6 +292,10 @@ async function main() {
     if (!schema) continue;
     for (const relativePath of entries) {
       const fullPath = join(dirPath, relativePath);
+      if (await isFrozenHistory(fullPath)) {
+        console.log(`    exempt (published history below revision 12, pinned by path and sha256): ${rel(fullPath)}`);
+        continue;
+      }
       const definition = await loadJson(fullPath);
       if (!definition) continue;
       pushSchemaErrors(rel(fullPath), validateJsonSchema(definition, schema));

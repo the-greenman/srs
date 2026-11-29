@@ -2,7 +2,7 @@
 
 > A .srsj file is a pretty-printed UTF-8 JSON object with the following top-level structure:
 
-Specification: SRS 2.0-draft, data model revision 11. Part of the [SRS specification index](/llms.txt). Up: [Travelling form](/agents/distribution/repository/travelling-form.md).
+Specification: SRS 2.0-draft, data model revision 12. Part of the [SRS specification index](/llms.txt). Up: [Travelling form](/agents/distribution/repository/travelling-form.md).
 
 A `.srsj` file is a pretty-printed UTF-8 JSON object with the following top-level structure:
 

@@ -2,7 +2,7 @@
 
 > The emitted form of a field row in a rendered Composition, and on RFC-036 Change C's
 
-Specification: SRS 2.0-draft, data model revision 11. Part of the [SRS specification index](/llms.txt). Up: [Presentation shapes (reference)](/agents/presentation/presentation-shapes-reference.md).
+Specification: SRS 2.0-draft, data model revision 12. Part of the [SRS specification index](/llms.txt). Up: [Presentation shapes (reference)](/agents/presentation/presentation-shapes-reference.md).
 
 The emitted form of a field row in a rendered `Composition`, and on RFC-036 Change C's
 composite baseline where that baseline emits an individual field row. These forms are the content

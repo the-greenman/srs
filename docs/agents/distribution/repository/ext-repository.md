@@ -2,7 +2,7 @@
 
 > Defines the SRS Live Repository Format: a normative directory layout, manifest, and file conventions for SRS content stored on a filesystem.
 
-Specification: SRS 2.0-draft, data model revision 11. Part of the [SRS specification index](/llms.txt). Up: [Repository](/agents/distribution/repository.md).
+Specification: SRS 2.0-draft, data model revision 12. Part of the [SRS specification index](/llms.txt). Up: [Repository](/agents/distribution/repository.md).
 
 **Required for**: any implementation that stores SRS content as files, produces sharable SRS archives, or supports interoperable export and import.
 
