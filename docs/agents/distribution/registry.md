@@ -2,7 +2,7 @@
 
 > One catalog of entries by kind, each mapping an identity to a locator: published definition packages (package) and the repositories an implementation may reach (repository), RFC-049.
 
-Specification: SRS 2.0-draft, data model revision 11. Part of the [SRS specification index](/llms.txt). Up: [Distribution](/agents/distribution.md).
+Specification: SRS 2.0-draft, data model revision 12. Part of the [SRS specification index](/llms.txt). Up: [Distribution](/agents/distribution.md).
 
 One catalog of entries by kind, each mapping an identity to a locator: published definition packages (`package`) and the repositories an implementation may reach (`repository`), RFC-049. For resolving an Address, the operator who loads a registry vouches for its entries, and an implementation uses one registry; for discovery, a consumer may index several catalogs.
 

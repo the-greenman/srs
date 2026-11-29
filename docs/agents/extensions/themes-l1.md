@@ -2,7 +2,7 @@
 
 > A visual presentation layer for Composition: brand identity, typography, stylesheets, cover pages, and element wrapping attached to a rendered document without altering its semantic structure.
 
-Specification: SRS 2.0-draft, data model revision 11. Part of the [SRS specification index](/llms.txt). Up: [Extensions](/agents/extensions.md).
+Specification: SRS 2.0-draft, data model revision 12. Part of the [SRS specification index](/llms.txt). Up: [Extensions](/agents/extensions.md).
 
 **Extension ID**: ext:themes-l1
 

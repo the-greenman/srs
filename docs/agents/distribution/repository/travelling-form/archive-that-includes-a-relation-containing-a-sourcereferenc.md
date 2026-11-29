@@ -2,7 +2,7 @@
 
 > An archive that includes a Relation containing a SourceReference with sourceType: "repository-document" must include that document's sidecar and content file, just as if the reference appeared within…
 
-Specification: SRS 2.0-draft, data model revision 11. Part of the [SRS specification index](/llms.txt). Up: [Travelling form](/agents/distribution/repository/travelling-form.md).
+Specification: SRS 2.0-draft, data model revision 12. Part of the [SRS specification index](/llms.txt). Up: [Travelling form](/agents/distribution/repository/travelling-form.md).
 
 **Number**: 51
 

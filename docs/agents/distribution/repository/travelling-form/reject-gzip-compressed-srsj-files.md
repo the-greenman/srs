@@ -2,7 +2,7 @@
 
 > A conformant implementation MUST reject a gzip-compressed file presented as a .srsj JSON Store.
 
-Specification: SRS 2.0-draft, data model revision 11. Part of the [SRS specification index](/llms.txt). Up: [Travelling form](/agents/distribution/repository/travelling-form.md).
+Specification: SRS 2.0-draft, data model revision 12. Part of the [SRS specification index](/llms.txt). Up: [Travelling form](/agents/distribution/repository/travelling-form.md).
 
 **Number**: I-108
 

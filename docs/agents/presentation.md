@@ -2,7 +2,7 @@
 
 > How stored state becomes a document a person reads: projections, Views, and the Composition pipeline.
 
-Specification: SRS 2.0-draft, data model revision 11. Part of the [SRS specification index](/llms.txt). Read first: [Reading this specification](/agents/reading-this-specification.md), [Distribution](/agents/distribution.md).
+Specification: SRS 2.0-draft, data model revision 12. Part of the [SRS specification index](/llms.txt). Read first: [Reading this specification](/agents/reading-this-specification.md), [Distribution](/agents/distribution.md).
 
 Pages under this one:
 

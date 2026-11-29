@@ -2,7 +2,7 @@
 
 > The principle that rendered output is derived from records and never the source of truth for them.
 
-Specification: SRS 2.0-draft, data model revision 11. Part of the [SRS specification index](/llms.txt). Up: [Presentation](/agents/presentation.md).
+Specification: SRS 2.0-draft, data model revision 12. Part of the [SRS specification index](/llms.txt). Up: [Presentation](/agents/presentation.md).
 
 Pages under this one:
 

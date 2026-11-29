@@ -2,7 +2,7 @@
 
 > When manifest.renderedPresentations is present and non-empty, a conformant viewer MUST select as the default presentation the first entry whose isDefault is true.
 
-Specification: SRS 2.0-draft, data model revision 11. Part of the [SRS specification index](/llms.txt). Up: [Projection](/agents/presentation/projection.md).
+Specification: SRS 2.0-draft, data model revision 12. Part of the [SRS specification index](/llms.txt). Up: [Projection](/agents/presentation/projection.md).
 
 **Number**: I-128
 

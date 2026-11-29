@@ -2,7 +2,7 @@
 
 > Declaring two named extensions together activates behavioural requirements that apply only when both are present in the same implementation.
 
-Specification: SRS 2.0-draft, data model revision 11. Part of the [SRS specification index](/llms.txt). Up: [Extensions](/agents/extensions.md).
+Specification: SRS 2.0-draft, data model revision 12. Part of the [SRS specification index](/llms.txt). Up: [Extensions](/agents/extensions.md).
 
 Declaring two named extensions together activates behavioural requirements that apply only when both are present in the same implementation.
 

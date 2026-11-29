@@ -2,7 +2,7 @@
 
 > The Foundation group is required for all conforming implementations.
 
-Specification: SRS 2.0-draft, data model revision 11. Part of the [SRS specification index](/llms.txt). Up: [Foundations](/agents/foundations.md).
+Specification: SRS 2.0-draft, data model revision 12. Part of the [SRS specification index](/llms.txt). Up: [Foundations](/agents/foundations.md).
 
 Pages under this one:
 

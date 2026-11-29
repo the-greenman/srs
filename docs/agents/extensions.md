@@ -2,7 +2,7 @@
 
 > How a repository declares which independently adoptable capability modules it implements, and the behavioural requirements that activate only when two declared extensions are present together.
 
-Specification: SRS 2.0-draft, data model revision 11. Part of the [SRS specification index](/llms.txt). Read first: [Reading this specification](/agents/reading-this-specification.md), [Presentation](/agents/presentation.md).
+Specification: SRS 2.0-draft, data model revision 12. Part of the [SRS specification index](/llms.txt). Read first: [Reading this specification](/agents/reading-this-specification.md), [Presentation](/agents/presentation.md).
 
 Pages under this one:
 

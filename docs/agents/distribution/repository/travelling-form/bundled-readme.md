@@ -2,7 +2,7 @@
 
 > A package bundle and a .srsj archive MAY carry one readme as readme, an object with exactly two required string properties, path and content (RFC-045 [R2]).
 
-Specification: SRS 2.0-draft, data model revision 11. Part of the [SRS specification index](/llms.txt). Up: [Travelling form](/agents/distribution/repository/travelling-form.md).
+Specification: SRS 2.0-draft, data model revision 12. Part of the [SRS specification index](/llms.txt). Up: [Travelling form](/agents/distribution/repository/travelling-form.md).
 
 A package bundle and a `.srsj` archive MAY carry one readme as `readme`, an object with exactly two required string properties, `path` and `content` (RFC-045 [R2]). `path` is the file's actual path within the artifact, relative to the package directory in a bundle and to the repository root in a `.srsj`; `content` is the file's bytes decoded as UTF-8 with no other change, and MUST consist only of Unicode scalar values. A producer MUST NOT set `readme` from a file whose bytes are not valid UTF-8, from a symbolic link, or from a file reached through a symbolic link, and MUST record a `path` that satisfies the path rules below. The spec does not require a readme, name one, or say how a producer chooses it: which file is the readme is a tooling convention.
 

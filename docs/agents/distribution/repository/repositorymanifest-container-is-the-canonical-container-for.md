@@ -2,7 +2,7 @@
 
 > RepositoryManifest.container is the canonical Container for the…: a section of the specification.
 
-Specification: SRS 2.0-draft, data model revision 11. Part of the [SRS specification index](/llms.txt). Up: [Repository](/agents/distribution/repository.md).
+Specification: SRS 2.0-draft, data model revision 12. Part of the [SRS specification index](/llms.txt). Up: [Repository](/agents/distribution/repository.md).
 
 **Number**: 47
 

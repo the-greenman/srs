@@ -2,7 +2,7 @@
 
 > The root Container MUST satisfy the core Container invariants unchanged: Invariant 20 (its containerId is not an instance ID and never appears as an entry instanceId in memberInstanceIds, nor in Rela…
 
-Specification: SRS 2.0-draft, data model revision 11. Part of the [SRS specification index](/llms.txt). Up: [Repository](/agents/distribution/repository.md).
+Specification: SRS 2.0-draft, data model revision 12. Part of the [SRS specification index](/llms.txt). Up: [Repository](/agents/distribution/repository.md).
 
 **Number**: I-79
 

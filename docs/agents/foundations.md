@@ -2,7 +2,7 @@
 
 > The core entity model a repository is built from: Field, Type, Vocabulary and Term, record tiers, Relation, and Container.
 
-Specification: SRS 2.0-draft, data model revision 11. Part of the [SRS specification index](/llms.txt). Read first: [Reading this specification](/agents/reading-this-specification.md).
+Specification: SRS 2.0-draft, data model revision 12. Part of the [SRS specification index](/llms.txt). Read first: [Reading this specification](/agents/reading-this-specification.md).
 
 Pages under this one:
 

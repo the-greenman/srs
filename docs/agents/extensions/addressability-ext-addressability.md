@@ -2,7 +2,7 @@
 
 > The live cursor over the core Address (RFC-049): the current focus of an active process run, AttentionState, stamped onto conversation material as it is produced, so that asking for everything said w…
 
-Specification: SRS 2.0-draft, data model revision 11. Part of the [SRS specification index](/llms.txt). Up: [Extensions](/agents/extensions.md).
+Specification: SRS 2.0-draft, data model revision 12. Part of the [SRS specification index](/llms.txt). Up: [Extensions](/agents/extensions.md).
 
 **Extension ID**: ext:addressability
 

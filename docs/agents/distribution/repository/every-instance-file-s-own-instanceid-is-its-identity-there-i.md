@@ -2,7 +2,7 @@
 
 > Every instance file discovered under a reserved instance root MUST declare an instanceId, and that self-declared value is the instance's identity.
 
-Specification: SRS 2.0-draft, data model revision 11. Part of the [SRS specification index](/llms.txt). Up: [Repository](/agents/distribution/repository.md).
+Specification: SRS 2.0-draft, data model revision 12. Part of the [SRS specification index](/llms.txt). Up: [Repository](/agents/distribution/repository.md).
 
 **Number**: 46
 

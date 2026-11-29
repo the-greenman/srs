@@ -2,7 +2,7 @@
 
 > The closure root is the container identified by spec.id.
 
-Specification: SRS 2.0-draft, data model revision 11. Part of the [SRS specification index](/llms.txt). Up: [Travelling form](/agents/distribution/repository/travelling-form.md).
+Specification: SRS 2.0-draft, data model revision 12. Part of the [SRS specification index](/llms.txt). Up: [Travelling form](/agents/distribution/repository/travelling-form.md).
 
 The closure root is the container identified by `spec.id`. The slice includes (I-151, RFC-034 [R9]): (1) `manifest.rootContainerId` naming the closure-root container, which is carried at `containers/<containerId>/` (RFC-052; a head and one entry file per member, RFC-051); (2) the root container's effective membership, meaning the `instanceId` values of its `memberInstanceIds` entries, read flat and ignoring `depth` (RFC-043 [R3]), recursively through the containers declared in `childContainerIds`; (3) every package the slice uses, whole and unchanged (see Slice package closure; RFC-026 [R15]); (4) all relations with both endpoints inside the included set; (5) all source-document sidecar entries (RFC-038 [R25], amending RFC-017 [R2]/[R12]; I-102/I-112; not a manifest `sourceDocumentIndex`, retired per RFC-038 [R2]) and content files referenced by included instances or by included relations' `sourceRefs`; (6) the closure-root container and every container reachable from it through `childContainerIds`, with those declared child edges preserved. An unrelated container is not included on the strength of its members happening to be subsets of the included set; that pre-RFC-034 subset rule is replaced.
 

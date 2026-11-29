@@ -2,7 +2,7 @@
 
 > Pseudo-IDL for the shapes View, Composition and Theme are built from.
 
-Specification: SRS 2.0-draft, data model revision 11. Part of the [SRS specification index](/llms.txt). Up: [Presentation](/agents/presentation.md).
+Specification: SRS 2.0-draft, data model revision 12. Part of the [SRS specification index](/llms.txt). Up: [Presentation](/agents/presentation.md).
 
 Pages under this one:
 

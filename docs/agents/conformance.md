@@ -2,7 +2,7 @@
 
 > What an implementation must satisfy to claim SRS conformance, core and per-extension, and how that claim is declared and checked.
 
-Specification: SRS 2.0-draft, data model revision 11. Part of the [SRS specification index](/llms.txt). Read first: [Reading this specification](/agents/reading-this-specification.md), [Extensions](/agents/extensions.md).
+Specification: SRS 2.0-draft, data model revision 12. Part of the [SRS specification index](/llms.txt). Read first: [Reading this specification](/agents/reading-this-specification.md), [Extensions](/agents/extensions.md).
 
 What an implementation must satisfy to claim SRS conformance, core and per-extension, and how that claim is declared and checked.
 

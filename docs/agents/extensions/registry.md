@@ -2,7 +2,7 @@
 
 > A registry: one catalog of entries by kind, each mapping an identity to a locator, held outside everything it lists (RFC-049).
 
-Specification: SRS 2.0-draft, data model revision 11. Part of the [SRS specification index](/llms.txt). Up: [Extensions](/agents/extensions.md).
+Specification: SRS 2.0-draft, data model revision 12. Part of the [SRS specification index](/llms.txt). Up: [Extensions](/agents/extensions.md).
 
 **Extension ID**: ext:registry
 

@@ -2,7 +2,7 @@
 
 > At most one attachment_policy record of the com.semanticops.base/repo_settings type MAY exist per repository.
 
-Specification: SRS 2.0-draft, data model revision 11. Part of the [SRS specification index](/llms.txt). Up: [Repository](/agents/distribution/repository.md).
+Specification: SRS 2.0-draft, data model revision 12. Part of the [SRS specification index](/llms.txt). Up: [Repository](/agents/distribution/repository.md).
 
 **Number**: I-111
 

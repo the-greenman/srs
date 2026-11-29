@@ -2,7 +2,7 @@
 
 > The root container's identityInstanceId (on the container manifest.rootContainerId names, RFC-052), when present, MUST reference a Tier-2 Record of type com.semanticops.core/purpose.
 
-Specification: SRS 2.0-draft, data model revision 11. Part of the [SRS specification index](/llms.txt). Up: [Repository](/agents/distribution/repository.md).
+Specification: SRS 2.0-draft, data model revision 12. Part of the [SRS specification index](/llms.txt). Up: [Repository](/agents/distribution/repository.md).
 
 **Number**: I-87
 

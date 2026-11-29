@@ -2,7 +2,7 @@
 
 > Every repository declares its manifest at manifest.json, the one file a reader or a loader consults first: the repository's repositoryId, its srsVersion and dataModelRevision, its packageRef, and the…
 
-Specification: SRS 2.0-draft, data model revision 11. Part of the [SRS specification index](/llms.txt). Up: [Repository](/agents/distribution/repository.md).
+Specification: SRS 2.0-draft, data model revision 12. Part of the [SRS specification index](/llms.txt). Up: [Repository](/agents/distribution/repository.md).
 
 Every repository declares its manifest at `manifest.json`, the one file a reader or a loader consults first: the repository's `repositoryId`, its `srsVersion` and `dataModelRevision`, its `packageRef`, and the `rootContainerId` that names its required root Container.
 

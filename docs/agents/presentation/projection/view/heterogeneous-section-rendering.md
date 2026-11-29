@@ -2,7 +2,7 @@
 
 > A container-subset section can mix Record Types: it draws all Container members, ordered by the container's arrangement (an arranged section) or by the precedes chain (Rule [N+12], a rule section).
 
-Specification: SRS 2.0-draft, data model revision 11. Part of the [SRS specification index](/llms.txt). Up: [View](/agents/presentation/projection/view.md).
+Specification: SRS 2.0-draft, data model revision 12. Part of the [SRS specification index](/llms.txt). Up: [View](/agents/presentation/projection/view.md).
 
 A `container-subset` section can mix Record Types: it draws all Container members, ordered by the container's arrangement (an arranged section) or by the `precedes` chain (Rule [N+12], a rule section). Two optional fields make such sections precise:
 
