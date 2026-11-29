@@ -6,11 +6,15 @@
   "states": [
     {
       "id": "0b0000d2-0000-4000-8000-000000000001",
+      "version": 1,
+      "namespace": "com.example.relations",
       "key": "draft",
       "isInitial": true
     },
     {
       "id": "0b0000d2-0000-4000-8000-000000000002",
+      "version": 1,
+      "namespace": "com.example.relations",
       "key": "superseded",
       "isFinal": true,
       "requiresRelation": {
@@ -23,6 +27,8 @@
     },
     {
       "id": "0b0000d2-0000-4000-8000-000000000003",
+      "version": 1,
+      "namespace": "com.example.relations",
       "key": "reviewed",
       "requiresRelation": {
         "enforcement": "advisory",

@@ -15,60 +15,60 @@
     {
       "id": "dangling-target-refused",
       "rule": "mechanism-eec1e40c (Resolution invariants)",
-      "description": "A relation whose target resolves to no instance is refused on write (E2UnknownEndpoint).",
+      "description": "A relation whose target resolves to no instance is refused on write (relation-endpoint-unknown).",
       "steps": [
         {
           "cli": ["relation", "create"],
           "stdin": { "relationType": "depends-on", "sourceInstanceId": "$ALPHA", "targetInstanceId": "$NOWHERE" },
-          "expect": { "ok": false, "errorCode": "relation-validation", "diagnosticIncludes": "E2UnknownEndpoint" }
+          "expect": { "ok": false, "errorCode": "relation-validation", "diagnosticIncludes": "relation-endpoint-unknown" }
         }
       ]
     },
     {
       "id": "dangling-source-refused",
       "rule": "mechanism-eec1e40c (Resolution invariants)",
-      "description": "A relation whose source resolves to no instance is refused on write (E2UnknownEndpoint).",
+      "description": "A relation whose source resolves to no instance is refused on write (relation-endpoint-unknown).",
       "steps": [
         {
           "cli": ["relation", "create"],
           "stdin": { "relationType": "depends-on", "sourceInstanceId": "$NOWHERE", "targetInstanceId": "$ALPHA" },
-          "expect": { "ok": false, "errorCode": "relation-validation", "diagnosticIncludes": "E2UnknownEndpoint" }
+          "expect": { "ok": false, "errorCode": "relation-validation", "diagnosticIncludes": "relation-endpoint-unknown" }
         }
       ]
     },
     {
       "id": "unresolvable-relation-type-refused",
       "rule": "mechanism-eec1e40c V1 (closed-vocabulary resolution: Relation.relationType)",
-      "description": "A relation whose type resolves to no installed relation type is refused on write (E1UnknownRelationType).",
+      "description": "A relation whose type resolves to no installed relation type is refused on write (relation-type-unknown).",
       "steps": [
         {
           "cli": ["relation", "create"],
           "stdin": { "relationType": "no-such-type", "sourceInstanceId": "$ALPHA", "targetInstanceId": "$GAMMA" },
-          "expect": { "ok": false, "errorCode": "relation-validation", "diagnosticIncludes": "E1UnknownRelationType" }
+          "expect": { "ok": false, "errorCode": "relation-validation", "diagnosticIncludes": "relation-type-unknown" }
         }
       ]
     },
     {
       "id": "container-id-as-target-refused",
       "rule": "I-20",
-      "description": "A containerId is not an instance id: a relation targeting it is refused (the container id resolves to no instance, E2UnknownEndpoint).",
+      "description": "A containerId is not an instance id: a relation targeting it is refused (the container id resolves to no instance, relation-endpoint-unknown).",
       "steps": [
         {
           "cli": ["relation", "create"],
           "stdin": { "relationType": "depends-on", "sourceInstanceId": "$ALPHA", "targetInstanceId": "$ROOT_CONTAINER" },
-          "expect": { "ok": false, "errorCode": "relation-validation", "diagnosticIncludes": "E2UnknownEndpoint" }
+          "expect": { "ok": false, "errorCode": "relation-validation", "diagnosticIncludes": "relation-endpoint-unknown" }
         }
       ]
     },
     {
       "id": "container-id-as-source-refused",
       "rule": "I-20",
-      "description": "A containerId is not an instance id: a relation sourced from it is refused (E2UnknownEndpoint).",
+      "description": "A containerId is not an instance id: a relation sourced from it is refused (relation-endpoint-unknown).",
       "steps": [
         {
           "cli": ["relation", "create"],
           "stdin": { "relationType": "depends-on", "sourceInstanceId": "$ROOT_CONTAINER", "targetInstanceId": "$ALPHA" },
-          "expect": { "ok": false, "errorCode": "relation-validation", "diagnosticIncludes": "E2UnknownEndpoint" }
+          "expect": { "ok": false, "errorCode": "relation-validation", "diagnosticIncludes": "relation-endpoint-unknown" }
         }
       ]
     },

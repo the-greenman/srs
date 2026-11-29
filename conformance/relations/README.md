@@ -7,7 +7,7 @@ export $(node scripts/fetch-pinned-srs.mjs)
 node tests/relation-conformance/run.mjs
 ```
 
-- `fixture-repo/` is one small SRS repository at `dataModelRevision` 11, built with the pinned CLI (`repo create`, `field create`, `lifecycle create`, `type create`, `record create`, `record transition`): a `doc` type with the `doc_flow` lifecycle (`draft`; `superseded` with a hard `requiresRelation` on an incoming `supersedes`; `reviewed` with an advisory one on an incoming `refines`) and three documents, one of which rests in `reviewed`.
+- `fixture-repo/` is one small SRS repository at `dataModelRevision` 12 (its `doc_flow` states were given `version` and `namespace` by the registry migration `rfc006-lifecycle-state-identity`, srs#1027), built with the pinned CLI (`repo create`, `field create`, `lifecycle create`, `type create`, `record create`, `record transition`): a `doc` type with the `doc_flow` lifecycle (`draft`; `superseded` with a hard `requiresRelation` on an incoming `supersedes`; `reviewed` with an advisory one on an incoming `refines`) and three documents, one of which rests in `reviewed`.
 - `scenarios.json` holds each case: the rule, the CLI steps, the expected envelope (`ok`, error code, diagnostic text) and, where it matters, what `repo validate` reports afterwards. Expectations were produced by running the pinned build.
 - The runner also alters two expectations in memory and requires the run to fail (the bite pass), so the check cannot pass vacuously.
 
@@ -15,9 +15,9 @@ node tests/relation-conformance/run.mjs
 
 | Case | Rule | Expected from the pinned build |
 |---|---|---|
-| dangling target / source | mechanism *Resolution invariants* (`mechanism-eec1e40c`) | write refused, `relation-validation` (`E2UnknownEndpoint`) |
-| unresolvable relation type | `mechanism-eec1e40c` V1 | write refused, `relation-validation` (`E1UnknownRelationType`) |
-| containerId as source / target | I-20 | write refused, `relation-validation` (`E2UnknownEndpoint`: a container id resolves to no instance) |
+| dangling target / source | mechanism *Resolution invariants* (`mechanism-eec1e40c`) | write refused, `relation-validation` (`relation-endpoint-unknown`) |
+| unresolvable relation type | `mechanism-eec1e40c` V1 | write refused, `relation-validation` (`relation-type-unknown`) |
+| containerId as source / target | I-20 | write refused, `relation-validation` (`relation-endpoint-unknown`: a container id resolves to no instance) |
 | hard `requiresRelation` unsatisfied | I-98 | transition refused, `lifecycle-relation-required` |
 | hard `requiresRelation` satisfied | I-98 | transition allowed once the relation exists |
 | advisory `requiresRelation` | I-98, I-100 | transition allowed; `lifecycle-advisory-relation-unsatisfied` warning at rest, no error |

@@ -6,8 +6,9 @@ section binds acceptance to this fixture, so a scenario here is contract: adding
 obligation.
 
 - `fixture-repo/` is a repository created and populated with the CLI (never by hand), at revision 8,
-  and since migrated by the registry to revision 11 (each container a directory of a head and one
-  entry file per member, RFC-051); it holds a
+  and since migrated by the registry to revision 12 (each container a directory of a head and one
+  entry file per member, RFC-051; revision 12, RFC-006 Revision 9, changes nothing here, the fixture
+  has no lifecycle); it holds a
   Type `item`, seven records (Alpha to Eta), the container `Outline` (`0a0000c1-...`) holding them as a
   three-level outline (Alpha 0, Beta 1, Gamma 2, Delta 1, Epsilon 0, Zeta 1, Eta 2) with Alpha as its
   anchor, a root container whose entries give the navigation (Alpha 0, Beta 1, Epsilon 0), and two
