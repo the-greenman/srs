@@ -1,0 +1,45 @@
+{
+  "instanceId": "2ac33212-9531-4736-8009-017b6f5e30ae",
+  "typeId": "6a000004-0000-4000-a000-000000000004",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "rfc-decision",
+  "fieldValues": {
+    "title": "The reversal rule: a nested level may take the opposite pole when a decision states it",
+    "decision_date": "2026-11-29",
+    "decision_rationale": "Per-layer polarity is established practice. rfc-decision-5f8204bc retires definitions, substrate entries and instances each in a different way. rfc-decision-2e0cd70a has instances carry unknown content while definitions reject it. rfc-decision-1e7c0c8e has the standard say what is possible and a governed repository adopt what is required. rfc-decision-2a1e1590 lets state change in place inside meaning that does not, with an exact test: a field is state only if it is bound to a Lifecycle. What was missing was a name and a test that tells a stated reversal from an accident. The owner asked that reversals be made consciously, with an understanding of consequences, and adopted this wording.",
+    "decision_statement": "Cell: Conformance (Air, systemic). Mode: complex, resolved by the owner's ruling of 2026-11-29. Refines rfc-decision-cce3c00e. A nested level may take the opposite pole from the level that holds it when a decision states it, gives the test for what it covers, and names its consequence. The reversal stops the outer level's machinery at that boundary. What crosses the boundary keeps the outer level's contract. A difference from the outer level with no such decision is an accident, and is corrected or ruled. Three standing decisions already do this: rfc-decision-5f8204bc, rfc-decision-2e0cd70a and rfc-decision-1e7c0c8e. rfc-decision-2a1e1590 is the one with an exact test.",
+    "decision_scope": "Any difference of pole between a level and the level that holds it, from the day this record is accepted. It does not list the reversals that exist, does not rule on any of them, and does not change the four decisions it cites. The reading of a container as a fractal of the whole system is a separate ruling and is not recorded here.",
+    "governing_values": [
+      "shared-coherence",
+      "semantic-integrity"
+    ],
+    "project_phase": "formation",
+    "alternatives_considered": "(1) Forbid reversals: every level takes the pole of the whole. Rejected: four standing decisions already reverse, for stated reasons. (2) Allow them without a rule. Rejected: that is the present state, in which a stated reversal and an accident look the same.",
+    "accepted_costs": "Reviewers must learn one more rule, judged by a reviewer with no automated check. The rule can be used to excuse a difference after the fact; it is valid only with the decision, the test and the consequence written down. Existing differences between levels that have no such decision become accidents on acceptance, and each is owed a correction or a ruling. Of the standing reversals only one has an exact test; the others have a test that can be read out of the decision and is not yet written as one.",
+    "evidence_refs": [
+      "srs#1063 under srs#1060 (clean-up item C-007)",
+      "srs-programme note 'The reversal rule is adopted; proceed unattended, answering from the principles' (2026-11-29)",
+      "srs-programme note 'Four rulings on the consistency work: wider scope, the flip, form and function, the container as a fractal' (2026-11-29)",
+      "Working paper 'Reversals' (2026-11-29), sections 1, 3 and 6, attached to srs-programme finding a0051778",
+      "Pattern Grid inventories of the Cardinal, Fixed and Mutable lines (2026-11-29), attached to srs-programme finding a0051778",
+      "rfc-decision-cce3c00e (the grid decision this refines)",
+      "rfc-decision-5f8204bc, rfc-decision-2e0cd70a, rfc-decision-1e7c0c8e (standing reversals)",
+      "rfc-decision-2a1e1590 (a reversal with an exact test)"
+    ],
+    "review_trigger": "Review when a reversal is claimed without a written test or consequence, or when a reversal is found to repeat the outer level's machinery inside the nested level."
+  },
+  "lifecycleState": "accepted",
+  "tags": [
+    "topic:rfc",
+    "cell:conformance"
+  ],
+  "createdAt": "2026-11-29T14:34:09.733370209+00:00",
+  "updatedAt": "2026-11-29T14:34:09.995704090+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

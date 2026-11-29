@@ -1,0 +1,41 @@
+{
+  "instanceId": "5dda6635-607d-40e1-9b47-1f75e05939c8",
+  "typeId": "6a000004-0000-4000-a000-000000000004",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "rfc-decision",
+  "fieldValues": {
+    "title": "A graph, not a tree: a tree is a representation fitted to an export or a menu",
+    "decision_date": "2026-11-29",
+    "decision_rationale": "An export format or a menu needs each thing in one place, and it is easy to make the system a tree to suit it. The owner on 2026-11-29, on giving each record one inside: making such an export possible does not require denying the graph nature of the system; underneath it is a multidimensional graph, and a tree is a representation that can match the parameters of an export, not the shape of the system.",
+    "decision_statement": "Cell: Containment (Earth, relational), declaration over location; the motion on axis 6-12. Mode: complicated. Refines rfc-decision-cce3c00e. The system is a graph. A tree is a representation fitted to an export or a menu.",
+    "decision_scope": "How a requirement for a tree is read in design and review: it belongs to the representation that needs it. It does not rule on whether contains gives each record one parent, and it does not change a container's one home, which the owner approved separately.",
+    "governing_values": [
+      "shared-coherence",
+      "semantic-integrity"
+    ],
+    "project_phase": "formation",
+    "alternatives_considered": "(1) Make the system a tree. Rejected: records are in many containers and relations join anything to anything. (2) Refuse tree-shaped exports. Rejected: an export may be a tree; the tree is then the export's.",
+    "accepted_costs": "A tree-shaped export drops what does not fit it and must say what it drops. Places where the system is a tree today are open questions under this rule and are not settled by it.",
+    "evidence_refs": [
+      "srs#1063 under srs#1060 (clean-up item C-007)",
+      "srs-programme note 'The container system design is approved, decision by decision' (2026-11-29)",
+      "Working paper 'Reversals' (2026-11-29), section 5.1, attached to srs-programme finding a0051778",
+      "rfc-decision-cce3c00e (the grid decision this refines)"
+    ],
+    "review_trigger": "Review when contains is ruled on after revision 13, or when an export needs something of the system that only a tree can give."
+  },
+  "lifecycleState": "accepted",
+  "tags": [
+    "topic:rfc",
+    "cell:containment"
+  ],
+  "createdAt": "2026-11-29T14:34:10.505795807+00:00",
+  "updatedAt": "2026-11-29T14:34:10.770065875+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

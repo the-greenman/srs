@@ -1,0 +1,43 @@
+{
+  "instanceId": "093f995d-2329-4af9-b7d7-6921bb067496",
+  "typeId": "6a000004-0000-4000-a000-000000000004",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "rfc-decision",
+  "fieldValues": {
+    "title": "The axis test: a property belongs to a pole, to the object between two poles, or to the motion",
+    "decision_date": "2026-11-29",
+    "decision_rationale": "The container design found four defects that were one mistake, a property of the axis stored on a pole: a Composition naming a container, a parent listing its child containers, a section carrying its own order number, and a value of one use stored on the reused part. The cell check and the layer test did not catch any of them. The owner approved the plan that carries this test on 2026-11-29. The name axis test is used because the compass already calls the level test of rfc-decision-c20fcff8 a placement test.",
+    "decision_statement": "Cell: Conformance (Air, systemic). Mode: complicated. Refines rfc-decision-cce3c00e. The axis test is a third review test, asked of every proposal beside the cell check and the layer test: does this property belong to a pole, to the object that sits between two poles (an outline entry, a relation, a document part, a field row), or to the motion?",
+    "decision_scope": "Review of proposals: the compass and the RFC review stage. It is a test and binds nothing by itself. It adds no automated check and does not rule on any existing construct.",
+    "governing_values": [
+      "shared-coherence",
+      "semantic-integrity"
+    ],
+    "project_phase": "formation",
+    "alternatives_considered": "(1) Fold the question into the layer test. Rejected: the layer test asks what sits on what; this asks where between two things a property lives. (2) Automate it. Rejected for now: one automated case exists (a container id inside a Composition) and the general question needs a reviewer.",
+    "accepted_costs": "Reviewers must learn one more test. It is judged by a reviewer, so it can be cited without being honoured, the hard-to-verify kind the 2026-08-23 observability-pressure audit warns about. One case is kept on a pole on purpose (a container's home, stored on the child), so the test has a known exception that must be explained each time.",
+    "evidence_refs": [
+      "srs#1063 under srs#1060 (clean-up item C-007)",
+      "srs-programme note 'Four rulings on the consistency work: wider scope, the flip, form and function, the container as a fractal' (2026-11-29)",
+      "Working paper 'Signals, tests and clean-up' (2026-11-29), attached to srs-programme finding a0051778 (M5 and section 4)",
+      "'Containers and sections: one model' (design, version 7, approved 2026-11-29), part M, attached to srs-programme finding a0051778 (M5)",
+      "rfc-decision-cce3c00e (the grid decision this refines)",
+      "rfc-decision-c20fcff8 (the level test, a different question)"
+    ],
+    "review_trigger": "Review when two reviewers reach different answers on the same property, or when a second property is kept on a pole on purpose."
+  },
+  "lifecycleState": "accepted",
+  "tags": [
+    "topic:rfc",
+    "cell:conformance"
+  ],
+  "createdAt": "2026-11-29T14:34:08.959198251+00:00",
+  "updatedAt": "2026-11-29T14:34:09.222015321+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

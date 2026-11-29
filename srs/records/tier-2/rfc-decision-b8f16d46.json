@@ -1,0 +1,41 @@
+{
+  "instanceId": "b8f16d46-7bdf-45fd-8b50-fcb3b2e976e3",
+  "typeId": "6a000004-0000-4000-a000-000000000004",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "rfc-decision",
+  "fieldValues": {
+    "title": "Neighbours: the main boundary is with the next cell in the sequence, and blurry placements are recorded",
+    "decision_date": "2026-11-29",
+    "decision_rationale": "The grid decision's cell check asks which cell a proposal lands in and treats landing in no cell as a finding. It says nothing about a thing that sits at an edge. The owner's words on 2026-11-29: the edges are blurry, some elements can exist in adjacent domains depending on how they are viewed, positions are checked relative to what else is placed in a domain, and it is all right to be uncertain at the edge. The inventories then recorded each placement as firm, leaning or open, with a neighbour. The cell-by-cell placements in the three inventories are a first reading and are not adopted by this record.",
+    "decision_statement": "Cell: Conformance (Air, systemic). Mode: complicated. Refines rfc-decision-cce3c00e. The main boundary of a cell is with the cells next to it in the sequence. Neighbours of other kinds are named as that kind: same element, same modality, same level, or the opposite cell. Blurry placements are expected. A thing is placed relative to what else is in the cell, with a confidence and its neighbour recorded, and the placement is revisited.",
+    "decision_scope": "How a placement in the grid is made and recorded. It does not change the cell check: a proposal that lands in no cell is still a finding against the grid. It adopts no placement.",
+    "governing_values": [
+      "shared-coherence",
+      "semantic-integrity"
+    ],
+    "project_phase": "formation",
+    "alternatives_considered": "(1) Require one certain cell for everything. Rejected: it forces a false answer at an edge, which is the premature classification the decision modes already warn against. (2) Allow a thing to be in two cells. Rejected: a placement with a named neighbour says the same and still gives one place to look.",
+    "accepted_costs": "Placements will move, and work that relied on a moved placement must be read again. A recorded confidence can become a way to avoid deciding.",
+    "evidence_refs": [
+      "srs#1063 under srs#1060 (clean-up item C-007)",
+      "srs-programme note 'Read the weird bits as signals; bake the work into spec and tools; sort the clean-up' (2026-11-29)",
+      "Pattern Grid inventories of the Cardinal, Fixed and Mutable lines (2026-11-29), attached to srs-programme finding a0051778",
+      "rfc-decision-cce3c00e (the grid decision this refines)"
+    ],
+    "review_trigger": "Review when a placement recorded as open has stayed open through two reviews, or when a neighbour kind is needed that is not one of the five named."
+  },
+  "lifecycleState": "accepted",
+  "tags": [
+    "topic:rfc",
+    "cell:conformance"
+  ],
+  "createdAt": "2026-11-29T14:34:08.574920842+00:00",
+  "updatedAt": "2026-11-29T14:34:08.832773291+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

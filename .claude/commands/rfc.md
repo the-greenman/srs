@@ -260,6 +260,9 @@ Brief:
 > 3. **Schema completeness** — does the "Schema changes" section account for every entity shape mentioned in Proposed Changes? Cross-reference `srs/docs/schema/2.0/` file list.
 > 4. **Conformance rule quality** — are all rules normative (MUST/MUST NOT/SHOULD)? Are any rules untestable?
 > 5. **Internal consistency** — do any two sections contradict each other?
+> 6. **Axis test** — does each new property belong to a pole, to the object between two poles (an outline entry, a relation, a document part, a field row), or to the motion? Flag a property of the axis that is stored on a pole (`rfc-decision-093f995d`).
+> 7. **Same form** — does each capability the RFC touches have one definition, and the same form at every level where it appears (`rfc-decision-ff8d06ee`)?
+> 8. **Reversal** — where a nested level takes the opposite pole from the level that holds it, does a decision state it, give its test and name its consequence? A difference with no such decision is an accident (`rfc-decision-2ac33212`).
 >
 > For each finding: severity, the specific section/rule/field at issue, and a concrete suggested fix.
 
