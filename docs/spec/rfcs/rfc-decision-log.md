@@ -2539,3 +2539,263 @@ SETTLED BY EXISTING RFCs, no change needed. Upgrade is in place in the same pack
 **Review Trigger**: No repository, Composition or agent query uses a numeric range by the time RFC-012 next changes revision: that revision proposes removing it.
 
 
+**Title**: An axis is read at three levels: the axis, its poles, and the motion between them
+
+**Status**: Accepted
+
+**Decision Date**: 2026-11-29
+
+**Decision Rationale**: The grid decision names the axes and gives each a default pole and a boundary clause. It does not say that the axis itself can hold a property. On 2026-11-29 the owner pointed to the markers work in muDemocracy, where some properties are based on an axis and not on a pole, and asked for the capabilities to be read from the six axes with poles and motion. Several defects found in the container design were one mistake: a property of the axis stored on a pole. The cell-by-cell placements in the three inventories are a first reading and are not adopted by this record.
+
+**Decision**: Cell: Conformance (Air, systemic). Mode: complicated. Refines rfc-decision-cce3c00e. An axis of the Pattern Grid is read at three levels: the axis, its two poles, and the motion between them. The motion is which pole governs by default and when the other pole governs instead. Some properties belong to the axis and not to either pole. No cell name, preference, default pole or boundary clause changes.
+
+**Scope**: How an axis of the grid is read, in the compass and in review. Governance of this repository only: no schema, record format, conformance rule or spec text changes. It places no construct in a cell.
+
+**Governing Values**:
+- shared-coherence
+- semantic-integrity
+
+**Project Phase**: formation
+
+**Alternatives Considered**: (1) Keep two levels, poles and a default. Rejected: a property that sits between two poles then has to be forced onto one of them. (2) Add the axis objects found so far as a fixed list. Rejected: the list is a first reading; the rule is the reading, not the list.
+
+**Accepted Costs**: One more thing to hold in mind when reading an axis. Which properties are of the axis is judged by a reviewer; no check is added.
+
+**Evidence**:
+- srs#1063 under srs#1060 (clean-up item C-007)
+- srs-programme note 'Capabilities are read from the grid: three axes in two contexts, poles and motion' (2026-11-29)
+- 'Containers and sections: one model' (design, version 7, approved 2026-11-29), part M, attached to srs-programme finding a0051778 (M2, M5)
+- Pattern Grid inventories of the Cardinal, Fixed and Mutable lines (2026-11-29), attached to srs-programme finding a0051778
+- rfc-decision-cce3c00e (the grid decision this refines)
+
+**Review Trigger**: Review when a property is found that fits none of the three levels, or when two reviewers place the same property at different levels.
+
+
+**Title**: The six axes are three, each applied in two contexts
+
+**Status**: Accepted
+
+**Decision Date**: 2026-11-29
+
+**Decision Rationale**: The owner asked for one more check before building on six axes: whether the six are three applied in different contexts. The check held. It follows from the grid as ruled, where modality is constant on the diagonals. Naming it lets a reader compare the two axes of one modality and expect the same kind of motion on both.
+
+**Decision**: Cell: Conformance (Air, systemic). Mode: complicated. Refines rfc-decision-cce3c00e. Opposite cells of the Pattern Grid share a modality, so the six axes are three: Cardinal, Fixed and Mutable. Each appears once on the Fire-Air diagonal and once on the Earth-Water diagonal. Cardinal is Versioning-Reference and Attribution-Repository. Fixed is Succession-Conformance and Identity-Assertion. Mutable is Description-Governance and Containment-Portability. The six axis preferences stand as they are.
+
+**Scope**: How the six axes are grouped when the grid is read. It changes no axis, no default pole and no boundary clause, and it does not say that the two axes of one modality must have the same preference.
+
+**Governing Values**:
+- shared-coherence
+- semantic-integrity
+
+**Project Phase**: formation
+
+**Alternatives Considered**: (1) Leave the six axes as six. Rejected: the pairing is already in the grid and was found useful by three inventories, one for each modality. (2) Replace the six axis preferences with three. Rejected: nothing shows that the two contexts share a preference, and that would change the grid decision's position.
+
+**Accepted Costs**: A reader may take the pairing to mean more than it says and carry a boundary clause from one context to the other. The three hinges the inventories found, one for each modality (the package boundary, the superseded obligation, meta), are observations and are not made rules here.
+
+**Evidence**:
+- srs#1063 under srs#1060 (clean-up item C-007)
+- srs-programme note 'Capabilities are read from the grid: three axes in two contexts, poles and motion' (2026-11-29)
+- 'Containers and sections: one model' (design, version 7, approved 2026-11-29), part M, attached to srs-programme finding a0051778 (M2)
+- Pattern Grid inventories of the Cardinal, Fixed and Mutable lines (2026-11-29), attached to srs-programme finding a0051778
+- rfc-decision-cce3c00e (the grid decision this refines)
+
+**Review Trigger**: Review if a proposal needs an axis that is not one of the three, or if the two contexts of one modality are found to move in opposite ways.
+
+
+**Title**: Neighbours: the main boundary is with the next cell in the sequence, and blurry placements are recorded
+
+**Status**: Accepted
+
+**Decision Date**: 2026-11-29
+
+**Decision Rationale**: The grid decision's cell check asks which cell a proposal lands in and treats landing in no cell as a finding. It says nothing about a thing that sits at an edge. The owner's words on 2026-11-29: the edges are blurry, some elements can exist in adjacent domains depending on how they are viewed, positions are checked relative to what else is placed in a domain, and it is all right to be uncertain at the edge. The inventories then recorded each placement as firm, leaning or open, with a neighbour. The cell-by-cell placements in the three inventories are a first reading and are not adopted by this record.
+
+**Decision**: Cell: Conformance (Air, systemic). Mode: complicated. Refines rfc-decision-cce3c00e. The main boundary of a cell is with the cells next to it in the sequence. Neighbours of other kinds are named as that kind: same element, same modality, same level, or the opposite cell. Blurry placements are expected. A thing is placed relative to what else is in the cell, with a confidence and its neighbour recorded, and the placement is revisited.
+
+**Scope**: How a placement in the grid is made and recorded. It does not change the cell check: a proposal that lands in no cell is still a finding against the grid. It adopts no placement.
+
+**Governing Values**:
+- shared-coherence
+- semantic-integrity
+
+**Project Phase**: formation
+
+**Alternatives Considered**: (1) Require one certain cell for everything. Rejected: it forces a false answer at an edge, which is the premature classification the decision modes already warn against. (2) Allow a thing to be in two cells. Rejected: a placement with a named neighbour says the same and still gives one place to look.
+
+**Accepted Costs**: Placements will move, and work that relied on a moved placement must be read again. A recorded confidence can become a way to avoid deciding.
+
+**Evidence**:
+- srs#1063 under srs#1060 (clean-up item C-007)
+- srs-programme note 'Read the weird bits as signals; bake the work into spec and tools; sort the clean-up' (2026-11-29)
+- Pattern Grid inventories of the Cardinal, Fixed and Mutable lines (2026-11-29), attached to srs-programme finding a0051778
+- rfc-decision-cce3c00e (the grid decision this refines)
+
+**Review Trigger**: Review when a placement recorded as open has stayed open through two reviews, or when a neighbour kind is needed that is not one of the five named.
+
+
+**Title**: The axis test: a property belongs to a pole, to the object between two poles, or to the motion
+
+**Status**: Accepted
+
+**Decision Date**: 2026-11-29
+
+**Decision Rationale**: The container design found four defects that were one mistake, a property of the axis stored on a pole: a Composition naming a container, a parent listing its child containers, a section carrying its own order number, and a value of one use stored on the reused part. The cell check and the layer test did not catch any of them. The owner approved the plan that carries this test on 2026-11-29. The name axis test is used because the compass already calls the level test of rfc-decision-c20fcff8 a placement test.
+
+**Decision**: Cell: Conformance (Air, systemic). Mode: complicated. Refines rfc-decision-cce3c00e. The axis test is a third review test, asked of every proposal beside the cell check and the layer test: does this property belong to a pole, to the object that sits between two poles (an outline entry, a relation, a document part, a field row), or to the motion?
+
+**Scope**: Review of proposals: the compass and the RFC review stage. It is a test and binds nothing by itself. It adds no automated check and does not rule on any existing construct.
+
+**Governing Values**:
+- shared-coherence
+- semantic-integrity
+
+**Project Phase**: formation
+
+**Alternatives Considered**: (1) Fold the question into the layer test. Rejected: the layer test asks what sits on what; this asks where between two things a property lives. (2) Automate it. Rejected for now: one automated case exists (a container id inside a Composition) and the general question needs a reviewer.
+
+**Accepted Costs**: Reviewers must learn one more test. It is judged by a reviewer, so it can be cited without being honoured, the hard-to-verify kind the 2026-08-23 observability-pressure audit warns about. One case is kept on a pole on purpose (a container's home, stored on the child), so the test has a known exception that must be explained each time.
+
+**Evidence**:
+- srs#1063 under srs#1060 (clean-up item C-007)
+- srs-programme note 'Four rulings on the consistency work: wider scope, the flip, form and function, the container as a fractal' (2026-11-29)
+- Working paper 'Signals, tests and clean-up' (2026-11-29), attached to srs-programme finding a0051778 (M5 and section 4)
+- 'Containers and sections: one model' (design, version 7, approved 2026-11-29), part M, attached to srs-programme finding a0051778 (M5)
+- rfc-decision-cce3c00e (the grid decision this refines)
+- rfc-decision-c20fcff8 (the level test, a different question)
+
+**Review Trigger**: Review when two reviewers reach different answers on the same property, or when a second property is kept on a pole on purpose.
+
+
+**Title**: The same-form check: a capability has one definition, and the same form at every level
+
+**Status**: Accepted
+
+**Decision Date**: 2026-11-29
+
+**Decision Rationale**: The owner on 2026-11-29: a set of capabilities is being reproduced in different ways in different areas because they were never identified directly, and there should be a growing consistency about the way the same capability is applied. The three inventories measured it: each capability has 8 to 11 forms. Order, for one, is a number in three places and a position in a fourth. The Conformance preference, one way over many, covers two mechanisms for one goal; this check applies it to one capability at several levels.
+
+**Decision**: Cell: Conformance (Air, systemic), one way over many. Mode: complicated. Refines rfc-decision-cce3c00e. The same-form check is asked at review: a capability has one definition, and the same form at every level where it appears.
+
+**Scope**: Review of proposals. It says what to ask of new work. It does not say which of the existing forms is kept, and it retires nothing.
+
+**Governing Values**:
+- shared-coherence
+- semantic-integrity
+
+**Project Phase**: formation
+
+**Alternatives Considered**: (1) Rely on the one-way-per-goal check of the Charter Check. Rejected: that check looks for a second mechanism for the same goal, and missed the same capability under different names at different levels. (2) Keep a register of forms with counts. Not ruled here: it is a separate proposal.
+
+**Accepted Costs**: Reviewers must learn one more check. It is judged by a reviewer and no automated check is added. Whether two things are the same capability is itself a judgement. The existing forms become a known debt with no plan in this record.
+
+**Evidence**:
+- srs#1063 under srs#1060 (clean-up item C-007)
+- srs-programme note 'Common capabilities are being rebuilt in each area; foundations come in pairs' (2026-11-29)
+- srs-programme note 'Four rulings on the consistency work: wider scope, the flip, form and function, the container as a fractal' (2026-11-29)
+- Measured in the three inventories: each capability has 8 to 11 forms (which generation 8, which thing is this 8, A stands in a relation to B 8, replaced by 8, is this right 9, what this is called 8, how change is authorised 10, what is inside this 11, a travelling copy 11)
+- Pattern Grid inventories of the Cardinal, Fixed and Mutable lines (2026-11-29), attached to srs-programme finding a0051778
+- 'Containers and sections: one model' (design, version 7, approved 2026-11-29), part M, attached to srs-programme finding a0051778 (M7)
+- rfc-decision-cce3c00e (the grid decision this refines)
+
+**Review Trigger**: Review when a forms register exists and can hold this check, or when the check is used to block a form that a level needs for a stated reason.
+
+
+**Title**: The reversal rule: a nested level may take the opposite pole when a decision states it
+
+**Status**: Accepted
+
+**Decision Date**: 2026-11-29
+
+**Decision Rationale**: Per-layer polarity is established practice. rfc-decision-5f8204bc retires definitions, substrate entries and instances each in a different way. rfc-decision-2e0cd70a has instances carry unknown content while definitions reject it. rfc-decision-1e7c0c8e has the standard say what is possible and a governed repository adopt what is required. rfc-decision-2a1e1590 lets state change in place inside meaning that does not, with an exact test: a field is state only if it is bound to a Lifecycle. What was missing was a name and a test that tells a stated reversal from an accident. The owner asked that reversals be made consciously, with an understanding of consequences, and adopted this wording.
+
+**Decision**: Cell: Conformance (Air, systemic). Mode: complex, resolved by the owner's ruling of 2026-11-29. Refines rfc-decision-cce3c00e. A nested level may take the opposite pole from the level that holds it when a decision states it, gives the test for what it covers, and names its consequence. The reversal stops the outer level's machinery at that boundary. What crosses the boundary keeps the outer level's contract. A difference from the outer level with no such decision is an accident, and is corrected or ruled. Three standing decisions already do this: rfc-decision-5f8204bc, rfc-decision-2e0cd70a and rfc-decision-1e7c0c8e. rfc-decision-2a1e1590 is the one with an exact test.
+
+**Scope**: Any difference of pole between a level and the level that holds it, from the day this record is accepted. It does not list the reversals that exist, does not rule on any of them, and does not change the four decisions it cites. The reading of a container as a fractal of the whole system is a separate ruling and is not recorded here.
+
+**Governing Values**:
+- shared-coherence
+- semantic-integrity
+
+**Project Phase**: formation
+
+**Alternatives Considered**: (1) Forbid reversals: every level takes the pole of the whole. Rejected: four standing decisions already reverse, for stated reasons. (2) Allow them without a rule. Rejected: that is the present state, in which a stated reversal and an accident look the same.
+
+**Accepted Costs**: Reviewers must learn one more rule, judged by a reviewer with no automated check. The rule can be used to excuse a difference after the fact; it is valid only with the decision, the test and the consequence written down. Existing differences between levels that have no such decision become accidents on acceptance, and each is owed a correction or a ruling. Of the standing reversals only one has an exact test; the others have a test that can be read out of the decision and is not yet written as one.
+
+**Evidence**:
+- srs#1063 under srs#1060 (clean-up item C-007)
+- srs-programme note 'The reversal rule is adopted; proceed unattended, answering from the principles' (2026-11-29)
+- srs-programme note 'Four rulings on the consistency work: wider scope, the flip, form and function, the container as a fractal' (2026-11-29)
+- Working paper 'Reversals' (2026-11-29), sections 1, 3 and 6, attached to srs-programme finding a0051778
+- Pattern Grid inventories of the Cardinal, Fixed and Mutable lines (2026-11-29), attached to srs-programme finding a0051778
+- rfc-decision-cce3c00e (the grid decision this refines)
+- rfc-decision-5f8204bc, rfc-decision-2e0cd70a, rfc-decision-1e7c0c8e (standing reversals)
+- rfc-decision-2a1e1590 (a reversal with an exact test)
+
+**Review Trigger**: Review when a reversal is claimed without a written test or consequence, or when a reversal is found to repeat the outer level's machinery inside the nested level.
+
+
+**Title**: The system before the part: several features that serve one goal are replaced by one way
+
+**Status**: Accepted
+
+**Decision Date**: 2026-11-29
+
+**Decision Rationale**: Features are added one at a time, each on the evidence of a real use. That is the local pole, and it is how the standard has grown. The owner on 2026-11-29, shown five forms of filter: an early query was removed because it had no consistent language, and now there are multiple ways to achieve the same goal in different places; this is a tension between design based on real use cases and design for the system, and having found multiple ways to one goal the system is put before the part. The Conformance preference says one way over many. This record says what happens when many are found after the fact: they are replaced, by a migration, and not left side by side.
+
+**Decision**: Cell: Governance (Fire, systemic), migration over drift; the motion on axis 3-9, toward Shared Coherence. Mode: complicated. Refines rfc-decision-cce3c00e. When several features turn out to serve one goal, they are replaced by one way.
+
+**Scope**: What is done when several existing features are found to serve one goal. It does not say which features those are, and it starts no migration. Each replacement goes through its own door.
+
+**Governing Values**:
+- shared-coherence
+- semantic-integrity
+
+**Project Phase**: formation
+
+**Alternatives Considered**: (1) Keep each feature until evidence of harm. Rejected by the owner: the inconsistency is the harm, for a reader meeting the system for the first time. (2) Stop adding features on evidence of use. Rejected: use is how the goals are found; the rule applies once several ways are seen to serve one.
+
+**Accepted Costs**: Replacements are breaking changes and need migrations. A feature that fitted its first use well may fit less well in the one way. Whether several features serve one goal is a judgement.
+
+**Evidence**:
+- srs#1063 under srs#1060 (clean-up item C-007)
+- srs-programme note 'When several ways serve one goal, the system comes before the part' (2026-11-29)
+- srs-programme note 'A coherent, browsable repository comes before exports and protocols' (2026-11-29)
+- Measured in the three inventories: each capability has 8 to 11 forms (which generation 8, which thing is this 8, A stands in a relation to B 8, replaced by 8, is this right 9, what this is called 8, how change is authorised 10, what is inside this 11, a travelling copy 11)
+- rfc-decision-cce3c00e (the grid decision this refines)
+
+**Review Trigger**: Review when a replacement under this rule removes something a use needed and the one way cannot give, or at the Continuity flip, when replacing becomes more expensive.
+
+
+**Title**: A graph, not a tree: a tree is a representation fitted to an export or a menu
+
+**Status**: Accepted
+
+**Decision Date**: 2026-11-29
+
+**Decision Rationale**: An export format or a menu needs each thing in one place, and it is easy to make the system a tree to suit it. The owner on 2026-11-29, on giving each record one inside: making such an export possible does not require denying the graph nature of the system; underneath it is a multidimensional graph, and a tree is a representation that can match the parameters of an export, not the shape of the system.
+
+**Decision**: Cell: Containment (Earth, relational), declaration over location; the motion on axis 6-12. Mode: complicated. Refines rfc-decision-cce3c00e. The system is a graph. A tree is a representation fitted to an export or a menu.
+
+**Scope**: How a requirement for a tree is read in design and review: it belongs to the representation that needs it. It does not rule on whether contains gives each record one parent, and it does not change a container's one home, which the owner approved separately.
+
+**Governing Values**:
+- shared-coherence
+- semantic-integrity
+
+**Project Phase**: formation
+
+**Alternatives Considered**: (1) Make the system a tree. Rejected: records are in many containers and relations join anything to anything. (2) Refuse tree-shaped exports. Rejected: an export may be a tree; the tree is then the export's.
+
+**Accepted Costs**: A tree-shaped export drops what does not fit it and must say what it drops. Places where the system is a tree today are open questions under this rule and are not settled by it.
+
+**Evidence**:
+- srs#1063 under srs#1060 (clean-up item C-007)
+- srs-programme note 'The container system design is approved, decision by decision' (2026-11-29)
+- Working paper 'Reversals' (2026-11-29), section 5.1, attached to srs-programme finding a0051778
+- rfc-decision-cce3c00e (the grid decision this refines)
+
+**Review Trigger**: Review when contains is ruled on after revision 13, or when an export needs something of the system that only a tree can give.
+
+

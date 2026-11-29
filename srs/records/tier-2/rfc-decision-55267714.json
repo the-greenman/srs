@@ -1,0 +1,42 @@
+{
+  "instanceId": "55267714-2f46-4006-be70-eb0be89a659e",
+  "typeId": "6a000004-0000-4000-a000-000000000004",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "rfc-decision",
+  "fieldValues": {
+    "title": "The six axes are three, each applied in two contexts",
+    "decision_date": "2026-11-29",
+    "decision_rationale": "The owner asked for one more check before building on six axes: whether the six are three applied in different contexts. The check held. It follows from the grid as ruled, where modality is constant on the diagonals. Naming it lets a reader compare the two axes of one modality and expect the same kind of motion on both.",
+    "decision_statement": "Cell: Conformance (Air, systemic). Mode: complicated. Refines rfc-decision-cce3c00e. Opposite cells of the Pattern Grid share a modality, so the six axes are three: Cardinal, Fixed and Mutable. Each appears once on the Fire-Air diagonal and once on the Earth-Water diagonal. Cardinal is Versioning-Reference and Attribution-Repository. Fixed is Succession-Conformance and Identity-Assertion. Mutable is Description-Governance and Containment-Portability. The six axis preferences stand as they are.",
+    "decision_scope": "How the six axes are grouped when the grid is read. It changes no axis, no default pole and no boundary clause, and it does not say that the two axes of one modality must have the same preference.",
+    "governing_values": [
+      "shared-coherence",
+      "semantic-integrity"
+    ],
+    "project_phase": "formation",
+    "alternatives_considered": "(1) Leave the six axes as six. Rejected: the pairing is already in the grid and was found useful by three inventories, one for each modality. (2) Replace the six axis preferences with three. Rejected: nothing shows that the two contexts share a preference, and that would change the grid decision's position.",
+    "accepted_costs": "A reader may take the pairing to mean more than it says and carry a boundary clause from one context to the other. The three hinges the inventories found, one for each modality (the package boundary, the superseded obligation, meta), are observations and are not made rules here.",
+    "evidence_refs": [
+      "srs#1063 under srs#1060 (clean-up item C-007)",
+      "srs-programme note 'Capabilities are read from the grid: three axes in two contexts, poles and motion' (2026-11-29)",
+      "'Containers and sections: one model' (design, version 7, approved 2026-11-29), part M, attached to srs-programme finding a0051778 (M2)",
+      "Pattern Grid inventories of the Cardinal, Fixed and Mutable lines (2026-11-29), attached to srs-programme finding a0051778",
+      "rfc-decision-cce3c00e (the grid decision this refines)"
+    ],
+    "review_trigger": "Review if a proposal needs an axis that is not one of the three, or if the two contexts of one modality are found to move in opposite ways."
+  },
+  "lifecycleState": "accepted",
+  "tags": [
+    "topic:rfc",
+    "cell:conformance"
+  ],
+  "createdAt": "2026-11-29T14:34:08.181301976+00:00",
+  "updatedAt": "2026-11-29T14:34:08.445272740+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}
