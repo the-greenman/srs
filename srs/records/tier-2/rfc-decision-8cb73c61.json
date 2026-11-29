@@ -1,0 +1,42 @@
+{
+  "instanceId": "8cb73c61-cdfd-475f-b93e-3f5723fa9cc5",
+  "typeId": "6a000004-0000-4000-a000-000000000004",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "rfc-decision",
+  "fieldValues": {
+    "title": "An axis is read at three levels: the axis, its poles, and the motion between them",
+    "decision_date": "2026-11-29",
+    "decision_rationale": "The grid decision names the axes and gives each a default pole and a boundary clause. It does not say that the axis itself can hold a property. On 2026-11-29 the owner pointed to the markers work in muDemocracy, where some properties are based on an axis and not on a pole, and asked for the capabilities to be read from the six axes with poles and motion. Several defects found in the container design were one mistake: a property of the axis stored on a pole. The cell-by-cell placements in the three inventories are a first reading and are not adopted by this record.",
+    "decision_statement": "Cell: Conformance (Air, systemic). Mode: complicated. Refines rfc-decision-cce3c00e. An axis of the Pattern Grid is read at three levels: the axis, its two poles, and the motion between them. The motion is which pole governs by default and when the other pole governs instead. Some properties belong to the axis and not to either pole. No cell name, preference, default pole or boundary clause changes.",
+    "decision_scope": "How an axis of the grid is read, in the compass and in review. Governance of this repository only: no schema, record format, conformance rule or spec text changes. It places no construct in a cell.",
+    "governing_values": [
+      "shared-coherence",
+      "semantic-integrity"
+    ],
+    "project_phase": "formation",
+    "alternatives_considered": "(1) Keep two levels, poles and a default. Rejected: a property that sits between two poles then has to be forced onto one of them. (2) Add the axis objects found so far as a fixed list. Rejected: the list is a first reading; the rule is the reading, not the list.",
+    "accepted_costs": "One more thing to hold in mind when reading an axis. Which properties are of the axis is judged by a reviewer; no check is added.",
+    "evidence_refs": [
+      "srs#1063 under srs#1060 (clean-up item C-007)",
+      "srs-programme note 'Capabilities are read from the grid: three axes in two contexts, poles and motion' (2026-11-29)",
+      "'Containers and sections: one model' (design, version 7, approved 2026-11-29), part M, attached to srs-programme finding a0051778 (M2, M5)",
+      "Pattern Grid inventories of the Cardinal, Fixed and Mutable lines (2026-11-29), attached to srs-programme finding a0051778",
+      "rfc-decision-cce3c00e (the grid decision this refines)"
+    ],
+    "review_trigger": "Review when a property is found that fits none of the three levels, or when two reviewers place the same property at different levels."
+  },
+  "lifecycleState": "accepted",
+  "tags": [
+    "topic:rfc",
+    "cell:conformance"
+  ],
+  "createdAt": "2026-11-29T14:34:07.794111810+00:00",
+  "updatedAt": "2026-11-29T14:34:08.060003599+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

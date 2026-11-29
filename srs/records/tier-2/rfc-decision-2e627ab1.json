@@ -1,0 +1,42 @@
+{
+  "instanceId": "2e627ab1-ea78-4f7a-99e3-6e29ec8b2357",
+  "typeId": "6a000004-0000-4000-a000-000000000004",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "rfc-decision",
+  "fieldValues": {
+    "title": "The system before the part: several features that serve one goal are replaced by one way",
+    "decision_date": "2026-11-29",
+    "decision_rationale": "Features are added one at a time, each on the evidence of a real use. That is the local pole, and it is how the standard has grown. The owner on 2026-11-29, shown five forms of filter: an early query was removed because it had no consistent language, and now there are multiple ways to achieve the same goal in different places; this is a tension between design based on real use cases and design for the system, and having found multiple ways to one goal the system is put before the part. The Conformance preference says one way over many. This record says what happens when many are found after the fact: they are replaced, by a migration, and not left side by side.",
+    "decision_statement": "Cell: Governance (Fire, systemic), migration over drift; the motion on axis 3-9, toward Shared Coherence. Mode: complicated. Refines rfc-decision-cce3c00e. When several features turn out to serve one goal, they are replaced by one way.",
+    "decision_scope": "What is done when several existing features are found to serve one goal. It does not say which features those are, and it starts no migration. Each replacement goes through its own door.",
+    "governing_values": [
+      "shared-coherence",
+      "semantic-integrity"
+    ],
+    "project_phase": "formation",
+    "alternatives_considered": "(1) Keep each feature until evidence of harm. Rejected by the owner: the inconsistency is the harm, for a reader meeting the system for the first time. (2) Stop adding features on evidence of use. Rejected: use is how the goals are found; the rule applies once several ways are seen to serve one.",
+    "accepted_costs": "Replacements are breaking changes and need migrations. A feature that fitted its first use well may fit less well in the one way. Whether several features serve one goal is a judgement.",
+    "evidence_refs": [
+      "srs#1063 under srs#1060 (clean-up item C-007)",
+      "srs-programme note 'When several ways serve one goal, the system comes before the part' (2026-11-29)",
+      "srs-programme note 'A coherent, browsable repository comes before exports and protocols' (2026-11-29)",
+      "Measured in the three inventories: each capability has 8 to 11 forms (which generation 8, which thing is this 8, A stands in a relation to B 8, replaced by 8, is this right 9, what this is called 8, how change is authorised 10, what is inside this 11, a travelling copy 11)",
+      "rfc-decision-cce3c00e (the grid decision this refines)"
+    ],
+    "review_trigger": "Review when a replacement under this rule removes something a use needed and the one way cannot give, or at the Continuity flip, when replacing becomes more expensive."
+  },
+  "lifecycleState": "accepted",
+  "tags": [
+    "topic:rfc",
+    "cell:governance"
+  ],
+  "createdAt": "2026-11-29T14:34:10.127110116+00:00",
+  "updatedAt": "2026-11-29T14:34:10.384983597+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

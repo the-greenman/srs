@@ -8,7 +8,7 @@ Adding a charter-class ruling: add its id here AND write the section that cites 
 change — the guard fails on either half done alone.
 cce3c00e 9ee14517 7caca3a1 8f5aca2c b9d7096e 0750c62f 4431046e 0118e938 e99a9437
 c8704763 2a1e1590 53635966 628cf6c4 16b20c56 5f8204bc 8948e43f 1e7c0c8e c20fcff8
-b2ff7c91
+b2ff7c91 8cb73c61 55267714 b8f16d46 093f995d ff8d06ee 2ac33212 2e627ab1 5dda6635
 -->
 
 The charter's ambient surface — one hop from every session start, for the rule the charter itself
@@ -51,9 +51,9 @@ Default pole, plus the boundary clause that names when the other pole governs in
 
 | Axis | Default pole (kind: default) | Boundary clause (kind: rule) | Ratified in |
 |---|---|---|---|
-| 1–7 Versioning↔Reference | Semantic Integrity over Practical Expression | — | `rfc-decision-cce3c00e`, `rfc-decision-c8704763` |
+| 1–7 Versioning↔Reference | Semantic Integrity over Practical Expression | Moves toward Practical Expression when established meaning stays recoverable and a bounded presentation, authoring, diagnostic or review need would otherwise make correct information unusable (`mechanism-6c75ed59`) | `rfc-decision-cce3c00e`, `rfc-decision-c8704763` |
 | 2–8 Identity↔Assertion | Evolution over Continuity | Phase-bound: precommitted to flip to Continuity at the first full public release | `rfc-decision-cce3c00e`, `rfc-decision-2a1e1590`, `rfc-decision-53635966` |
-| 3–9 Description↔Governance | Shared Coherence over Local Autonomy | — | `rfc-decision-cce3c00e`, `rfc-decision-628cf6c4` |
+| 3–9 Description↔Governance | Shared Coherence over Local Autonomy | Moves toward Local Autonomy when a concern is genuinely presentation-owned, extension-owned, repository-local or implementation-private; local variation stays behind an explicit boundary (`mechanism-b77c2117`) | `rfc-decision-cce3c00e`, `rfc-decision-628cf6c4` |
 | 4–10 Attribution↔Repository | Office over Testimony (mythic register: Athena over Aphrodite) | Testimony fills gaps, never contradicts authority, and is promoted into office only by verification | `rfc-decision-cce3c00e`, `rfc-decision-16b20c56` |
 | 5–11 Succession↔Conformance | Reliability over Renewal | Standing contracts hold; renewal only as explicit supersession at a declared boundary | `rfc-decision-cce3c00e`, `rfc-decision-5f8204bc`, `rfc-decision-1e7c0c8e` |
 | 6–12 Containment↔Portability | Portability over Possession | A capability that exists only in place is captivity; the exception delegates to axis 3–9's explicit-local boundary | `rfc-decision-cce3c00e`, `rfc-decision-8948e43f` |
@@ -162,6 +162,40 @@ is one mechanism — SRS's declarable, checkable machinery — and, in a differe
 one document-authoring convention that no SRS implementation reads. A mechanism and a house style
 do not compete for the same job. The one place they could blur is a held rule, which is why a hold
 must name its machinery and its issue: the blur gets an end date instead of a habit.
+
+## Reading the grid
+
+Eight rules for reading the grid, ruled by the owner on 2026-11-29, one record each. Each refines
+`rfc-decision-cce3c00e`; none changes a cell name or a preference. The cell-by-cell placements of
+the 2026-11-29 inventories are a first reading and are **not** adopted by any of them.
+
+- **Three levels** (`rfc-decision-8cb73c61`, kind: **rule**) — an axis is read at three levels: the
+  axis, its two poles, and the motion between them (which pole governs by default, and when the
+  other does). Some properties belong to the axis, not to either pole.
+- **Three axes in two contexts** (`rfc-decision-55267714`, kind: **rule**) — opposite cells share a
+  modality, so the six axes are three: Cardinal (1–7, 4–10), Fixed (5–11, 2–8) and Mutable (3–9,
+  6–12), each once on the Fire–Air diagonal and once on the Earth–Water diagonal.
+- **Neighbours** (`rfc-decision-b8f16d46`, kind: **rule**) — the main boundary of a cell is with the
+  cells next to it in the sequence. Neighbours of other kinds (same element, same modality, same
+  level, the opposite cell) are named as that kind. Blurry placements are expected: place
+  relatively, record a confidence and the neighbour, revisit.
+- **The axis test** (`rfc-decision-093f995d`, kind: **test**) — a third test asked of every
+  proposal, beside the [cell check and the layer test](#two-review-tests): does this property belong
+  to a pole, to the object that sits between two poles (an outline entry, a relation, a document
+  part, a field row), or to the motion?
+- **The same-form check** (`rfc-decision-ff8d06ee`, kind: **test**) — a capability has one
+  definition, and the same form at every level where it appears.
+- **The reversal rule** (`rfc-decision-2ac33212`, kind: **rule**) — a nested level may take the
+  opposite pole from the level that holds it when a decision states it, gives the test for what it
+  covers, and names its consequence. The reversal stops the outer level's machinery at that
+  boundary; what crosses the boundary keeps the outer level's contract. A difference with no such
+  decision is an accident, to be corrected or ruled. Three standing decisions already do this
+  (`rfc-decision-5f8204bc`, `rfc-decision-2e0cd70a`, `rfc-decision-1e7c0c8e`);
+  `rfc-decision-2a1e1590` is the one with an exact test.
+- **The system before the part** (`rfc-decision-2e627ab1`, kind: **rule**) — when several features
+  turn out to serve one goal, they are replaced by one way.
+- **A graph, not a tree** (`rfc-decision-5dda6635`, kind: **rule**) — the system is a graph; a tree
+  is a representation fitted to an export or a menu.
 
 ## The source-of-truth map
 

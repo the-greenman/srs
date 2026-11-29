@@ -1,0 +1,44 @@
+{
+  "instanceId": "ff8d06ee-1bf4-4c0e-a6a6-78fe13ff876d",
+  "typeId": "6a000004-0000-4000-a000-000000000004",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "rfc-decision",
+  "fieldValues": {
+    "title": "The same-form check: a capability has one definition, and the same form at every level",
+    "decision_date": "2026-11-29",
+    "decision_rationale": "The owner on 2026-11-29: a set of capabilities is being reproduced in different ways in different areas because they were never identified directly, and there should be a growing consistency about the way the same capability is applied. The three inventories measured it: each capability has 8 to 11 forms. Order, for one, is a number in three places and a position in a fourth. The Conformance preference, one way over many, covers two mechanisms for one goal; this check applies it to one capability at several levels.",
+    "decision_statement": "Cell: Conformance (Air, systemic), one way over many. Mode: complicated. Refines rfc-decision-cce3c00e. The same-form check is asked at review: a capability has one definition, and the same form at every level where it appears.",
+    "decision_scope": "Review of proposals. It says what to ask of new work. It does not say which of the existing forms is kept, and it retires nothing.",
+    "governing_values": [
+      "shared-coherence",
+      "semantic-integrity"
+    ],
+    "project_phase": "formation",
+    "alternatives_considered": "(1) Rely on the one-way-per-goal check of the Charter Check. Rejected: that check looks for a second mechanism for the same goal, and missed the same capability under different names at different levels. (2) Keep a register of forms with counts. Not ruled here: it is a separate proposal.",
+    "accepted_costs": "Reviewers must learn one more check. It is judged by a reviewer and no automated check is added. Whether two things are the same capability is itself a judgement. The existing forms become a known debt with no plan in this record.",
+    "evidence_refs": [
+      "srs#1063 under srs#1060 (clean-up item C-007)",
+      "srs-programme note 'Common capabilities are being rebuilt in each area; foundations come in pairs' (2026-11-29)",
+      "srs-programme note 'Four rulings on the consistency work: wider scope, the flip, form and function, the container as a fractal' (2026-11-29)",
+      "Measured in the three inventories: each capability has 8 to 11 forms (which generation 8, which thing is this 8, A stands in a relation to B 8, replaced by 8, is this right 9, what this is called 8, how change is authorised 10, what is inside this 11, a travelling copy 11)",
+      "Pattern Grid inventories of the Cardinal, Fixed and Mutable lines (2026-11-29), attached to srs-programme finding a0051778",
+      "'Containers and sections: one model' (design, version 7, approved 2026-11-29), part M, attached to srs-programme finding a0051778 (M7)",
+      "rfc-decision-cce3c00e (the grid decision this refines)"
+    ],
+    "review_trigger": "Review when a forms register exists and can hold this check, or when the check is used to block a form that a level needs for a stated reason."
+  },
+  "lifecycleState": "accepted",
+  "tags": [
+    "topic:rfc",
+    "cell:conformance"
+  ],
+  "createdAt": "2026-11-29T14:34:09.338982322+00:00",
+  "updatedAt": "2026-11-29T14:34:09.603496032+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}
