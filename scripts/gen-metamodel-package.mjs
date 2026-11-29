@@ -1359,7 +1359,7 @@ function packageIndex() {
     // migration #2 (toRevision 2); this train's definition-layer removals under reject-unknown
     // (defaultValue both sites, deprecatedAt) and additions (FieldAssignment.description,
     // Type.lineage/provenance) are migration #3, stamped once here at Unit 1 landing.
-    dataModelRevision: 11,
+    dataModelRevision: 12,
     description: 'The self-hosted SRS meta-model (RFC-033/RFC-040): Field, Type, FieldAssignment, and value-objects expressed as SRS Type definitions. Frozen-seed source for docs/schema/2.0/{field,type}.json.',
     fields: FIELD_SPECS.map(([, name]) => `fields/${name}.json`),
     id: PACKAGE_ID,
