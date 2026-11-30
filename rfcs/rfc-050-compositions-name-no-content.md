@@ -1,5 +1,7 @@
 > **GitHub issue**: [the-greenman/srs#851](https://github.com/the-greenman/srs/issues/851)
 
+> **Status note (2026-11-29)**: The owner accepted this RFC on 2026-10-24 ([srs#851](https://github.com/the-greenman/srs/issues/851): "accept recommendations", "this is now accepted"). The status line below still reads Draft because nothing in this RFC has been folded into the canonical spec, and an Accepted RFC that is not folded fails `check-rfc-integration`. On 2026-11-29 the owner ruled that this RFC is absorbed by the container system design (design decision D8; ledger [srs#1060](https://github.com/the-greenman/srs/issues/1060)). It will be marked superseded when `dataModelRevision` 13 lands. Until then the status line is left as it is, and this note is the record of where the RFC stands.
+
 # RFC-050: Compositions name no content — remove container-id literals from section sources
 
 **Status**: Draft (Revision 3)
