@@ -2,7 +2,7 @@
 
 # RFC-038: Tree-authoritative repositories and conflict-free Git storage
 
-**Status**: Accepted (Revision 18)
+**Status**: Accepted (Revision 19)
 **Affects**: `RepositoryManifest` (`instanceIndex`, `containerIndex`, `sourceDocumentIndex`, `relationsChecksums`, `relationsPath`), `InstanceIndexEntry`, `ContainerIndexEntry`, `SourceDocumentIndexEntry`, `RelationsChecksumEntry`, `Relation` storage, `ext:repository` repository layout and archive format, `ext:json-store` (`.srsj`) membership and version gate, `ext:slices` (RFC-026 [R5], [R6], [R13]), `dataModelRevision`; `docs/schema/2.0/{manifest,relations-collection,relation-type}.json` a new `docs/schema/2.0/relation.json`, and three further schemas recorded as owed and absent (a `.revisions.json` sidecar schema, a `protocol.json` definition schema, and a `{srsj, manifest, data}` envelope schema that has never existed). Resolves a standing contradiction between the manifest schema / `RepositoryManifest` prose and RFC-012 [R6] / RFC-013 [R2] / I-80 / I-118. **Amends Accepted RFC-039 [R13]/[R14], RFC-026 [R5]/[R6]/[R13] and migration steps, RFC-013 [R6]/[R9], and RFC-017 [R2]/[R12].** Composed with RFC-039 (Accepted Rev 6 — `#242`) in one first-party cutover at a single `dataModelRevision: 2`. **Breaking (storage layer).**
 **Author**: the-greenman (epic-256 worker)
 **Date**: 2026-07-31
@@ -13,6 +13,7 @@
 
 | Rev | Date | Summary |
 |---|---|---|
+| 19 | 2026-11-30 | Door 3 amendment executing srs-programme decision f0c64ba4 (ratified by the owner 2026-11-27, session srs-programme#638, option B), recorded on the-greenman/srs#965: [R21]'s rejection of `dataModelRevision` ≤ 1 data no longer reports a bare generation failure when the migration registry can bring the corpus forward. A corpus whose declared `dataModelRevision` is below the engine's own, and that the registry can reach, is reported `container-migration-needed`, naming the pending registry entries in order, revisions 0 and 1 included (the same rule as RFC-052 [R7] and RFC-051); `storage-generation-unsupported` is kept for a corpus no registry entry can reach. No schema change, no `dataModelRevision` bump. |
 | 18 | 2026-11-14 | Door 3 amendment executing srs-programme decision ba478783 (ratified by the owner 2026-11-10, "Unrecognised instance content is carried with a warning"; it follows rfc-decision-2e0cd70a and mechanism f92f27a0): for the instance layer only (Records, Notes, Relations), an unrecognised top-level key is a non-fatal warning (`SRS038-R7-UNKNOWN-INSTANCE-KEY`) carved out of [R7] and [R24], the instance loads, and every write carries the key. [R7], [R8] and [R24]; no schema file changes. Definition-layer rules for packages are untouched, and the out-of-contract value of a known key is not decided here. |
 | 17 | 2026-10-20 | Door 3 amendment executing RFC-051 (the-greenman/srs#940, accepted): containers are stored per entry. [R5], [R8], [R9], [R13], [R14], [R22] and [R23]. Effective at `dataModelRevision` 11. |
 | 16 | 2026-10-20 | Door 3 amendment executing RFC-052 (the-greenman/srs#941, accepted): [R1]'s root-container exception removed, [R22]'s manifest clause, Change F's root-delete paragraph, Change K's retained list and root-container sentences, and Phase 2 read by the reading rule. Effective at `dataModelRevision` 10. |
@@ -50,6 +51,8 @@ The substance was ruled by the owner (srs-programme decision ba478783, ratified 
 **One-way-per-goal:** one carve-out in the reader replaces two incompatible rulings; no schema changes.
 
 **Layer test:** the behaviour is a reader and writer rule (implementation), the schemas stay the production contract.
+
+**Revision 19 (decision f0c64ba4).** Cell: cell:repository, cell:conformance. Decision mode: clear. Door 3: it executes a ratified owner ruling by amending an Accepted RFC's own surface, so the owner merges. Contradiction found: [R21] and RFC-052 [R7] gave two codes for a revision 0 or 1 corpus; the ruling makes [R7]'s form the rule wherever the registry reaches (one way over many). Layer test: a reader diagnostic, no schema change.
 
 ---
 
@@ -945,6 +948,8 @@ the closure `ext:slices` needs.
 > diagnostic naming the file and the expected generation, and MUST NOT coerce, partially read, or
 > migrate it in place. A **migration tool operating under an explicit opt-in** is exempt from this
 > rule; it is the only component permitted to read pre-generation-2 data.
+
+> **Amended by Revision 19 (decision f0c64ba4; no `dataModelRevision` bump, no schema change).** **[R21]**: a conforming reader that meets a repository or package whose declared `dataModelRevision` is below its own, and which the migration registry can bring forward (every revision 0 and 1 corpus the registry reaches included; an absent value means 0), MUST report it as `container-migration-needed`, naming the pending registry entries in order, exactly as RFC-052 [R7] and RFC-051 require for revision 9 and 10. `storage-generation-unsupported` is reported only for a corpus no registry entry can reach. The reader still MUST reject the data, naming the file and the expected generation, and MUST NOT coerce, partially read or migrate it in place; the migration-tool exemption is unchanged. [R21] and RFC-052 [R7] are one rule.
 
 > **[R22]** A routine instance create, update, or delete that is not an explicit container-membership
 > operation MUST NOT modify `manifest.json`, MUST NOT modify `manifest.container`, and MUST NOT
