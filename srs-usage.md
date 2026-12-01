@@ -416,7 +416,7 @@ EOF
 
 ### Updating a Record
 
-Fetch the current state first. Then send the **complete** `fieldValues` object — every field key, with changed values substituted. Omitting a key removes its value (key absence is the sole "unset" — RFC-039 I-132); required fields will fail validation if omitted:
+`record update` has two modes, chosen by `fieldValuesMode`. **`replace` is the default** (also what you get when the key is omitted): fetch the current state first, then send the **complete** `fieldValues` object — every field key, with changed values substituted. Omitting a key removes its value (key absence is the sole "unset" — RFC-039 I-132); required fields will fail validation if omitted. Sending only the field that changed in this mode wipes every other field:
 
 ```bash
 srs record get --repo <path> <instanceId> --pretty
@@ -430,6 +430,23 @@ srs record update --repo <path> <instanceId> <<'EOF'
 }
 EOF
 ```
+
+**Merge mode (opt-in).** Set `"fieldValuesMode": "merge"` to send only what changes. The input is a JSON Merge Patch (RFC 7386) onto the stored values; `fieldValues` is still required (send `{}` to change only tags):
+
+```bash
+srs record update --repo <path> <instanceId> <<'EOF'
+{
+  "fieldValuesMode": "merge",
+  "fieldValues": { "status": "done", "obsolete": null }
+}
+EOF
+```
+
+- A field you don't send is kept; `null` removes it together with its `fieldMeta` entry.
+- An object merges into a stored composite value key by key at every depth. An array or scalar replaces, so a list value is replaced whole. An object that nulls leave empty is removed, not stored as `{}`.
+- A sent `fieldMeta` overlays the stored map by key.
+- Merge refuses a `typeVersion` change (`invalid-input`). Migrate with replace mode and the complete values, so keys the new version dropped cannot survive.
+- Any other `fieldValuesMode` value is rejected.
 
 `fieldMeta` uses three-way semantics: **omit** (or `null`) to preserve stored per-field provenance; **empty object** (`{}`) to clear it; **non-empty object** to replace it. Tags follow the same three-way pattern (with arrays).
 
@@ -1934,7 +1951,8 @@ The tool set mirrors the discovery ladder and write workflows in this document. 
 - **`record_create`** — create a typed Tier-2 Record (`type` = `namespace/name`, `fieldValues` keyed by `Field.name` verbatim — read `type_schema` first; its property keys are exactly the carrier keys). Validation is enforced: missing required or unknown fields are rejected with diagnostics and **nothing is written**. Optional `containerId` adds to a container atomically.
 - **`relation_create`** — assert a typed binary relation (`source [relationType] target`, forward form only). The `relationType` must resolve to an installed `RelationTypeDefinition` (RFC-005/R3) — an unknown type is a validation error.
 - **`note_create`** — create a Tier-0 Note (free-text sections). Optional `containerId` adds to a container atomically.
-- **`record_update`** — replace the `fieldValues` of an existing Tier-2 Record (full replace, not a patch). Provide the complete set of field values you want stored. Optional `typeVersion` migrates the record to a different type version; omit to keep the stored version. Tag semantics: omit=preserve, `[]=`clear, `[...]=`replace. Returns the updated Record. Run `repo_validate` after to confirm consistency.
+- **`note_update`** — patch a Tier-0 Note's `title`, `tags` and `sections`. An omitted field is kept; `null` clears it, and so does `[]` for `tags` and `sections`; a value replaces (a list replaces the whole list). Retagging therefore no longer wipes the title. A call with nothing to change writes nothing. (CLI `note update` stays whole-object.) Callers that used to clear `title` or `tags` by omitting them must now send `null`.
+- **`record_update`** — update an existing Tier-2 Record. By default (`fieldValuesMode: "replace"`) this is a full replace, not a patch: provide the complete set of field values you want stored. With `fieldValuesMode: "merge"` it is a JSON Merge Patch: unsent fields are kept, `null` removes a field, objects merge recursively, arrays replace whole, and a `typeVersion` change is refused. Optional `typeVersion` migrates the record to a different type version; omit to keep the stored version. Tag semantics: omit=preserve, `[]=`clear, `[...]=`replace. Returns the updated Record. Run `repo_validate` after to confirm consistency.
 - **`record_transition`** — transition a record's lifecycle state as defined in its Type's lifecycle. Use `record_allowed_transitions` first to see which transitions are available. Supply either `to` (target state key) or `byTransition` (named transition, e.g. `promote`), not both. RFC-022: when the target state has a `requiresRelation` obligation, supply `fulfillment.newRecord` (spawn a successor) or `fulfillment.existingInstanceId` (adopt an existing instance). Returns the updated record, any warnings (e.g. final-state notice), and the fulfillment artifacts if spawned.
 - **`record_allowed_transitions`** — return the allowed next lifecycle transitions from a record's current state. Returns `currentState` (empty string if never transitioned), a list of transitions each with `name`/`to`/`toIsFinal`/`requiresRelation`, and `isImmutable`. Read this before calling `record_transition` — an unknown transition is rejected.
 - **`record_successor`** — create a successor Record and the linking relation in one atomic operation. The successor inherits the predecessor's `typeId` (and optionally a pinned `typeVersion`). `relationType` is `supersedes` or `refines`, or omitted to have the core derive it from the predecessor's lifecycle `requiresRelation` (RFC-022 R6/I-99; a structured error names the candidates when none or several). Validation is enforced before any write. Returns both the new Record and the linking Relation.
@@ -2005,6 +2023,9 @@ type: <namespace>/<typeName>    # or "note" for Tier-0 Notes
 
 ### The direct-write trap
 Repository membership is tree-authoritative: a record file discovered under a reserved instance root is a member of the repository simply by being there — the repository's catalog, enumerated from the tree, is the authoritative membership list (RFC-038 [R1]). There is no `manifest.json → instanceIndex` to consult; it is retired (RFC-038 [R2]). The manifest names the root container by `rootContainerId`, and the root container is stored in `containers/` like every other container (RFC-052, `dataModelRevision` 10). Each container is a directory `containers/<containerId>/` (RFC-051, `dataModelRevision` 11) of a one-line head and one one-line entry file per member: membership edits touch only the entries they change, so two agents adding to one container no longer conflict. Write them through `srs container members add/remove/move` as before; never hand-edit entry keys. The CLI enumerates and validates as it writes. A direct file write reaches the tree — and so becomes a member — without going through that validation, so a malformed or invalid file can enter the repository silently. The CLI manages this automatically. Direct file writes do not.
+
+### The partial-update wipe
+A default `record update` (`fieldValuesMode: "replace"`) stores exactly the `fieldValues` you send, so sending only the field that changed removes every other field. Either send the complete object, or opt in with `"fieldValuesMode": "merge"` and send only the change (`null` removes a field). MCP `note_update` is a patch: an omitted `title`, `tags` or `sections` is kept, and `null` clears it. See [Updating a Record](#updating-a-record).
 
 ### The typeId-wins rule
 A Record carries both `typeId`/`typeVersion` (authoritative) and `typeNamespace`/`typeName` (denormalized hints). If they conflict, `typeId` wins and the Record is invalid. Do not try to fix a broken Record by patching the name fields — fix the `typeId` or recreate the Record.
