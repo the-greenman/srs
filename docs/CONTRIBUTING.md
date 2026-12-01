@@ -19,3 +19,21 @@ Signed-off-by: Your Name <your.email@example.com>
 ```
 
 You can add this automatically by using `git commit -s` when committing changes.
+
+## Reading record diffs
+
+Prose in a record is stored as one escaped string, so a one-word edit shows in `git diff` as one very long line replaced by another. A display-only git `textconv` driver expands it. `.gitattributes` is committed, but the driver is local git config, so a fresh clone must install it once:
+
+```bash
+bash scripts/install-record-textconv.sh
+```
+
+After that, `git diff`, `git show` and `git log -p` show each record's prose one sentence per line. Bytes on disk, schemas and the spec are untouched, and a file the driver cannot parse is shown as it is.
+
+It does not help with:
+
+- merge conflicts: they still occur on the raw single line;
+- `git blame`: still line-level on the unexpanded file;
+- the pull request view on github.com: `textconv` is local config.
+
+For the first two, and for a quick read without the driver, `git diff --word-diff` works with no setup.

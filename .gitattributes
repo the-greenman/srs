@@ -1,0 +1,2 @@
+# Readable diffs for SRS records (display only; run scripts/install-record-textconv.sh once per clone, see docs/CONTRIBUTING.md)
+srs/records/**/*.json diff=srsrecord
