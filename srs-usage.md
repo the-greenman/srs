@@ -1376,7 +1376,8 @@ srs attachment link <instance_id> <document_id> --repo <path> [--pretty]
   "payload": {
     "instanceId": "aaaabbbb-0000-4000-8000-000000000001",
     "documentId": "4c2d9057-3ef5-40ad-a7d0-0a791b1cc782",
-    "sourceRefsCount": 1
+    "sourceRefsCount": 1,
+    "alreadyLinked": false
   }
 }
 ```
@@ -1384,7 +1385,7 @@ srs attachment link <instance_id> <document_id> --repo <path> [--pretty]
 **Validation rules:**
 - `<document_id>` must resolve in `manifest.sourceDocumentIndex` — the command returns `ok: false` if the document has not been indexed yet.
 - `<instance_id>` must be a tier-2 Record in the `instanceIndex` — Notes and TypedRecords are not supported.
-- Linking the same `(record, document)` pair twice returns `ok: false` (idempotent guard).
+- Linking the same `(record, document)` pair twice is a no-op, not an error: it returns `ok: true` with `alreadyLinked: true`, writes nothing and leaves `sourceRefsCount` unchanged, so retrying after a lost response is safe.
 
 The link is stored as a `sourceRef` on the record's `sourceRefs[]` array (not as a Relation edge — see "Relations vs sourceRefs" note above). `sourceRefsCount` in the payload reflects the total number of `sourceRefs` on the record after the operation.
 
@@ -1928,7 +1929,7 @@ The tool set mirrors the discovery ladder and write workflows in this document. 
 - **`find`** — the deterministic discovery query (ext:discovery): all axes optional and AND-combined (`typeId`, `typeNamespace`, `typeName`, `containerId`, `tag`, `lifecycleState`, `excludeLifecycleStates`, `tier`, `contentMatch`). Serves Tier 2 and Tier 0 (type and lifecycle filters exclude notes). Hits are BM25-ranked with a `score` by default (`rank: false` orders by `instanceId`); `contentMatch` matches every word in any order; `limit` defaults to 25. Hits carry `uri`, `typeId` (absent for notes) and `containerIds`; the reply carries `facets` over the whole match set, so `find {limit:0}` with no filters is the cheap repository map. An unknown type, `typeId` or `containerId` returns zero hits with a `warning:` diagnostic. `fieldFilters` (RFC-056) tests a Tier 2 Record's own field values: each filter names a Field by `fieldId` and carries exactly one of `in`, `notIn`, `range` (`{from?, to?}`, inclusive) or `missing`, and all filters must hold. On the CLI pass one filter per repeatable `--field-filter '<json>'`; MCP `find` and `similar` take a `fieldFilters` array. A filter with a bad shape refuses the query with `query-filter-malformed`, a filter its Field's datatype does not allow with `query-filter-misfit`; a `fieldId` that names no Field returns zero hits with a warning.
 - **`similar`** — `{instanceId, limit? (default 25), ...find filters}`: more-like-this. Find-shaped hits (instanceId, uri, label, type, score) ranked by BM25 overlap with the source's characteristic terms, never the source itself; `typeId`, `typeNamespace`, `typeName`, `containerId`, `tag`, `lifecycleState`, `tier` narrow candidates; no `contentMatch`. Lexical, no embeddings. Same as `srs find --similar`.
 - **`attachment_add`** — `{fileName, content | contentBase64, title?, subdir?, contentType?}`: store a file as a source document (content + `.meta.json` sidecar) and return its `documentId`. Exactly one of `content` (UTF-8 text) or `contentBase64`. Enforces the repository's `attachment_policy` (size / MIME / total): a violating file is a tool error and nothing is written. `full` profile only.
-- **`attachment_link`** — `{instanceId, documentId}`: attach a stored document to a Tier-2 record (`sourceRole: "attaches"`). Unknown document or duplicate link is a tool error. Blocked by the session write guard on a protected record.
+- **`attachment_link`** — `{instanceId, documentId}`: attach a stored document to a Tier-2 record (`sourceRole: "attaches"`). Unknown document is a tool error; linking an already-linked pair is a no-op that writes nothing and returns `alreadyLinked: true`. Blocked by the session write guard on a protected record.
 - **`neighbours`** — `{instanceId, relationType?, direction? (out|in; default both), limit? (default 25, max 100), offset?}`: bounded read of one Record's or Note's relation edges. Returns `total` and a page of `{direction, relationId, relationType, neighbour: {instanceId, uri, label, type}}`, never the neighbour record. Prefer it to the `context` resource for hub records.
 - **`read`** — `{uri}`: any `srs://<repoId>/…` resource (map, navigation, agent-index, tree, record, context, container, view, attachment, type, protocol, relation-types) returned exactly as `resources/read` would, for clients that call tools but not resources (claude.ai relay). Text capped at 96000 bytes: a longer resource is cut with a trailing `[truncated: …]` notice and `structuredContent.truncated: true` (use `find` limit/offset, `tree/{id}`, `container_outline` or `record/{id}` instead). Errors are the resource errors (`-32602`, `-32002`).
 - **`record_create`** — create a typed Tier-2 Record (`type` = `namespace/name`, `fieldValues` keyed by `Field.name` verbatim — read `type_schema` first; its property keys are exactly the carrier keys). Validation is enforced: missing required or unknown fields are rejected with diagnostics and **nothing is written**. Optional `containerId` adds to a container atomically.
