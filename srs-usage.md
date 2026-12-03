@@ -725,6 +725,23 @@ srs repo validate --repo <path> --pretty
 
 Read `ok`, then `payload.summary` and `payload.diagnostics` (objects). They are present on both `ok:true` and `ok:false`; a non-empty `diagnostics` array or `summary.errors > 0` means something is broken. Exit code `0` does not mean zero errors: the verdict is in the envelope, not the exit code.
 
+### Repository Guidance (`repo guidance get` / `repo guidance set`)
+
+A repository's `manifest.aiGuidance` tells agents what it holds and where to start. Set it with the command, never by editing `manifest.json`.
+
+```bash
+srs repo guidance get --repo <path>
+echo '{"summary":"...","navigationHints":["..."],"suggestedEntryPoints":["<instance id or path>"]}' | srs repo guidance set --repo <path>
+echo '{}' | srs repo guidance set --repo <path>      # removes the guidance
+```
+
+- `set` takes stdin `{summary?, navigationHints?, suggestedEntryPoints?}`. It replaces the whole guidance and touches nothing else in the manifest.
+- An entry point may be an instance id; it is stored as that instance's path. An entry point naming no instance is refused with `instance-not-found` and nothing is written.
+- `{}` (no field set) removes the guidance.
+- Payload of both commands: `{ "aiGuidance": { ... } | null }`, `null` when the manifest has none.
+
+**Guidance reaches MCP instructions.** An MCP server appends the repository's guidance to its `initialize` instructions, so an agent reads it before its first tool call. In single-repository mode it appends that repository's guidance. In registry mode it includes only the default member and the writable members (a read-only member contributes only when it is the default), within one combined size cap; guidance over the cap is cut and the rest counted. The text is quoted as the repository's own description, not as an instruction from the server.
+
 ### Managing Declared Extensions
 
 The manifest `declaredExtensions` array records which SRS extensions a repository uses. Three commands manage it:
