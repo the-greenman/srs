@@ -187,3 +187,28 @@ jobs:
           SRS_CLI_PATH: /tmp/srs-cli/srs
         run: node tests/arrangement-storage/run.mjs
 
+
+      # Rollout unit 1 (srs#1093; srs-programme decision 97d244a4, design v7 J3). The comparison
+      # needs the pinned binary, so it runs here, where that binary is fetched and checksummed.
+      # With no candidate engine it compares the pinned build with itself and must report zero;
+      # the external corpora are cloned fresh at the fixed commits in corpora.json. The difference
+      # reports are kept as an artifact.
+      - name: Run the render comparison (#1093)
+        working-directory: srs
+        env:
+          SRS_CLI_PATH: /tmp/srs-cli/srs
+        run: node scripts/compare-renders.mjs --report-dir /tmp/render-comparison
+
+      - name: Run the render comparison bite test (#1093)
+        working-directory: srs
+        env:
+          SRS_CLI_PATH: /tmp/srs-cli/srs
+        run: node tests/render-comparison/run.mjs
+
+      - name: Keep the render comparison reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: render-comparison-reports
+          path: /tmp/render-comparison
+          if-no-files-found: ignore
