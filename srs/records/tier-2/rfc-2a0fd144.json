@@ -12,13 +12,13 @@
     "proposal_artifact_path": "rfcs/rfc-030-field-allowed-values-rename.md",
     "content": "The normative spec named a Field (Tier 2) property `selectOptions`, while the JSON Schema (docs/schema/2.0/field.json), the reference Rust engine (srs-core::Field::allowed_values), and every published Field instance already used `allowedValues`. This RFC corrects the spec prose -- and a second, previously-unnoticed schema drift in docs/schema/2.0/package-bundle.json's embedded Field shape -- to the already-shipped name `allowedValues`, with no breaking change to any schema, engine, or instance data. TypedField (Tier 1) is unrelated and untouched -- its `selectOptions` property is correctly named in both spec and schema. This RFC renames text originally authored by RFC-006 (vocabulary/Term substrate) without altering its exclusivity or resolution semantics."
   },
-  "lifecycleState": "accepted",
+  "lifecycleState": "implemented",
   "tags": [
     "topic:rfc",
     "construct:field",
     "concern:naming"
   ],
   "createdAt": "2026-07-27T21:53:26.175238497+00:00",
-  "updatedAt": "2026-08-28T13:58:15.391020941+00:00",
+  "updatedAt": "2026-12-03T18:19:36.737003801+00:00",
   "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
 }
