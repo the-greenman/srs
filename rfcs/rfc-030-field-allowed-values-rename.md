@@ -2,7 +2,7 @@
 
 # RFC-030: Rename Field's normative `selectOptions` property to `allowedValues`
 
-**Status**: Accepted (Revision 3)
+**Status**: Implemented (Revision 4)
 **Affects**: `com.semanticops.srs/field` (Field definition), version-semantics table, vocabulary/Term substrate (V3 invariant, four-vocabularies table), `docs/schema/2.0/package-bundle.json` (embedded Field shape); builds on RFC-006 (vocabulary/Term substrate, Accepted), which authored the `vocabularyRef`/`selectOptions` exclusivity text and invariant V3 this RFC renames
 **Author**: the-greenman (from issue the-greenman/srs#232)
 **Date**: 2026-07-27
@@ -16,6 +16,7 @@
 | 1 | 2026-07-27 | Initial draft |
 | 2 | 2026-07-27 | Review round 1: added Change D (`package-bundle.json` embedded Field shape also says `selectOptions` — spec integrity review found a second schema file, not zero schema impact as originally claimed); narrowed the "no other record mentions" claim and added a non-normative note on one stale instance description; added explicit re-render step; demoted R2/R3 from Conformance Rules to Scope notes (not independently testable spec rules); cited RFC-006 as the RFC whose text this renames; removed a misleading V3 cross-reference in Change A; noted RFC-004 (Draft, unaffected) carries the same stale name for its own future review. |
 | 3 | 2026-07-27 | Accepted — zero blocking findings after Revision 2 review. Implementation started on branch `rfc/030-field-allowed-values-rename`. |
+| 4 | 2026-12-03 | Implemented. The rename is in the canonical records and `package-bundle.json` carries `allowedValues` (the-greenman/srs#240, closed); no `selectOptions` remains as a Field-definition property in the spec records or schemas. Status bookkeeping only; no normative change. |
 
 ---
 

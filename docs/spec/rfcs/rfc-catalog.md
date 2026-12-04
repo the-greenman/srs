@@ -656,7 +656,7 @@ RFC-043 Door 3 amendment (Revision 6, 2026-10-01, effective at dataModelRevision
 
 **RFC Number**: 030
 
-**Status**: Accepted
+**Status**: Implemented
 
 **Author**: the-greenman (from issue the-greenman/srs#232)
 
@@ -678,7 +678,7 @@ schema:package-bundle.json
 
 **RFC Number**: 031
 
-**Status**: Accepted
+**Status**: Implemented
 
 **Author**: Claude Code (agent), on behalf of the repository owner (from issue the-greenman/srs#238)
 
@@ -723,11 +723,11 @@ type:com.semanticops.srs/exact-type-ref
 
 **RFC Number**: 032
 
-**Status**: Accepted
+**Status**: Implemented
 
 **Author**: Claude Code (agent), on behalf of the repository owner (from issue the-greenman/srs#261; delivers Task #257, folds in #239)
 
-**Affected Components**: docs/schema/2.0/field.json (valueType → fieldType model, Changes A–D/F); docs/schema/2.0/type.json (RequiresRelation.relationType → list, Change F; FieldAssignment cardinality props deprecated pending #242; Rev-7 conditional-required predicate description); docs/schema/2.0/package-bundle.json (embedded Field parity); docs/schema/2.0/theme.json and document-view.json (Rev-7 extension-rule predicates). RFC-032 Rev 7 also amends RFC-012 [R8]/I-120 Text Projection, RFC-019 [R6]/I-94 conditional-required, ext:themes-l1 [T-9], and ext:views-l2 [N+1], including the transition-only FieldAssignment.repeatable conjunct and its atomic Phase-B removal gate. Tier-1 TypedField.valueType stays unchanged until its explicit #242 Phase-B disposition. Rev 8 (srs#729): [R3] widened from string-only to string-or-integer for valueDomain, matching the implementation (srs#534) and the spec repo's own `com.semanticops.srs/tier` field; docs/schema/2.0/projection-rules.md's mapping table updated to match, no schema JSON changed.
+**Affected Components**: docs/schema/2.0/field.json (valueType → fieldType model, Changes A–D/F); docs/schema/2.0/type.json (RequiresRelation.relationType → list, Change F; FieldAssignment cardinality props removed at the #242 Phase B cutover (RFC-039); Rev-7 conditional-required predicate description); docs/schema/2.0/package-bundle.json (embedded Field parity); docs/schema/2.0/theme.json and document-view.json (Rev-7 extension-rule predicates). RFC-032 Rev 7 also amends RFC-012 [R8]/I-120 Text Projection, RFC-019 [R6]/I-94 conditional-required, ext:themes-l1 [T-9], and ext:views-l2 [N+1], including the transition-only FieldAssignment.repeatable conjunct and its atomic Phase-B removal gate. Tier-1 TypedField.valueType stays unchanged until its explicit #242 Phase-B disposition. Rev 8 (srs#729): [R3] widened from string-only to string-or-integer for valueDomain, matching the implementation (srs#534) and the spec repo's own `com.semanticops.srs/tier` field; docs/schema/2.0/projection-rules.md's mapping table updated to match, no schema JSON changed.
 
 <!-- srs-integration:v1
 schema:field.json
@@ -744,7 +744,7 @@ ext:views-l2
 
 **Proposal Artifact Path**: rfcs/rfc-032-composite-field-range.md
 
-**Content**: To self-host its meta-model (epic #256), SRS must describe Field/Type in its own type system — but Field.valueType is a closed scalar enum that cannot express nested objects, lists, typed references, constraints, or open extension bags, and it conflates four axes (#239). This RFC replaces valueType with an orthogonal fieldType model (datatype × cardinality × value-domain × format × constraints) where datatype may be a reference to another Type (ref, inline or reference), a value-of-a-sibling-type (dependent), or an open string-keyed collection (map). It subsumes FieldGroup into the ref mechanism (actual removal + instance migration gated with #242) and resolves every apparent union as dependent-typing, cardinality, a discriminated family, or a map. No sum-type construct is added. Delivered here as a SCRIPTED, TESTED migration: docs/schema/2.0/{field,type}.json edited to the new model; a deterministic transform (scripts/migrate-rfc-032-field-type.mjs over scripts/lib/rfc-032-fieldtype.mjs) rewrote all 95 legacy field definitions per Change H (idempotent, R1–R11-validated, minimal-diff); a runnable paper proof (11/11), a per-row migration test (Change H), and a conformance fixture exercising every mode with committed Change-G projection goldens (tests/rfc-032/) all pass under scripts/validate-all.mjs. Breaking at the definition layer (owner: no external consumers; a stable public spec must not freeze a flawed model). Full text: rfcs/rfc-032-composite-field-range.md. Revision 7 records the owner-ratified post-acceptance erratum for four legacy valueType-subset rules: exact fieldType predicates, complete new-datatype/string-format dispositions, the unchanged transitional Tier-1 rule, and fail-closed criteria for removing the legacy repeatable conjunct only in #242 Phase B. Revision 8 (srs#729, Door 3): [R3]'s valueDomain restriction widened from datatype==string to datatype==string-or-integer, matching the implementation's long-standing behavior (srs#534) and closing the drift against the spec repo's own tier Field.
+**Content**: To self-host its meta-model (epic #256), SRS must describe Field/Type in its own type system — but Field.valueType is a closed scalar enum that cannot express nested objects, lists, typed references, constraints, or open extension bags, and it conflates four axes (#239). This RFC replaces valueType with an orthogonal fieldType model (datatype × cardinality × value-domain × format × constraints) where datatype may be a reference to another Type (ref, inline or reference), a value-of-a-sibling-type (dependent), or an open string-keyed collection (map). It subsumes FieldGroup into the ref mechanism (removal + instance migration were gated with #242 and landed at its Phase B cutover, RFC-039) and resolves every apparent union as dependent-typing, cardinality, a discriminated family, or a map. No sum-type construct is added. Delivered here as a SCRIPTED, TESTED migration: docs/schema/2.0/{field,type}.json edited to the new model; a deterministic transform (scripts/migrate-rfc-032-field-type.mjs over scripts/lib/rfc-032-fieldtype.mjs) rewrote all 95 legacy field definitions per Change H (idempotent, R1–R11-validated, minimal-diff); a runnable paper proof (11/11), a per-row migration test (Change H), and a conformance fixture exercising every mode with committed Change-G projection goldens (tests/rfc-032/) all pass under scripts/validate-all.mjs. Breaking at the definition layer (owner: no external consumers; a stable public spec must not freeze a flawed model). Full text: rfcs/rfc-032-composite-field-range.md. Revision 7 records the owner-ratified post-acceptance erratum for four legacy valueType-subset rules: exact fieldType predicates, complete new-datatype/string-format dispositions, the unchanged transitional Tier-1 rule, and fail-closed criteria for removing the legacy repeatable conjunct only in #242 Phase B. Revision 8 (srs#729, Door 3): [R3]'s valueDomain restriction widened from datatype==string to datatype==string-or-integer, matching the implementation's long-standing behavior (srs#534) and closing the drift against the spec repo's own tier Field.
 
 
 **Title**: RFC-035: JSON Schema emitter — projecting the self-hosted meta-model (records → 2020-12)
@@ -796,7 +796,7 @@ I-13
 
 **RFC Number**: 037
 
-**Status**: Accepted
+**Status**: Implemented
 
 **Author**: the-greenman
 
@@ -834,13 +834,13 @@ Revision 5 (srs#827, Door 3): `FieldView` gains an optional `labelMode`, `"inlin
 
 **RFC Number**: 039
 
-**Status**: Accepted
+**Status**: Implemented
 
 **Author**: the-greenman
 
-**Affected Components**: The Tier-2 `Record` instance carrier: `fieldValues` changes from an array of `{fieldId, value}` pairs to an object keyed by `Field.name` verbatim, whose value space is one recursive rule identical to RFC-032 `projectField`'s instance space — making a Record valid against its Type's projected JSON Schema by construction. Retires FieldGroup, `Type.fieldGroups`, `groupValues`, `ext:repeatable-fields` `entries`, and the deprecated `FieldAssignment.{repeatable,minItems,maxItems}` trio; relocates per-value provenance to a parallel `fieldMeta` sibling; reconciles Tier-1 `TypedField.valueType`/`selectOptions` to an inline `fieldType`. Narrows RFC-035 [R4]'s name projection to the in-scope meta-model Types and fixes verbatim `Field.name` keys for domain Types. Establishes `Field.name` uniqueness within a Type's effective field set. Discharges obligations RFC-032 (Change E, OQ4), RFC-033, RFC-035, RFC-036 (`document-view-output.json`, `theme.json` [CR-036-18], [CR-036-19], Open Question 3) and RFC-037 ([FR-037-14]) deferred to #242 by name; records conflicts with RFC-012 and RFC-031 for Phase B. Phase A is design and migration plan only — no schema file is edited and no data is migrated; the cutover is Phase B, composed with RFC-038 in one first-party release train.
+**Affected Components**: The Tier-2 `Record` instance carrier: `fieldValues` changes from an array of `{fieldId, value}` pairs to an object keyed by `Field.name` verbatim, whose value space is one recursive rule identical to RFC-032 `projectField`'s instance space — making a Record valid against its Type's projected JSON Schema by construction. Retires FieldGroup, `Type.fieldGroups`, `groupValues`, `ext:repeatable-fields` `entries`, and the deprecated `FieldAssignment.{repeatable,minItems,maxItems}` trio; relocates per-value provenance to a parallel `fieldMeta` sibling; reconciles Tier-1 `TypedField.valueType`/`selectOptions` to an inline `fieldType`. Narrows RFC-035 [R4]'s name projection to the in-scope meta-model Types and fixes verbatim `Field.name` keys for domain Types. Establishes `Field.name` uniqueness within a Type's effective field set. Discharges obligations RFC-032 (Change E, OQ4), RFC-033, RFC-035, RFC-036 (`document-view-output.json`, `theme.json` [CR-036-18], [CR-036-19], Open Question 3) and RFC-037 ([FR-037-14]) deferred to #242 by name; records conflicts with RFC-012 and RFC-031 for Phase B. Phase A was the design and migration plan; the cutover, Phase B, landed composed with RFC-038 in one first-party release train (srs#242, closed), so both phases are delivered.
 
-Phase A folds **no** canonical record or schema artifact — its normative changes land at the Phase-B cutover — so it declared its `srs-integration:v1` manifest at the Phase-B cutover (below); the interim grandfather entry in `rfcs/integration-allowlist.json` is removed with it.
+Phase A folded no canonical record or schema artifact; its normative changes landed at the Phase-B cutover, where the `srs-integration:v1` manifest below was declared and the interim grandfather entry in `rfcs/integration-allowlist.json` was removed.
 
 <!-- srs-integration:v1
 schema:record.json
@@ -1222,7 +1222,7 @@ cell:portability
 
 **RFC Number**: 045
 
-**Status**: Accepted
+**Status**: Implemented
 
 **Author**: design dialogue draft; owner rulings of 2026-10-02 folded in (the-greenman/srs#858)
 
@@ -1240,7 +1240,7 @@ mechanism:bundled-readme-write-rule
 mechanism:package
 -->
 
-**Dependency Refs**: Builds on RFC-003 (Draft, Revision 5: the Package Bundle; whole-package export acceptance tracked in srs#857), RFC-017 (Accepted: the deterministic .srs archive), RFC-033 (Accepted: dataModelRevision), RFC-038 (Accepted: reserved locations [R5], application content [R10], snapshots [R17]), RFC-044 (Accepted: package-bundle.json patch and the alignment check). Consults rfc-decision-cce3c00e, rfc-decision-8948e43f, rfc-decision-1967b8eb, rfc-decision-2e0cd70a, rfc-decision-628cf6c4, rfc-decision-c8704763, rfc-decision-1e7c0c8e, rfc-decision-c20fcff8, rfc-decision-9ee14517, rfc-decision-0118e938, rfc-decision-6523cf5e, rfc-decision-7caca3a1, rfc-decision-e99a9437, rfc-decision-991c062f.
+**Dependency Refs**: Builds on RFC-003 (Accepted since; Revision 5 when this RFC was accepted: the Package Bundle; whole-package export accepted in srs#857), RFC-017 (Accepted: the deterministic .srs archive), RFC-033 (Accepted: dataModelRevision), RFC-038 (Accepted: reserved locations [R5], application content [R10], snapshots [R17]), RFC-044 (Accepted: package-bundle.json patch and the alignment check). Consults rfc-decision-cce3c00e, rfc-decision-8948e43f, rfc-decision-1967b8eb, rfc-decision-2e0cd70a, rfc-decision-628cf6c4, rfc-decision-c8704763, rfc-decision-1e7c0c8e, rfc-decision-c20fcff8, rfc-decision-9ee14517, rfc-decision-0118e938, rfc-decision-6523cf5e, rfc-decision-7caca3a1, rfc-decision-e99a9437, rfc-decision-991c062f.
 
 **Proposal Artifact Path**: rfcs/rfc-045-self-describing-artifacts-readme.md
 
@@ -1418,11 +1418,11 @@ cell:conformance
 
 **RFC Number**: 056
 
-**Status**: Accepted
+**Status**: Implemented
 
 **Author**: agent:rfc-drafter (draft); the owner accepted it 2026-11-22 on the-greenman/srs#1044
 
-**Affected Components**: `DiscoveryQuery` gains `fieldFilters` (`discovery.json`, and the inline copy in `composition.json`, kept identical by `check-discovery-query-defs-identical`); the mechanisms Field filters, Field filter values, Field filter comparison and Field filter refusals under the Discovery concept; a documented closure exclusion for `fieldFilters` (no metamodel change); a Door 3 revision row on RFC-012. Conformance fixtures land after srs-rust#1240, on a held branch. No stored shape changes, no `dataModelRevision` bump.
+**Affected Components**: `DiscoveryQuery` gains `fieldFilters` (`discovery.json`, and the inline copy in `composition.json`, kept identical by `check-discovery-query-defs-identical`); the mechanisms Field filters, Field filter values, Field filter comparison and Field filter refusals under the Discovery concept; a documented closure exclusion for `fieldFilters` (no metamodel change); a Door 3 revision row on RFC-012. Conformance fixtures landed after srs-rust#1240 (delivered in srs-rust#1693), as `fieldFilters` scenarios in conformance/discovery. No stored shape changes, no `dataModelRevision` bump.
 
 <!-- srs-integration:v1
 schema:discovery.json
