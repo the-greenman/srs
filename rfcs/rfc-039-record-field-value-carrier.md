@@ -2,7 +2,7 @@
 
 # RFC-039: Name-keyed `fieldValues` — the recursive Record value carrier
 
-**Status**: Accepted (Revision 7)
+**Status**: Implemented (Revision 8)
 **Affects**: `Record` (Tier 2), `TypedRecord` (Tier 1), `FieldValue`, `FieldValueEntry`, `FieldGroupValue`/`FieldGroupEntry` (`ext:field-groups`), `ext:repeatable-fields`, `FieldAssignment.{repeatable,minItems,maxItems}`, `Type.fieldGroups`, `dataModelRevision`; `docs/schema/2.0/{record,typed-record,type}.json` and `docs/schema/2.0/projection-rules.md`. Builds on RFC-032 (Accepted — composite field range), RFC-035 (Accepted — schema emitter / projection rules; **this RFC narrows its [R4]** ([R2a]) to the in-scope meta-model Types), RFC-036 (Accepted — composite rendering), RFC-037 (Accepted Rev 3 — field-row baseline). Composed with RFC-038 (#296, Draft) in one first-party cutover. **Breaking (instance layer).**
 **Author**: the-greenman (epic-256 worker)
 **Date**: 2026-07-31
@@ -13,6 +13,7 @@
 
 | Rev | Date | Summary |
 |---|---|---|
+| 8 | 2026-12-03 | Implemented. Phase B, the cutover composed with RFC-038's storage cutover, landed under the-greenman/srs#242 (closed 2026-08-15): the revision-2 carrier in srs-rust#808, the corpus migration, the client adoption and srs-vscode#93. The integration manifest was declared at that cutover and the grandfather entry retired. The "Phase A only" passages now say both phases are delivered. Status bookkeeping only; no normative change. |
 | 7 | 2026-11-05 | **Non-normative row (RFC-053, the-greenman/srs#998).** The *Blast radius* statement that `x-srs-field-id` is retired is reversed for the authoring projection: the keyword returns as an identity annotation, not as a bridge. Conformance rules, `rfc-decision-7d3dda60` and the migration are untouched. |
 | 1 | 2026-07-31 | Initial draft. Phase A of #242: design and migration plan only, no implementation. |
 | 2 | 2026-07-31 | Review round 1. **Blocking fixes:** added **Change E.2** (the definition-layer `FieldGroup` → composite transform, with naming/UUID/version-bump rules — previously the instance transform referenced a Field key nothing produced); **removed `null`** from the value space ([R5]) because it falsified the by-construction claim against RFC-032 Change G's null-free projection (0/1318 in corpus); added **Change I** discharging RFC-036's `document-view-output.json` / `theme.json` / [CR-036-19] deferrals and RFC-037 [FR-037-14]'s alias sunset; added **Change J** + [R14] discharging the reference-integrity deferral three Accepted RFCs left to #242; added the **Fold-in targets** section (I-22–I-27 retired; new invariants owed; anticipated integration manifest); made the transform **total** over eight schema-legal branches; added the **muSrs corpus audit** prerequisite. **Corrected baseline** to **1318** values / **355** Tier-2 Records after finding a second record root (`package/records/`, 7 instances, no `$schema`) — [R13] now forbids glob enumeration. **Should-fixes:** [R16]–[R18] (uniform list-wrapping, what the projected schema describes, instance key order); blast radius evidenced for `srs-rust` (39 files / 6 crates, incl. `srs-gov`) and `srs-web` flagged unevidenced; `x-srs-field-id` retirement stated; RFC-019 conflict named; Change C rebuts the issue's actual third option; added **Cross-references**; OQ2 given a landing place; OQ1 declines RFC-033:407 explicitly rather than silently. |
@@ -39,7 +40,7 @@ The migration is specified in both layers — a definition pass that converts ea
 composite Field over a minted range Type and strips the deprecated cardinality trio, then an instance
 pass over five first-party trees — and is written to **abort rather than skip** on every
 schema-legal input the new shape cannot express. This is Phase A: the design and the migration plan
-only. The cutover is Phase B and lands atomically with RFC-038.
+only. The cutover is Phase B and landed atomically with RFC-038 (srs#242, closed); both phases are delivered.
 
 Two side-effects are flagged for review rather than buried: this RFC **narrows an Accepted rule**
 (RFC-035 [R4], via [R2a]) and **establishes a `Field.name` uniqueness rule that does not exist today**
