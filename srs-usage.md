@@ -1406,6 +1406,14 @@ srs attachment link <instance_id> <document_id> --repo <path> [--pretty]
 
 The link is stored as a `sourceRef` on the record's `sourceRefs[]` array (not as a Relation edge — see "Relations vs sourceRefs" note above). `sourceRefsCount` in the payload reflects the total number of `sourceRefs` on the record after the operation.
 
+### Unlinking an attachment from a record
+
+```bash
+srs attachment unlink <instance_id> <document_id> --repo <path> [--pretty]
+```
+
+Removes the `attaches` `sourceRef` between the record and the document (the inverse of `attachment link`); the file stays in the repository. The payload is `{instanceId, documentId, refsRemoved, alreadyUnlinked}`. Unlinking a pair that is not linked is a no-op, not an error: it returns `ok: true` with `refsRemoved: 0` and `alreadyUnlinked: true` and writes nothing, so retrying after a lost response is safe. An unknown document or record is still an error.
+
 ### Resolving attachments for a document view
 
 After rendering a `document_view` (which surfaces a list of record instance IDs), use `attachment resolve-view-attachments` to look up the source-document attachments for each record in one call. Input is read from stdin.
@@ -1947,6 +1955,7 @@ The tool set mirrors the discovery ladder and write workflows in this document. 
 - **`similar`** — `{instanceId, limit? (default 25), ...find filters}`: more-like-this. Find-shaped hits (instanceId, uri, label, type, score) ranked by BM25 overlap with the source's characteristic terms, never the source itself; `typeId`, `typeNamespace`, `typeName`, `containerId`, `tag`, `lifecycleState`, `tier` narrow candidates; no `contentMatch`. Lexical, no embeddings. Same as `srs find --similar`.
 - **`attachment_add`** — `{fileName, content | contentBase64, title?, subdir?, contentType?}`: store a file as a source document (content + `.meta.json` sidecar) and return its `documentId`. Exactly one of `content` (UTF-8 text) or `contentBase64`. Enforces the repository's `attachment_policy` (size / MIME / total): a violating file is a tool error and nothing is written. `full` profile only.
 - **`attachment_link`** — `{instanceId, documentId}`: attach a stored document to a Tier-2 record (`sourceRole: "attaches"`). Unknown document is a tool error; linking an already-linked pair is a no-op that writes nothing and returns `alreadyLinked: true`. Blocked by the session write guard on a protected record.
+- **`attachment_unlink`** — `{instanceId, documentId}`: remove the `attaches` sourceRef between a record and a document (the inverse of `attachment_link`); the file stays. Unlinking a pair that is not linked is a no-op that writes nothing and returns `alreadyUnlinked: true`; an unknown document or record is a tool error.
 - **`neighbours`** — `{instanceId, relationType?, direction? (out|in; default both), limit? (default 25, max 100), offset?}`: bounded read of one Record's or Note's relation edges. Returns `total` and a page of `{direction, relationId, relationType, neighbour: {instanceId, uri, label, type}}`, never the neighbour record. Prefer it to the `context` resource for hub records.
 - **`read`** — `{uri}`: any `srs://<repoId>/…` resource (map, navigation, agent-index, tree, record, context, container, view, attachment, type, protocol, relation-types) returned exactly as `resources/read` would, for clients that call tools but not resources (claude.ai relay). Text capped at 96000 bytes: a longer resource is cut with a trailing `[truncated: …]` notice and `structuredContent.truncated: true` (use `find` limit/offset, `tree/{id}`, `container_outline` or `record/{id}` instead). Errors are the resource errors (`-32602`, `-32002`).
 - **`record_create`** — create a typed Tier-2 Record (`type` = `namespace/name`, `fieldValues` keyed by `Field.name` verbatim — read `type_schema` first; its property keys are exactly the carrier keys). Validation is enforced: missing required or unknown fields are rejected with diagnostics and **nothing is written**. Optional `containerId` adds to a container atomically.
