@@ -2,7 +2,7 @@
 
 # RFC-056: Discovery filters on a record's own field values
 
-**Status**: Accepted (Revision 9)
+**Status**: Implemented (Revision 10)
 **Affects**:
 - `ext:discovery` (RFC-012, Accepted Revision 14; this RFC amends its surface, and RFC-012 gains a revision-history line at the fold).
 - `DiscoveryQuery` in `discovery.json` and its inline copy in `composition.json`.
@@ -16,7 +16,7 @@ Builds on:
 - RFC-039 (the name-keyed value carrier, Accepted);
 - RFC-053 (field id beside field name, Implemented).
 
-Uses, without depending on its outcome, the rule by which a Type's bare `fieldId` resolves (proposed by RFC-055, srs#1029, open).
+Uses, without depending on its outcome, the rule by which a Type's bare `fieldId` resolves (RFC-055, srs#1029, Accepted).
 **Author**: design dialogue draft (Claude Code, for the owner), from the research on srs#726
 **Date**: 2026-11-21
 
@@ -55,6 +55,7 @@ Uses, without depending on its outcome, the rule by which a Type's bare `fieldId
 | 7 | 2026-11-22 | Owner rulings on every Open Question, all as recommended: OQ1 and OQ2 are recorded as decisions at acceptance (OQ2 with its review trigger), OQ6 accepts independently of RFC-055, OQ7 accepts all thirteen mechanics, and the deferrals OQ3–OQ5 are agreed. |
 | 8 | 2026-11-22 | Accepted by the owner (2026-11-22). Fold correction: the metamodel is not changed. A field filter's shape is almost entirely the srs#543 class of gap (`oneOf`, mixed-type value lists, number-or-date bounds), so `fieldFilters` is excluded from the closure whole, as `DocumentSection.source` and `View.fieldViews` are, rather than modelled as `field-filter` and `value-range` Types with most of their content excluded. Spec records authored in `srs/srs`. |
 | 9 | 2026-11-22 | Door 1 correction (srs#1046): Change F's fixture count is two Vocabularies, not one, as the built fixture needed. |
+| 10 | 2026-12-03 | Implemented. `fieldFilters` shipped in `find` and discovery-query sections in the-greenman/srs-rust#1693 (#1240, closed 2026-11-27), with the schema mirrors synced in #1689; the held conformance fixture is merged and `conformance/discovery/scenarios.json` carries the `fieldFilters` scenarios. The compatibility prose that said older readers refuse the filter "until srs-rust implements this RFC" now says the pinned build supports it, and the RFC-055 reference reads Accepted. Status bookkeeping only; no normative change. |
 
 ---
 
@@ -149,7 +150,7 @@ A `DiscoveryQuery` can select records by type, tag, container, lifecycle state a
 
 An agent or a section wants records of a given kind, records in a given state, or records dated in a given period. Each of those is a fact already stated on the record, in a field. None of them can be selected:
 - `contentMatch` searches text segments of string fields only. RFC-012 [R8] excludes date, number and boolean fields from the text projection, so "dated in August" cannot even be phrased as text.
-- Facets (RFC-053) report how many records carry each value of a closed field. Nothing lets a query narrow to one value. srs-rust#1240 asks for exactly that drill-down, and is blocked on this RFC.
+- Facets (RFC-053) report how many records carry each value of a closed field. Nothing lets a query narrow to one value. srs-rust#1240 asked for exactly that drill-down; it is closed and delivered through this RFC.
 
 ### Problem 2: repositories work around it with derived tags that go stale
 
@@ -458,12 +459,12 @@ Schema changes must be synced to:
 - Every stored query and every Composition section in the first-party corpora (the spec, srs-programme, srs-context and muSrs) is unchanged, and selects exactly what it selected before.
 - No record, Field, Type or Vocabulary changes.
 
-**Older software refuses the new filter.** Both schemas reject unknown properties (`additionalProperties: false`, kept deliberately by `rfc-decision-2e0cd70a`). Until srs-rust implements this RFC, these readers refuse a query or section that uses `fieldFilters`:
+**Older software refuses the new filter.** Both schemas reject unknown properties (`additionalProperties: false`, kept deliberately by `rfc-decision-2e0cd70a`). Before the srs-rust build that implements this RFC (srs-rust#1693), these readers refuse a query or section that uses `fieldFilters`; the pinned build now supports it, and the other two follow their pins:
 - the pinned srs-rust build, behind the `srs` CLI and the MCP server's `find`;
 - srs-web, which reads through the WASM binding;
 - srs-vscode, which calls the CLI.
 
-The implementation follow-up is srs-rust#1240, widened from closed-field equality to this RFC. When it lands, `find` (CLI, MCP and WASM) gains the axis, and sections can use it.
+The implementation follow-up was srs-rust#1240, widened from closed-field equality to this RFC. It has landed, so `find` (CLI, MCP and WASM) has the axis, and sections can use it.
 
 **Conformance.** Four existing conformance sets grow by one (Change F). The fixture change lands after the srs-rust build that implements this RFC, in the four steps given in Change F. The only red window is the routine `schema-drift` interval before the mirrors sync. The reference implementation never fails its own `ext:discovery` conformance test.
 
