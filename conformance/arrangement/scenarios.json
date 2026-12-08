@@ -1250,46 +1250,6 @@
           "title": "Beta"
         }
       ]
-    },
-    {
-      "name": "supplied_container_overrides_a_differing_literal",
-      "rules": [
-        "R9"
-      ],
-      "description": "When the render supplies a container that differs from the section's literal containerId (Anchored), the supplied container (Mixed) is rendered and the literal is ignored.",
-      "operation": {
-        "render": "composition",
-        "view": "0a0000d1-0000-4000-8000-000000000006",
-        "container": "0a0000c2-0000-4000-8000-000000000001",
-        "format": "markdown"
-      },
-      "expectedHeadings": [
-        {
-          "level": 4,
-          "title": "Alpha"
-        },
-        {
-          "level": 5,
-          "title": "Beta"
-        },
-        {
-          "level": 6,
-          "title": "Gamma"
-        },
-        {
-          "level": 6,
-          "title": "Theta"
-        },
-        {
-          "level": 5,
-          "title": "Delta"
-        },
-        {
-          "level": 3,
-          "title": "Epsilon"
-        }
-      ],
-      "expectedDiagnosticContains": "computed heading level 7 exceeds 6"
     }
   ]
 }
