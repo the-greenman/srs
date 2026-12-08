@@ -23,12 +23,12 @@ obligation.
   arranged section on `Anchored`). One `precedes` relation, Epsilon precedes Alpha, created with
   `relation create`, disagrees with the root container's entry order (the [R12] scenario shows
   navigation ignores it).
-- `scenarios.json` has 40 scenarios covering [R1] to [R5], [R7] to [R13], [R19] and [R20].
+- `scenarios.json` has 39 scenarios covering [R1] to [R5], [R7] to [R13], [R19] and [R20].
   Every expectation was captured from the build.417 CLI (srs-rust 0a46716) running against
   this fixture, then checked against the rule it cites; `json_projection_carries_depth` ([R11]), the six [R19]/[R20] scenarios and
   the ten render and Composition scenarios added for [R7], [R8], [R9] and [R10] (heading levels to
   depth 4 and the clamp at 6, `typeFilter` promotion and an excluded anchor, the three [R10] refusals,
-  a rule section flattening a nested container, and a supplied container against a literal), and the nine added for the-greenman/srs#978 (move,
+  a rule section flattening a nested container, and a supplied container against a literal, removed at Revision 14: see the pending scenarios below), and the nine added for the-greenman/srs#978 (move,
   outdent, depth jump, identity descendant, navigation against a disagreeing `precedes`, the retired
   keys, flattening) were captured from the pinned build.554 CLI.
 - Two keys are new for these scenarios and a runner must handle them: the operation
@@ -108,3 +108,10 @@ Not yet in `scenarios.json`: every expectation there is captured from a build, a
 - `anchor_cannot_be_set_to_a_non_member` ([R7], [R3]): `container update` of `Outline` (`0a0000c1-...`) with `anchorInstanceId` set to an instance that is not an entry of it.
 - `container_create_refuses_a_non_member_anchor` ([R7], [R3]): `container create` supplying an `anchorInstanceId` that names no entry of the new container.
 - `identity_cannot_be_set_to_a_non_member` ([R7], [R3]): `container update` of the root container with `identityInstanceId` set to a non-member.
+
+## Pending scenarios (RFC-043 Revision 14, decision 83b841f1)
+
+`supplied_container_overrides_a_differing_literal` is removed: it asserted ruling Q, which Revision 14 supersedes. Its replacements are not yet in `scenarios.json`, because every expectation there is captured from a build and no build implements [R9] as amended until srs-rust#1510 lands. Capture them from the first build that does, then move them into `scenarios.json`. Both render the Composition `0a0000d1-...-000000000006`, whose one arranged section names `Anchored` (`0a0000c3-...`).
+
+- `supplied_container_never_replaces_a_literal` ([R9]): supplying `Mixed` (`0a0000c2-...`), which no section names, gives an error diagnostic and renders no section (`expectedOutcome: error-diagnostic`).
+- `supplied_container_selects_the_section_that_names_it` ([R9]): supplying `Anchored` selects that section; the headings equal those of `arranged_section_uses_its_literal_container_when_none_supplied`.
