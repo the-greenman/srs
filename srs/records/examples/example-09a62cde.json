@@ -6,9 +6,9 @@
   "typeName": "example",
   "fieldValues": {
     "title": "The `PackageRef` shape",
-    "content": "`PackageRef`, in pseudo-IDL:\n\n```typescript\n{\n  mode: \"local\" | \"remote\"  // renamed from \"external\" (rfc-decision-c8704763)\n\n  // local: definitions live in the repository under package/\n  path?: string           // relative path to package.json; default: \"package/package.json\"\n\n  // remote: definitions are expected pre-installed in the consumer's registry\n  packageId?: UUID\n  packageName?: string\n  packageVersion?: string\n}\n```"
+    "content": "`PackageRef`, in pseudo-IDL:\n\n```typescript\n{\n  mode: \"local\" | \"remote\"  // renamed from \"external\" (rfc-decision-c8704763)\n\n  // local: the primary package always lives at package/package.json (RFC-014 Revision 6, decision b7ce7400)\n  path?: string           // omitted, or \"package/package.json\"; any other value is reported (primary-package-path-not-default)\n\n  // remote: definitions are expected pre-installed in the consumer's registry\n  packageId?: UUID\n  packageName?: string\n  packageVersion?: string\n}\n```"
   },
   "createdAt": "2026-09-06T17:00:43.053240741+00:00",
-  "updatedAt": "2026-09-06T17:05:14.658048308+00:00",
+  "updatedAt": "2026-12-08T14:13:26.867008731+00:00",
   "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
 }

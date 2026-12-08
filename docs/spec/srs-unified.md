@@ -2999,7 +2999,7 @@ Reference to the package supplying Field and Type definitions for this repositor
 
 Example: the `PackageRef` shape.
 
-When `packageRef` is absent, all Type and Field definitions are expected pre-installed. When `mode` is `"local"`, the package at `path` must be `mode: "bundled"` and must include all Fields and Types referenced by any Tier 2 Record in the repository (see Invariant 50).
+When `packageRef` is absent, all Type and Field definitions are expected pre-installed. When `mode` is `"local"`, the singular `packageRef` names the primary package, which always lives at `package/package.json`: `path` is omitted or names that place, and a conforming validator reports any other value with the error `primary-package-path-not-default` (RFC-014 Revision 6, decision b7ce7400). `path` keeps its meaning for `packageRefs` entries, which name sub-packages at their own boundary directories. The primary package at that place must be `mode: "bundled"` and must include all Fields and Types referenced by any Tier 2 Record in the repository (see Invariant 50).
 
 
 ###### The `PackageRef` shape
@@ -3010,8 +3010,8 @@ When `packageRef` is absent, all Type and Field definitions are expected pre-ins
 {
   mode: "local" | "remote"  // renamed from "external" (rfc-decision-c8704763)
 
-  // local: definitions live in the repository under package/
-  path?: string           // relative path to package.json; default: "package/package.json"
+  // local: the primary package always lives at package/package.json (RFC-014 Revision 6, decision b7ce7400)
+  path?: string           // omitted, or "package/package.json"; any other value is reported (primary-package-path-not-default)
 
   // remote: definitions are expected pre-installed in the consumer's registry
   packageId?: UUID
