@@ -6,6 +6,8 @@ Specification: SRS 2.0-draft, data model revision 12. Part of the [SRS specifica
 
 **Referenced Type Id**: 4c000042-0000-4000-a000-000000000042
 
+**Referenced Type Version**: 1
+
 **Presentation Profile**: property-table-and-pseudo-idl
 
 **Content**: Generated from the resolved effective `conformance-scenario` Type — regenerate with `node scripts/gen-type-reference-tables.mjs` (RFC-040 Change J, #274 ratified ledger). Do not hand-edit.
