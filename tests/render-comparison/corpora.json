@@ -1,0 +1,20 @@
+{
+  "$comment": "Rollout unit 1 (srs#1093, srs-programme decision 97d244a4, design v7 J3): every corpus the comparison covers. `path` is relative to the srs checkout, or, with `repository` and `commit`, to a fresh clone of that repository at that fixed commit (never a sibling checkout, srs-rust#874). `reach: \"not read\"` lists a corpus the job cannot read yet, with what it needs in `needs`; the job does not fail on it. Moving a `commit` forward is a deliberate edit, so a run is the same run.",
+  "corpora": [
+    { "id": "spec", "path": "srs" },
+    { "id": "gallery", "path": "docs/spec/examples/gallery-project-v2" },
+    { "id": "conformance-arrangement", "path": "conformance/arrangement/fixture-repo" },
+    { "id": "conformance-discovery", "path": "conformance/discovery/fixture-repo" },
+    { "id": "conformance-relations", "path": "conformance/relations/fixture-repo" },
+    { "id": "conformance-field-identity", "path": "conformance/field-identity/fixture-repo" },
+    { "id": "srs-programme", "repository": "the-greenman/srs-programme", "commit": "747d47be307713b9b8a3cbdf7c140effba4ad2ee", "path": "." },
+    { "id": "clerk-handbook", "repository": "the-greenman/clerk", "commit": "3ce3ee0a7805f4226cb5b03e79a174a51445061f", "path": "handbook" },
+    { "id": "semanticops-source", "repository": "the-greenman/semanticops.com", "commit": "1272bf45c1f3bacd44b5b1855c58937478e212bc", "path": "source" },
+    { "id": "semanticops-meeting", "repository": "the-greenman/semanticops.com", "commit": "1272bf45c1f3bacd44b5b1855c58937478e212bc", "path": "examples/meeting" },
+    { "id": "srs-web-help", "repository": "the-greenman/srs-web", "commit": "aadcbceb3d11bbbdb7920b4ceac22b60fb2eaec9", "path": "help" },
+    { "id": "srs-context", "reach": "not read", "needs": "the-greenman/srs-context is private: a read-only token as an srs Actions secret, or that repository's own CI running scripts/compare-renders.mjs" },
+    { "id": "mudemocracy-musrs", "reach": "not read", "needs": "the-greenman/muDemocracy.org (muSrs/) is private: a read-only token as an srs Actions secret, or its own CI running the script" },
+    { "id": "srs-rust-fixtures", "reach": "not read", "needs": "the srs-rust test fixtures are deliberately broken corpora (broken/ and clean/ pairs): a decision on which clean/ fixtures count as corpora" },
+    { "id": "outside-corpora", "reach": "not read", "needs": "greenmans_creation, the-organization-context, livewyer-insight, the LTH repositories and party-utility (design J6): read access to each, or each repository's own CI running the script" }
+  ]
+}
