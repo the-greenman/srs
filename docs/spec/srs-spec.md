@@ -1129,6 +1129,8 @@ The Foundation group is required for all conforming implementations.
 
 **Referenced Type Id**: 4c000001-0000-4000-a000-000000000001
 
+**Referenced Type Version**: 1
+
 **Presentation Profile**: property-table-and-pseudo-idl
 
 **Content**: Generated from the resolved effective `field` Type — regenerate with `node scripts/gen-type-reference-tables.mjs` (RFC-040 Change J, #274 ratified ledger). Do not hand-edit.
@@ -1175,6 +1177,8 @@ field {
 ##### Generated reference: `Type`
 
 **Referenced Type Id**: 4c000002-0000-4000-a000-000000000002
+
+**Referenced Type Version**: 1
 
 **Presentation Profile**: property-table-and-pseudo-idl
 
@@ -1257,6 +1261,8 @@ field-assignment {
 
 **Referenced Type Id**: 4c000015-0000-4000-a000-000000000015
 
+**Referenced Type Version**: 1
+
 **Presentation Profile**: property-table-and-pseudo-idl
 
 **Content**: Generated from the resolved effective `note-section` Type — regenerate with `node scripts/gen-type-reference-tables.mjs` (RFC-040 Change J, #274 ratified ledger). Do not hand-edit.
@@ -1287,6 +1293,8 @@ note-section {
 ##### Generated reference: `Note`
 
 **Referenced Type Id**: 4c000016-0000-4000-a000-000000000016
+
+**Referenced Type Version**: 1
 
 **Presentation Profile**: property-table-and-pseudo-idl
 
@@ -1323,6 +1331,8 @@ note {
 
 **Referenced Type Id**: 4c000014-0000-4000-a000-000000000014
 
+**Referenced Type Version**: 1
+
 **Presentation Profile**: property-table-and-pseudo-idl
 
 **Content**: Generated from the resolved effective `source-reference` Type — regenerate with `node scripts/gen-type-reference-tables.mjs` (RFC-040 Change J, #274 ratified ledger). Do not hand-edit.
@@ -1357,6 +1367,8 @@ source-reference {
 ##### Generated reference: `Record`
 
 **Referenced Type Id**: 4c000017-0000-4000-a000-000000000017
+
+**Referenced Type Version**: 1
 
 **Presentation Profile**: property-table-and-pseudo-idl
 
@@ -1451,6 +1463,8 @@ Custom types not covered by these should use `namespace/name` format (e.g. `com.
 
 **Referenced Type Id**: 4c000018-0000-4000-a000-000000000018
 
+**Referenced Type Version**: 1
+
 **Presentation Profile**: property-table-and-pseudo-idl
 
 **Content**: Generated from the resolved effective `relation` Type — regenerate with `node scripts/gen-type-reference-tables.mjs` (RFC-040 Change J, #274 ratified ledger). Do not hand-edit.
@@ -1485,6 +1499,8 @@ relation {
 ##### Generated reference: `Container`
 
 **Referenced Type Id**: 4c000019-0000-4000-a000-000000000019
+
+**Referenced Type Version**: 1
 
 **Presentation Profile**: property-table-and-pseudo-idl
 
@@ -1528,6 +1544,8 @@ container {
 ##### Generated reference: `Vocabulary`
 
 **Referenced Type Id**: 4c00001e-0000-4000-a000-00000000001e
+
+**Referenced Type Version**: 1
 
 **Presentation Profile**: property-table-and-pseudo-idl
 
@@ -1574,6 +1592,8 @@ vocabulary {
 
 **Referenced Type Id**: 4c00001c-0000-4000-a000-00000000001c
 
+**Referenced Type Version**: 1
+
 **Presentation Profile**: property-table-and-pseudo-idl
 
 **Content**: Generated from the resolved effective `term` Type — regenerate with `node scripts/gen-type-reference-tables.mjs` (RFC-040 Change J, #274 ratified ledger). Do not hand-edit.
@@ -1619,6 +1639,8 @@ term {
 
 **Referenced Type Id**: 4c00001f-0000-4000-a000-00000000001f
 
+**Referenced Type Version**: 1
+
 **Presentation Profile**: property-table-and-pseudo-idl
 
 **Content**: Generated from the resolved effective `lifecycle` Type — regenerate with `node scripts/gen-type-reference-tables.mjs` (RFC-040 Change J, #274 ratified ledger). Do not hand-edit.
@@ -1663,6 +1685,8 @@ lifecycle {
 ##### Generated reference: `RelationTypeDefinition`
 
 **Referenced Type Id**: 4c000023-0000-4000-a000-000000000023
+
+**Referenced Type Version**: 1
 
 **Presentation Profile**: property-table-and-pseudo-idl
 
@@ -5465,6 +5489,8 @@ srs/conformance/discovery/
 
 **Referenced Type Id**: 4c000022-0000-4000-a000-000000000022
 
+**Referenced Type Version**: 1
+
 **Presentation Profile**: property-table-and-pseudo-idl
 
 **Content**: Generated from the resolved effective `source-document-meta` Type — regenerate with `node scripts/gen-type-reference-tables.mjs` (RFC-040 Change J, #274 ratified ledger). Do not hand-edit.
@@ -5511,6 +5537,8 @@ source-document-meta {
 ##### Generated reference: `Manifest`
 
 **Referenced Type Id**: 4c00002e-0000-4000-a000-00000000002e
+
+**Referenced Type Version**: 1
 
 **Presentation Profile**: property-table-and-pseudo-idl
 
@@ -5567,6 +5595,8 @@ manifest {
 
 **Referenced Type Id**: 4c00003c-0000-4000-a000-00000000003c
 
+**Referenced Type Version**: 1
+
 **Presentation Profile**: property-table-and-pseudo-idl
 
 **Content**: Generated from the resolved effective `view` Type — regenerate with `node scripts/gen-type-reference-tables.mjs` (RFC-040 Change J, #274 ratified ledger). Do not hand-edit.
@@ -5610,6 +5640,8 @@ view {
 
 **Referenced Type Id**: 4c00003a-0000-4000-a000-00000000003a
 
+**Referenced Type Version**: 1
+
 **Presentation Profile**: property-table-and-pseudo-idl
 
 **Content**: Generated from the resolved effective `field-view` Type — regenerate with `node scripts/gen-type-reference-tables.mjs` (RFC-040 Change J, #274 ratified ledger). Do not hand-edit.
@@ -5649,6 +5681,8 @@ field-view {
 
 **Referenced Type Id**: 4c00003b-0000-4000-a000-00000000003b
 
+**Referenced Type Version**: 1
+
 **Presentation Profile**: property-table-and-pseudo-idl
 
 **Content**: Generated from the resolved effective `record-property-view` Type — regenerate with `node scripts/gen-type-reference-tables.mjs` (RFC-040 Change J, #274 ratified ledger). Do not hand-edit.
@@ -5678,6 +5712,8 @@ record-property-view {
 
 **Referenced Type Id**: 4c000025-0000-4000-a000-000000000025
 
+**Referenced Type Version**: 1
+
 **Presentation Profile**: property-table-and-pseudo-idl
 
 **Content**: Generated from the resolved effective `export-config` Type — regenerate with `node scripts/gen-type-reference-tables.mjs` (RFC-040 Change J, #274 ratified ledger). Do not hand-edit.
@@ -5704,6 +5740,8 @@ export-config {
 ##### Generated reference: `Composition`
 
 **Referenced Type Id**: 4c000037-0000-4000-a000-000000000037
+
+**Referenced Type Version**: 1
 
 **Presentation Profile**: property-table-and-pseudo-idl
 
@@ -5758,6 +5796,8 @@ composition {
 
 **Referenced Type Id**: 4c000024-0000-4000-a000-000000000024
 
+**Referenced Type Version**: 1
+
 **Presentation Profile**: property-table-and-pseudo-idl
 
 **Content**: Generated from the resolved effective `discovery-query` Type — regenerate with `node scripts/gen-type-reference-tables.mjs` (RFC-040 Change J, #274 ratified ledger). Do not hand-edit.
@@ -5799,6 +5839,8 @@ discovery-query {
 
 **Referenced Type Id**: 4c000040-0000-4000-a000-000000000040
 
+**Referenced Type Version**: 1
+
 **Presentation Profile**: property-table-and-pseudo-idl
 
 **Content**: Generated from the resolved effective `text-segment` Type — regenerate with `node scripts/gen-type-reference-tables.mjs` (RFC-040 Change J, #274 ratified ledger). Do not hand-edit.
@@ -5826,6 +5868,8 @@ text-segment {
 
 **Referenced Type Id**: 4c000041-0000-4000-a000-000000000041
 
+**Referenced Type Version**: 1
+
 **Presentation Profile**: property-table-and-pseudo-idl
 
 **Content**: Generated from the resolved effective `expected-segments` Type — regenerate with `node scripts/gen-type-reference-tables.mjs` (RFC-040 Change J, #274 ratified ledger). Do not hand-edit.
@@ -5852,6 +5896,8 @@ expected-segments {
 ##### Generated reference: `ConformanceScenario`
 
 **Referenced Type Id**: 4c000042-0000-4000-a000-000000000042
+
+**Referenced Type Version**: 1
 
 **Presentation Profile**: property-table-and-pseudo-idl
 
@@ -5885,6 +5931,8 @@ conformance-scenario {
 ##### Generated reference: `Theme`
 
 **Referenced Type Id**: 4c00004a-0000-4000-a000-00000000004a
+
+**Referenced Type Version**: 1
 
 **Presentation Profile**: property-table-and-pseudo-idl
 
@@ -5937,6 +5985,8 @@ theme {
 
 **Referenced Type Id**: 4c00004b-0000-4000-a000-00000000004b
 
+**Referenced Type Version**: 1
+
 **Presentation Profile**: property-table-and-pseudo-idl
 
 **Content**: Generated from the resolved effective `srsj-envelope` Type — regenerate with `node scripts/gen-type-reference-tables.mjs` (RFC-040 Change J, #274 ratified ledger). Do not hand-edit.
@@ -5966,6 +6016,8 @@ srsj-envelope {
 
 **Referenced Type Id**: 4c00003d-0000-4000-a000-00000000003d
 
+**Referenced Type Version**: 1
+
 **Presentation Profile**: property-table-and-pseudo-idl
 
 **Content**: Generated from the resolved effective `field-ref` Type — regenerate with `node scripts/gen-type-reference-tables.mjs` (RFC-040 Change J, #274 ratified ledger). Do not hand-edit.
@@ -5990,6 +6042,8 @@ field-ref {
 ##### Generated reference: `ProtocolStage`
 
 **Referenced Type Id**: 4c00003e-0000-4000-a000-00000000003e
+
+**Referenced Type Version**: 1
 
 **Presentation Profile**: property-table-and-pseudo-idl
 
@@ -6032,6 +6086,8 @@ protocol-stage {
 
 **Referenced Type Id**: 4c00003f-0000-4000-a000-00000000003f
 
+**Referenced Type Version**: 1
+
 **Presentation Profile**: property-table-and-pseudo-idl
 
 **Content**: Generated from the resolved effective `protocol` Type — regenerate with `node scripts/gen-type-reference-tables.mjs` (RFC-040 Change J, #274 ratified ledger). Do not hand-edit.
@@ -6071,6 +6127,8 @@ protocol {
 
 **Referenced Type Id**: 4c00001a-0000-4000-a000-00000000001a
 
+**Referenced Type Version**: 1
+
 **Presentation Profile**: property-table-and-pseudo-idl
 
 **Content**: Generated from the resolved effective `relation-spec` Type — regenerate with `node scripts/gen-type-reference-tables.mjs` (RFC-040 Change J, #274 ratified ledger). Do not hand-edit.
@@ -6101,6 +6159,8 @@ relation-spec {
 ##### Generated reference: `Blueprint`
 
 **Referenced Type Id**: 4c00001b-0000-4000-a000-00000000001b
+
+**Referenced Type Version**: 1
 
 **Presentation Profile**: property-table-and-pseudo-idl
 

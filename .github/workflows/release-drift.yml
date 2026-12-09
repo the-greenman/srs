@@ -96,7 +96,7 @@ env:
   # registry migration. It refuses revision-11 data and build.680 refuses
   # revision-12 data, so the corpus migration and this bump land together
   # (srs#1027). Builds 696 to 704 carry the same support but stayed drafts.
-  SRS_RUST_CLI_TAG: v0.1.0-build.705
+  SRS_RUST_CLI_TAG: v0.1.0-build.729
 
 jobs:
   check-release-drift:
@@ -186,6 +186,15 @@ jobs:
         env:
           SRS_CLI_PATH: /tmp/srs-cli/srs
         run: node tests/arrangement-storage/run.mjs
+
+      # RFC-055 Change B conformance (srs#1031, srs#1098): a LINEAGE reference resolves to the
+      # highest installed version, in both load orders. A build that falls back to load order
+      # fails here.
+      - name: Run RFC-055 LINEAGE resolution scenarios (#1098)
+        working-directory: srs
+        env:
+          SRS_CLI_PATH: /tmp/srs-cli/srs
+        run: node tests/lineage-resolution/run.mjs
 
 
       # Rollout unit 1 (srs#1093; srs-programme decision 97d244a4, design v7 J3). The comparison

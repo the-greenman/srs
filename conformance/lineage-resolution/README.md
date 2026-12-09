@@ -33,10 +33,9 @@ version accepts could be written only into the repository where that version res
 (cases 2, 3 `3`, and 4) were written in the reversed order and brought across with `repo merge-apply`;
 the string `"x"` was written in the forward order and brought the other way.
 
-- **Blocked on srs-rust#1660.** The pinned build (`v0.1.0-build.705`) resolves a Field, Vocabulary and
-  Lifecycle by load order, so `fixture-repo/` fails cases 2, 3 and 4 against it. `fixture-repo-reversed/`
-  passes, and so does case 1 in both (a View already resolves by highest version). The check is
-  registered in the `pinned-cli` tier, so no gate runs it until a conforming build is pinned.
+- **Gated from build.729.** A build before srs-rust#1660 (such as `v0.1.0-build.705`) resolves a Field,
+  Vocabulary and Lifecycle by load order, so `fixture-repo/` fails cases 2, 3 and 4 against it. The pinned
+  build (`v0.1.0-build.729`) holds all 14 checks, and `release-drift.yml` runs this check.
 - **Case 3 is re-based** if srs#1030 rules that a Field version may not change its contract: use a
   change that rule allows.
 - **Case 6 is owed.** The CLI refuses to write a second definition with the same `id` and `version`
