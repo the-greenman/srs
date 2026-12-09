@@ -1945,6 +1945,8 @@ This is not the sanctioned two-tier boundary that rfc-decision-43249f53 rejected
 
 **Status**: Accepted
 
+**Accepted Revision**: 10
+
 **Decision Date**: 2026-10-03
 
 **Decision Rationale**: RFC-003 Revision 9 required a bundled export to carry every definition reached by a followed reference. The first exporter (srs-rust#1210, srs-rust#663 owner ruling O2) omitted core definitions, because every repository embeds them (ADR-025), and wrote dependencyRefs as []. Mapped across the cells it touches (decision mode complex): Portability (preserve over recognize) is met by declaration, because core is substrate every implementation embeds and is identical by id and version everywhere, so naming a core definition preserves exactly what carrying it would. Attribution (stated over assumed) and the Water column (connection carried, never dropped) are met only if the dependency is stated, so every reached core version is listed in dependencyRefs. Reference (declared strength over convenient reach) is met because the closure still follows exactly the PINNED and LINEAGE sites. Identity (identifier over label) is met because the declaration is by id and version, and the Earth rule is untouched: two different definitions with the same id and version still stop the export. The owner ruled the compromise on 2026-10-03 (srs#869), folded as RFC-003 Revision 10.
@@ -2352,6 +2354,8 @@ SETTLED BY EXISTING RFCs, no change needed. Upgrade is in place in the same pack
 
 **Status**: Accepted
 
+**Accepted Revision**: 6
+
 **Decision Date**: 2026-11-05
 
 **Decision Rationale**: `rfc-decision-b2ff7c91` requires identity in machine-facing outputs, and one mechanism beats two (Conformance: one way over many). A separate read would add a second way to the same goal and leave each client calling once per Type and combining results. The reversal of RFC-039's retirement of the keyword is explicit and named, which axis 5-11's boundary clause requires of a renewal. Records stay keyed by `Field.name`.
@@ -2387,6 +2391,8 @@ SETTLED BY EXISTING RFCs, no change needed. Upgrade is in place in the same pack
 
 **Status**: Accepted
 
+**Accepted Revision**: 6
+
 **Decision Date**: 2026-11-05
 
 **Decision Rationale**: Grouping is an act `rfc-decision-b2ff7c91` requires to be done by identifier. A facet keyed by a label still counts by the label even with ids beside it, so a client cannot show honest counts for a Field it chose by id.
@@ -2420,6 +2426,8 @@ SETTLED BY EXISTING RFCs, no change needed. Upgrade is in place in the same pack
 
 **Status**: Accepted
 
+**Accepted Revision**: 4
+
 **Decision Date**: 2026-11-13
 
 **Decision Rationale**: LINEAGE was made version-independent so a definition can evolve without re-versioning its referrers (rfc-decision-c8704763, RFC-008); only the newest installed version serves that purpose. Several installed versions are a legal state (RFC-003 [C1], RFC-014 [R6]), so some rule must choose, and Conformance's one way over many rules out per-site or per-implementation choices. srs-rust had already diverged by definition kind (Views highest, Fields, Vocabularies and Lifecycles first-loaded).
@@ -2452,6 +2460,8 @@ SETTLED BY EXISTING RFCs, no change needed. Upgrade is in place in the same pack
 
 **Status**: Accepted
 
+**Accepted Revision**: 8
+
 **Decision Date**: 2026-11-22
 
 **Decision Rationale**: Portability is the point of the standard query: a Composition section or an agent query must select the same records on every implementation, and shared `exactMatch` fixtures can only prove a filter whose answer is exact. Ranked or approximate recall is already allowed, as extra recall on the content side, so nothing useful is lost by keeping it out of the portable filters. This was the line RFC-056 chose its tests by; recording it binds the next RFCs on srs#726 (relation selection, grouped sections).
@@ -2482,6 +2492,8 @@ SETTLED BY EXISTING RFCs, no change needed. Upgrade is in place in the same pack
 
 **Status**: Accepted
 
+**Accepted Revision**: 8
+
 **Decision Date**: 2026-11-22
 
 **Decision Rationale**: Every real-use question reported on srs#726 fits a flat conjunction with value lists. A boolean expression language makes every implementer carry a full evaluator and multiplies conformance cases (OData's `$filter`, required even at its minimal level). Flat queries keep fixtures enumerable and keep a query readable as a list of conditions.
@@ -2511,6 +2523,8 @@ SETTLED BY EXISTING RFCs, no change needed. Upgrade is in place in the same pack
 **Title**: Numeric ranges enter discovery without a real-use case
 
 **Status**: Accepted
+
+**Accepted Revision**: 8
 
 **Decision Date**: 2026-11-22
 
