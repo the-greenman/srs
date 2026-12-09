@@ -1,0 +1,16 @@
+{
+  "id": "10000003-0000-4000-8000-000000000003",
+  "namespace": "com.example.lineage",
+  "name": "dangling",
+  "version": 1,
+  "description": "dangling",
+  "aiGuidance": {
+    "purpose": "Fixture field dangling."
+  },
+  "fieldType": {
+    "datatype": "string",
+    "valueDomain": "closed",
+    "vocabularyRef": "10000008-0000-4000-8000-000000000008"
+  },
+  "createdAt": "2026-11-13T00:00:00Z"
+}

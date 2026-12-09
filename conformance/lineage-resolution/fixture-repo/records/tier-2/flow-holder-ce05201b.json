@@ -1,0 +1,14 @@
+{
+  "instanceId": "ce05201b-589b-48b4-9352-c168ec2d8d99",
+  "typeId": "10000013-0000-4000-8000-000000000013",
+  "typeVersion": 1,
+  "typeNamespace": "com.example.lineage",
+  "typeName": "flow_holder",
+  "fieldValues": {
+    "title": "in review"
+  },
+  "lifecycleState": "review",
+  "createdAt": "2026-12-09T08:25:13.244766235+00:00",
+  "updatedAt": "2026-12-09T08:25:13.244779516+00:00",
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

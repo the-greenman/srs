@@ -1,0 +1,42 @@
+{
+  "$schema": "https://srs.semanticops.com/schema/2.0/package-manifest.json",
+  "id": "49834d14-ee73-4956-a55e-5b98dc1ee1fd",
+  "namespace": "com.example.lineage",
+  "name": "primary",
+  "version": "1.0.0",
+  "title": "primary",
+  "description": "",
+  "status": "active",
+  "createdAt": "2026-01-01T00:00:00Z",
+  "fields": [
+    "fields/fcontract-10000001-v2.json",
+    "fields/fcontract-10000001.json",
+    "fields/pick-10000002.json",
+    "fields/dangling-10000003.json",
+    "fields/title-10000004.json"
+  ],
+  "types": [
+    "types/contractholder-10000011.json",
+    "types/pickholder-10000012.json",
+    "types/flowholder-10000013.json",
+    "types/dispatched-10000014.json",
+    "types/danglingholder-10000015.json"
+  ],
+  "relationTypes": [],
+  "views": [
+    "views/row-view-10000007-v2.json",
+    "views/row-view-10000007.json"
+  ],
+  "compositions": [
+    "compositions/lineage-doc-10000020.json"
+  ],
+  "blueprints": [],
+  "vocabularies": [
+    "vocabularies/pick-terms-10000005-v2.json",
+    "vocabularies/pick-terms-10000005.json"
+  ],
+  "lifecycles": [
+    "lifecycles/flow-10000006-v2.json",
+    "lifecycles/flow-10000006.json"
+  ]
+}

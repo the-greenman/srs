@@ -1,0 +1,41 @@
+{
+  "$schema": "https://srs.semanticops.com/schema/2.0/composition.json",
+  "id": "10000020-0000-4000-8000-000000000020",
+  "namespace": "com.example.lineage",
+  "name": "lineage-doc",
+  "version": 1,
+  "description": "Sections that reach View V by renderViewId and by typeDispatch",
+  "sections": [
+    {
+      "sectionId": "by-view-id",
+      "title": "By renderViewId",
+      "order": 0,
+      "source": {
+        "type": "discovery-query",
+        "query": {
+          "typeNamespace": "com.example.lineage",
+          "typeName": "flow_holder"
+        },
+        "containerScope": "repository"
+      },
+      "renderViewId": "10000007-0000-4000-8000-000000000007"
+    },
+    {
+      "sectionId": "by-dispatch",
+      "title": "By typeDispatch",
+      "order": 1,
+      "source": {
+        "type": "discovery-query",
+        "query": {
+          "typeNamespace": "com.example.lineage",
+          "typeName": "dispatched"
+        },
+        "containerScope": "repository"
+      },
+      "typeDispatch": {
+        "com.example.lineage/dispatched": "10000007-0000-4000-8000-000000000007"
+      }
+    }
+  ],
+  "createdAt": "2026-11-13T00:00:00Z"
+}

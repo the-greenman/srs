@@ -1,0 +1,17 @@
+{
+  "id": "10000005-0000-4000-8000-000000000005",
+  "version": 1,
+  "namespace": "com.example.lineage",
+  "name": "pick-terms",
+  "mode": "closed",
+  "terms": [
+    {
+      "id": "10000041-0000-4000-8000-000000000041",
+      "version": 1,
+      "namespace": "com.example.lineage",
+      "key": "a",
+      "label": "a"
+    }
+  ],
+  "createdAt": "2026-11-13T00:00:00Z"
+}
