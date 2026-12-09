@@ -1,0 +1,11 @@
+{
+  "rootContainerId": "00000000-0000-4000-8000-0000000000a1",
+  "$schema": "https://srs.semanticops.com/schema/2.0/manifest.json",
+  "createdAt": "2026-12-09T08:25:11.602470400+00:00",
+  "dataModelRevision": 12,
+  "description": "RFC-055 Change B fixture",
+  "namespace": "com.example.lineage",
+  "repositoryId": "00000000-0000-4000-8000-0000000000a1",
+  "srsVersion": "2.0-draft",
+  "title": "LINEAGE resolution conformance fixture"
+}
