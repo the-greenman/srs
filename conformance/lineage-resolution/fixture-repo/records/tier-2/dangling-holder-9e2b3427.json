@@ -1,0 +1,13 @@
+{
+  "instanceId": "9e2b3427-ba4a-4ac4-a788-c0aca06b6eff",
+  "typeId": "10000015-0000-4000-8000-000000000015",
+  "typeVersion": 1,
+  "typeNamespace": "com.example.lineage",
+  "typeName": "dangling_holder",
+  "fieldValues": {
+    "dangling": "x"
+  },
+  "createdAt": "2026-12-09T08:25:07.910306780+00:00",
+  "updatedAt": "2026-12-09T08:25:07.910316599+00:00",
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

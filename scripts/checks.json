@@ -553,6 +553,15 @@
       "description": "Every RFC-053 scenario in conformance/field-identity/scenarios.json holds against the pinned srs CLI on conformance/field-identity/fixture-repo: find reports one facet per Field id (a facet spanning Types, only closed Fields, ascending-fieldId tie order, fieldId and field on every facet), and the authoring projection (type schema) carries x-srs-field-id on own, inherited and nested inline-composite properties and reports no diagnostic for a resolvable Type. A build from before RFC-053 fails it. The unresolvable-Type and unresolvable-assignment cases are owed (the CLI cannot produce them)."
     },
     {
+      "id": "lineage-resolution-conformance",
+      "script": "../tests/lineage-resolution/run.mjs",
+      "args": [],
+      "tier": "pinned-cli",
+      "cell": "conformance",
+      "governing": "RFC-055 [R1]-[R3], I-155; srs#1031",
+      "description": "Cases 1 to 5 of conformance/lineage-resolution/scenarios.json hold against the pinned srs CLI, in both fixture-repo/ (version 1 listed before version 2) and fixture-repo-reversed/ (version 2 first): a LINEAGE reference resolves to the highest installed version for a View (renderViewId and typeDispatch), a Vocabulary (vocabularyRef), a Field (a Type's fieldId) and a Lifecycle (lifecycleRef), and an unresolved vocabularyRef is an error, with no other validation error. An implementation that resolves by load order fails at least one case in one of the two repositories. Blocked: a build before srs-rust#1660 resolves Field, Vocabulary and Lifecycle by load order, so this fails against it (fixture-repo/ fails cases 2, 3 and 4) and passes from the first build that conforms to I-155. Case 6 (identity conflict) is owed: the CLI refuses to write the second definition."
+    },
+    {
       "id": "arrangement-storage-conformance",
       "script": "../tests/arrangement-storage/run.mjs",
       "args": [],
@@ -669,6 +678,24 @@
       "cell": "assertion",
       "governing": "docs/HOSTING.md",
       "description": "The hosting-parity check demonstrably passes on identical hosts and fails, naming the URL, on a changed body, a missing CORS header, a wrong content type, a missing directory index or /dir redirect, and a 200 for a missing path. Offline: local HTTP servers stand in for both hosts."
+    },
+    {
+      "id": "render-comparison",
+      "script": "compare-renders.mjs",
+      "args": [],
+      "tier": "ci-only",
+      "cell": "conformance",
+      "governing": "srs-programme decision 97d244a4; design v7 J3; srs#1093",
+      "description": "Rollout unit 1. For every corpus in tests/render-comparison/corpora.json, at its fixed commit, every Composition (JSON and text) and the navigation are rendered with the pinned CLI and with SRS_CANDIDATE_CLI_PATH (the pinned CLI when unset). Fails on a baseline that differs from itself, an unexplained or unsigned difference against the G4 list (tests/render-comparison/differences.json), or reach that does not hold; records reach per corpus under tests/render-comparison/reach/. Corpora it cannot read are listed with what each needs. Needs the pinned binary, so its CI step is in release-drift.yml."
+    },
+    {
+      "id": "render-comparison-bite",
+      "script": "../tests/render-comparison/run.mjs",
+      "args": [],
+      "tier": "pinned-cli",
+      "cell": "assertion",
+      "governing": "srs#1093",
+      "description": "The comparison fails when it should: an altered rendering is an unexplained difference, only a signed entry under a G4 line explains one, a dropped navigation entry loses reach; and the pinned build compared with itself reports zero on one corpus."
     }
   ]
 }
