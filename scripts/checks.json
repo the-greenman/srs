@@ -678,6 +678,24 @@
       "cell": "assertion",
       "governing": "docs/HOSTING.md",
       "description": "The hosting-parity check demonstrably passes on identical hosts and fails, naming the URL, on a changed body, a missing CORS header, a wrong content type, a missing directory index or /dir redirect, and a 200 for a missing path. Offline: local HTTP servers stand in for both hosts."
+    },
+    {
+      "id": "render-comparison",
+      "script": "compare-renders.mjs",
+      "args": [],
+      "tier": "ci-only",
+      "cell": "conformance",
+      "governing": "srs-programme decision 97d244a4; design v7 J3; srs#1093",
+      "description": "Rollout unit 1. For every corpus in tests/render-comparison/corpora.json, at its fixed commit, every Composition (JSON and text) and the navigation are rendered with the pinned CLI and with SRS_CANDIDATE_CLI_PATH (the pinned CLI when unset). Fails on a baseline that differs from itself, an unexplained or unsigned difference against the G4 list (tests/render-comparison/differences.json), or reach that does not hold; records reach per corpus under tests/render-comparison/reach/. Corpora it cannot read are listed with what each needs. Needs the pinned binary, so its CI step is in release-drift.yml."
+    },
+    {
+      "id": "render-comparison-bite",
+      "script": "../tests/render-comparison/run.mjs",
+      "args": [],
+      "tier": "pinned-cli",
+      "cell": "assertion",
+      "governing": "srs#1093",
+      "description": "The comparison fails when it should: an altered rendering is an unexplained difference, only a signed entry under a G4 line explains one, a dropped navigation entry loses reach; and the pinned build compared with itself reports zero on one corpus."
     }
   ]
 }
