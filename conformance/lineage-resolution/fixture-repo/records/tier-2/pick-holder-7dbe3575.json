@@ -1,0 +1,13 @@
+{
+  "instanceId": "7dbe3575-70cb-4476-87e6-c4b8dd5d3242",
+  "typeId": "10000012-0000-4000-8000-000000000012",
+  "typeVersion": 1,
+  "typeNamespace": "com.example.lineage",
+  "typeName": "pick_holder",
+  "fieldValues": {
+    "pick": "b"
+  },
+  "createdAt": "2026-12-09T08:25:13.151766212+00:00",
+  "updatedAt": "2026-12-09T08:25:13.151775941+00:00",
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

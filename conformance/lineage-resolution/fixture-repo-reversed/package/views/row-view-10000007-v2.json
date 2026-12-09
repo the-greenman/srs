@@ -1,0 +1,18 @@
+{
+  "$schema": "https://srs.semanticops.com/schema/2.0/view.json",
+  "id": "10000007-0000-4000-8000-000000000007",
+  "namespace": "com.example.lineage",
+  "name": "row-view",
+  "version": 2,
+  "description": "One row labelled v2",
+  "fieldViews": [
+    {
+      "fieldId": "10000004-0000-4000-8000-000000000004",
+      "order": 0,
+      "required": false,
+      "visible": true,
+      "displayLabel": "v2"
+    }
+  ],
+  "createdAt": "2026-11-13T00:00:00Z"
+}

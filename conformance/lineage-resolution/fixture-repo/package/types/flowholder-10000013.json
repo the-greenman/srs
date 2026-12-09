@@ -1,0 +1,17 @@
+{
+  "$schema": "https://srs.semanticops.com/schema/2.0/type.json",
+  "id": "10000013-0000-4000-8000-000000000013",
+  "namespace": "com.example.lineage",
+  "name": "flow_holder",
+  "version": 1,
+  "description": "flow_holder",
+  "fields": [
+    {
+      "fieldId": "10000004-0000-4000-8000-000000000004",
+      "order": 0,
+      "required": false
+    }
+  ],
+  "lifecycleRef": "10000006-0000-4000-8000-000000000006",
+  "createdAt": "2026-11-13T00:00:00Z"
+}
