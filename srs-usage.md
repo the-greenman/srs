@@ -792,13 +792,13 @@ A healthy repo should report empty `declaredButUnsupported` and empty `usedButUn
 
 ### Seeding a New Repository from a Governance Package
 
-Some governance packages ship as a pre-configured `.srsj` seed bundle that carries upstream provenance (the top-level `upstreamPackage` in the manifest, RFC-014 [R7]; older seeds may instead carry the deprecated `meta.upstreamPackage` — read-only fallback, never written, RFC-014 [R9]). After receiving the seed, re-stamp it with the new organization's identity before doing any further work:
+Some governance packages ship as a pre-configured `.srsj` seed bundle that carries upstream provenance (the top-level `upstreamPackage` in the manifest, RFC-014 [R7]; older seeds may instead carry the deprecated `meta.upstreamPackage` — read-only fallback, never written, RFC-014 [R9]). After receiving the seed, re-stamp it with the new organization's identity before doing any further work.
 
-Published governance seeds are stored at an older `dataModelRevision` (revision 7 at the time of writing). A `.srsj` or `.srs` below the current revision opens migrated in memory, and every write on it is refused with `migration-required-before-write` (see [Documents below the current revision](#documents-below-the-current-revision)). So `init-new` fails at its first step on such a seed until you run `repo migrations` and then `repo apply-migration --id <id>` for each needed step, in the order `repo migrations` lists them:
+A seed stored below the current `dataModelRevision` opens migrated in memory, and every write on it, `init-new` included, is refused with `migration-required-before-write` (see [Documents below the current revision](#documents-below-the-current-revision)). Migrate it first: run `repo migrations`, apply one needed migration with `repo apply-migration --id <id>`, and repeat until none is needed, because an applied step can make a later one applicable:
 
 ```bash
 srs repo migrations --repo <path-to-seed.srsj>
-srs repo apply-migration --id <migration-id> --repo <path-to-seed.srsj>   # once per needed step
+srs repo apply-migration --id <migration-id> --repo <path-to-seed.srsj>   # repeat until none is needed
 ```
 
 Then re-stamp:
@@ -945,7 +945,7 @@ Opening a `.srsj` or `.srs` whose `dataModelRevision` is below the current one m
 | `migrated-in-memory` | Info diagnostic from `repo validate` (on `manifest.json`) | The document is stored at an older revision and was migrated in memory. The message names the stored revision, the current revision and the migrations applied. It is advice, not a failure. |
 | `migration-required-before-write` | error code on every write | The document is only migrated in memory, so a write is refused rather than silently saving it at a newer revision. The stored file stays byte-unchanged. |
 
-To clear both, run `srs repo migrations --repo <path>` to see what is needed, then `srs repo apply-migration --id <id> --repo <path>` for each needed step, then retry the write.
+To clear both, run `srs repo migrations --repo <path>` to see what is needed, then `srs repo apply-migration --id <id> --repo <path>`, and repeat until none is needed (an applied step can make a later one applicable), then retry the write.
 
 ### Listing All Migrations
 
