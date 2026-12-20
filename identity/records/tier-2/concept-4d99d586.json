@@ -1,0 +1,20 @@
+{
+  "instanceId": "4d99d586-cc49-4d2b-a2fc-e980ebec3be0",
+  "typeId": "2a000004-0000-4000-a000-000000000004",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "concept",
+  "fieldValues": {
+    "canonical_key": "id:signing",
+    "title": "Signed changes",
+    "description": "Signed changes are left to **signing profiles**. A profile says what is signed, with which keys, and how a key is bound to an identity. Several profiles may exist side by side: for example, signed git commits over the repository files, or signatures over the canonical form of each instance. Whatever the profile, it signs only the anchors SRS provides (the canonical form, stable ids and preserved stamps), so SRS itself never changes for a new profile. No profile is defined yet.",
+    "notes": "The first profile is expected to build on signed git commits, which the ecosystem already uses."
+  },
+  "createdAt": "2026-12-20T14:45:26.248555166+00:00",
+  "updatedAt": "2026-12-20T14:45:26.248559619+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

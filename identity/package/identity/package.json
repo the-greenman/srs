@@ -1,0 +1,31 @@
+{
+  "$schema": "https://srs.semanticops.com/schema/2.0/package-manifest.json",
+  "title": "identity",
+  "description": "",
+  "status": "active",
+  "createdAt": "2026-12-20T14:44:18.426887458+00:00",
+  "fields": [
+    "fields/name-7feef12e.json",
+    "fields/description-039eab06.json",
+    "fields/actorkind-91809a3b.json",
+    "fields/actorid-7becbf07.json",
+    "fields/aliases-a8353fe2.json",
+    "fields/repositoryid-1b333fe2.json"
+  ],
+  "types": [
+    "types/identity-48af675d.json",
+    "types/role-4403659b.json",
+    "types/member-repository-80fe12c6.json"
+  ],
+  "relationTypes": [
+    "relation-types/acts-for-a7e0f65c.json",
+    "relation-types/holds-role-a10bbfd7.json"
+  ],
+  "views": [],
+  "compositions": [],
+  "blueprints": [],
+  "id": "88294d06-7e65-4562-9929-e27d917fc536",
+  "namespace": "com.semanticops.identity",
+  "name": "identity",
+  "version": "0.1.0"
+}

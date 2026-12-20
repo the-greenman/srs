@@ -1,0 +1,15 @@
+{
+  "id": "7becbf07-06e2-4b5c-9aba-c7e6d945110b",
+  "namespace": "com.semanticops.identity",
+  "name": "actor_id",
+  "version": 1,
+  "description": "The id this identity is stamped under: the value of Actor.id in createdBy (RFC-046).",
+  "aiGuidance": {
+    "purpose": "The canonical stamp id. Prefer a UUID or URI so that two domains do not collide by accident. Uniqueness is not protection: any host can be configured with any id."
+  },
+  "fieldType": {
+    "datatype": "string",
+    "format": "plain"
+  },
+  "createdAt": "2026-12-20T00:00:00Z"
+}

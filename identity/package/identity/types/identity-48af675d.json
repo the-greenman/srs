@@ -1,0 +1,39 @@
+{
+  "id": "48af675d-f005-4f6a-8e5d-de75d4c3598e",
+  "namespace": "com.semanticops.identity",
+  "name": "identity",
+  "version": 1,
+  "description": "A person or an AI agent that acts in the domain, with the ids it is stamped under.",
+  "fields": [
+    {
+      "fieldId": "7feef12e-d4a4-4f87-b99e-35583d7dab9a",
+      "order": 0,
+      "required": true
+    },
+    {
+      "fieldId": "91809a3b-5bdf-4c56-8275-716ae910df88",
+      "order": 1,
+      "required": true
+    },
+    {
+      "fieldId": "7becbf07-06e2-4b5c-9aba-c7e6d945110b",
+      "order": 2,
+      "required": true
+    },
+    {
+      "fieldId": "a8353fe2-e64e-40e9-9299-9a11fb61fdbb",
+      "order": 3,
+      "required": false
+    },
+    {
+      "fieldId": "039eab06-51da-45b8-a694-a6a5447a2797",
+      "order": 4,
+      "required": false
+    }
+  ],
+  "aiGuidance": {
+    "purpose": "One record per actor. Stamps resolve to it by actor_id or an alias, as a claim, never as verification."
+  },
+  "createdAt": "2026-12-20T00:00:00Z",
+  "$schema": "https://srs.semanticops.com/schema/2.0/type.json"
+}

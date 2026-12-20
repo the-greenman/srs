@@ -1,0 +1,20 @@
+{
+  "instanceId": "316e3029-e719-46ed-88e0-48743b645507",
+  "typeId": "2a000006-0000-4000-a000-000000000006",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "invariant",
+  "fieldValues": {
+    "invariant_number": "ID-3",
+    "title": "An ambiguous id resolves to no one",
+    "normative_statement": "If an id equals the `actor_id` or an alias of more than one identity record in a domain, a stamp with that id MUST NOT resolve to any of them, and the implementation SHOULD report the collision. If a stamp's `kind` differs from the `actor_kind` of the identity it resolves to, the implementation SHOULD report the mismatch; the resolution stands.",
+    "rationale": "A mistyped alias must never attribute one actor's work to another. A person and an agent are never the same actor, so a kind mismatch points to a wrong stamp or a wrong record."
+  },
+  "createdAt": "2026-12-20T14:45:26.016442795+00:00",
+  "updatedAt": "2026-12-20T14:45:26.016448343+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

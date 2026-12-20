@@ -1,0 +1,24 @@
+{
+  "id": "4403659b-3ec7-44ad-8019-69e4c9226e4e",
+  "namespace": "com.semanticops.identity",
+  "name": "role",
+  "version": 1,
+  "description": "A standing office in the domain that an identity can hold, such as clerk, steward or relay.",
+  "fields": [
+    {
+      "fieldId": "7feef12e-d4a4-4f87-b99e-35583d7dab9a",
+      "order": 0,
+      "required": true
+    },
+    {
+      "fieldId": "039eab06-51da-45b8-a694-a6a5447a2797",
+      "order": 1,
+      "required": false
+    }
+  ],
+  "aiGuidance": {
+    "purpose": "Name the role by what it does. Who holds it is a holds-role relation, never a field."
+  },
+  "createdAt": "2026-12-20T00:00:00Z",
+  "$schema": "https://srs.semanticops.com/schema/2.0/type.json"
+}

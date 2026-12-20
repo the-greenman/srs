@@ -1,0 +1,20 @@
+{
+  "instanceId": "0938c1d8-ae3c-463c-8735-bd4e426db850",
+  "typeId": "2a000004-0000-4000-a000-000000000004",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "concept",
+  "fieldValues": {
+    "canonical_key": "id:domain",
+    "title": "Domain",
+    "description": "A **domain** is the set of repositories and actors that belong together. A domain is itself an SRS repository with the `com.semanticops.identity` package installed: its `member-repository` records name the repositories that belong, its `identity` records name the actors, and its `role` records name the standing offices. Because it is an ordinary repository, it is read, edited, versioned and reviewed with the same tools as any other, and a registry lists it as one more repository. A registry still says *where* each repository is, per machine; the domain says *which ones belong*, for everyone in it.",
+    "notes": "Whoever controls the domain repository is its steward: the same office that controls any repository. Machines agree on a domain by using the same repository."
+  },
+  "createdAt": "2026-12-20T14:45:25.841152531+00:00",
+  "updatedAt": "2026-12-20T14:45:25.841158959+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}
