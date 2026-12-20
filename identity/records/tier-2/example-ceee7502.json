@@ -6,10 +6,10 @@
   "typeName": "example",
   "fieldValues": {
     "title": "Two people ask the agent to work on one record",
-    "content": "Two members of the building each message its agent in their own session. The first asks it to write up a meeting: the record is stamped with the agent's per-principal id for that member, and resolves to the agent acting for them. The second asks it to correct a decision in that record: the record is updated, but `createdBy` still names only the first request (RFC-046 stamps creation, never an edit), so the second member's part is recorded nowhere in the repository. Only the repository's history can show it, and only if the host commits each request separately. Had either asked in the building's group chat, where one session is shared, the host could not tell who asked and would stamp only the agent's own id. In no case may the agent stamp a member's own id: the record would then claim the member wrote it, and nothing would show that an agent did."
+    "content": "Two members of the building each message its agent in their own session. The first asks it to write up a meeting: `createdBy` names the agent, acting for the first member. The second asks it to correct a decision in that record: `updatedBy` now names the agent, acting for the second member, while `createdBy` keeps the first. If a third change follows, the second member's part is replaced in `updatedBy` and remains only in the repository's history: the stamp records who created a record and who changed it last, not every change. Had either asked in the building's group chat, where one session is shared, the host could not tell who asked and would stamp the agent alone. In no case may the agent stamp a member as the actor: the record would then claim the member wrote it, and nothing would show that an agent did. This example is why RFC-063 adds `updatedBy`; before it, the second member's part was recorded nowhere in the repository."
   },
   "createdAt": "2026-12-20T17:29:20.085296595+00:00",
-  "updatedAt": "2026-12-20T17:29:20.085301128+00:00",
+  "updatedAt": "2026-12-20T18:01:12.678158089+00:00",
   "createdBy": {
     "kind": "ai",
     "id": "claude-code"

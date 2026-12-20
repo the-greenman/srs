@@ -6,10 +6,10 @@
   "typeName": "example",
   "fieldValues": {
     "title": "An agent that works for several people over a chat channel",
-    "content": "A community building runs an agent host that several people message through a chat app. The host keeps one session per sender. When one member asks it to write up a meeting, the write is stamped with the agent's per-principal id for that member, and resolves to the agent acting for that member. Another member's request in their own session is stamped for them. Under a shared session the host would stamp only the agent's own id."
+    "content": "A community building runs an agent host that several people message through a chat app. The host keeps one session per sender. When one member asks it to write up a meeting, the write is stamped with the agent as the actor and that member as its `onBehalfOf`. Another member's request, in their own session, is stamped with the same agent acting for them. In a shared group chat the host cannot tell who asked, and stamps the agent alone."
   },
   "createdAt": "2026-12-20T17:08:42.329491875+00:00",
-  "updatedAt": "2026-12-20T17:08:42.329497954+00:00",
+  "updatedAt": "2026-12-20T18:01:12.618055788+00:00",
   "createdBy": {
     "kind": "ai",
     "id": "claude-code"

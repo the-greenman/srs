@@ -43,7 +43,9 @@ An identity has a display `name`, an `actor_kind` (human or ai) and a `descripti
 
 #### Attribution: the stamp
 
-The stamp (`createdBy`, RFC-046) is the identity's own testimony about what it made: the host writes it at creation, and nobody changes it afterwards. Everything this specification says about who made something starts from the stamp, and treats it as a claim until a signing profile verifies it.
+The stamp is the identity's own testimony about what it made. The host writes `createdBy` at creation, and nobody changes it afterwards (RFC-046); it writes `updatedBy` at every update, naming the last change's writer (RFC-063). When an agent acts for someone, the stamp's Actor names that person too, in `onBehalfOf` (RFC-063). Everything this specification says about who made or changed something starts from the stamp, and treats it as a claim until a signing profile verifies it.
+
+**Notes**: `updatedBy` and `onBehalfOf` are ruled (RFC-063 Rulings 1 and 2, option (b), 2026-12-20) and land with RFC-063's revision step; until then, stamps carry `createdBy` alone.
 
 ##### Writes without a stamp
 
@@ -133,19 +135,19 @@ Claude Code never signs in: its id (`claude-code`) is configuration, and any hos
 
 ##### Sessions bound to a person: the principal of each write
 
-An agent host that keeps a separate session for each person it talks to already knows, for every write, on whose behalf it is acting: the session's person. The identity layer adopts that. Such a host stamps a **per-principal id** for the agent (for example the agent's id followed by the person's), each one a binding of the agent's identity that also names the principal. A stamp then resolves to the agent, acting for that person. A host whose sessions are shared between people cannot know the principal, and stamps the agent's own id, acting for no one in particular. A host's own approval of a new sender (a pairing code the owner approves, as OpenClaw does) is evidence for the binding of that sender's channel id, and its approver is the affirming steward.
+An agent host that keeps a separate session for each person it talks to already knows, for every write, on whose behalf it is acting: the session's person. The identity layer adopts that. Such a host stamps the agent as the actor and the session's person as its `onBehalfOf` (RFC-063 Change F), so the stamp itself says the agent acted for that person, for any reader. The principal's id SHOULD be the person's identity id in the domain, never their chat handle or phone number, since the stamp travels with the record. A host whose sessions are shared between people cannot know the principal, and leaves `onBehalfOf` absent. The domain then needs one binding per agent, and reads whether the agent was entitled to act for that person from its `acts-for` relations (ID-4), never from the stamp. A host's own approval of a new sender (a pairing code the owner approves, as OpenClaw does) is evidence for the binding of that sender's channel id, and its approver is the affirming steward.
 
-**Notes**: Proposed, not yet a rule, and pending RFC-063 Ruling 1. OAuth Token Exchange (RFC 8693) names the same arrangement: the person is the subject, the agent the actor, and the agent always names itself (delegation), never only the person (impersonation). RFC-063 Revision 8 recommends stating the principal on the stamp itself, as `Actor.onBehalfOf`, so that any reader sees it without the domain and the domain holds one binding per agent; if the owner rules that way, per-principal ids are withdrawn and this concept is rewritten. Edits: RFC-046 stamps creation only; RFC-063 Ruling 2 recommends `updatedBy`, the last change's writer, beside `updatedAt`.
+**Notes**: Proposed, not yet a rule. Per-principal ids (a separate agent id per agent–person pair) were proposed first and withdrawn when RFC-063 Ruling 1 put the principal on the stamp (owner, 2026-12-20, vignette a407193e). This follows OAuth Token Exchange (RFC 8693): the agent always names itself, never only the person.
 
 
 ##### An agent that works for several people over a chat channel
 
-A community building runs an agent host that several people message through a chat app. The host keeps one session per sender. When one member asks it to write up a meeting, the write is stamped with the agent's per-principal id for that member, and resolves to the agent acting for that member. Another member's request in their own session is stamped for them. Under a shared session the host would stamp only the agent's own id.
+A community building runs an agent host that several people message through a chat app. The host keeps one session per sender. When one member asks it to write up a meeting, the write is stamped with the agent as the actor and that member as its `onBehalfOf`. Another member's request, in their own session, is stamped with the same agent acting for them. In a shared group chat the host cannot tell who asked, and stamps the agent alone.
 
 
 ##### Two people ask the agent to work on one record
 
-Two members of the building each message its agent in their own session. The first asks it to write up a meeting: the record is stamped with the agent's per-principal id for that member, and resolves to the agent acting for them. The second asks it to correct a decision in that record: the record is updated, but `createdBy` still names only the first request (RFC-046 stamps creation, never an edit), so the second member's part is recorded nowhere in the repository. Only the repository's history can show it, and only if the host commits each request separately. Had either asked in the building's group chat, where one session is shared, the host could not tell who asked and would stamp only the agent's own id. In no case may the agent stamp a member's own id: the record would then claim the member wrote it, and nothing would show that an agent did.
+Two members of the building each message its agent in their own session. The first asks it to write up a meeting: `createdBy` names the agent, acting for the first member. The second asks it to correct a decision in that record: `updatedBy` now names the agent, acting for the second member, while `createdBy` keeps the first. If a third change follows, the second member's part is replaced in `updatedBy` and remains only in the repository's history: the stamp records who created a record and who changed it last, not every change. Had either asked in the building's group chat, where one session is shared, the host could not tell who asked and would stamp the agent alone. In no case may the agent stamp a member as the actor: the record would then claim the member wrote it, and nothing would show that an agent did. This example is why RFC-063 adds `updatedBy`; before it, the second member's part was recorded nowhere in the repository.
 
 
 
