@@ -1,0 +1,18 @@
+{
+  "instanceId": "15c9e123-d252-494a-864a-6b5569a1e180",
+  "typeId": "2a000009-0000-4000-a000-000000000009",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "example",
+  "fieldValues": {
+    "title": "A member whose home domain is offline",
+    "content": "The community domain's server cannot reach the person's personal domain, because the person's laptop is off. Their membership is shown from the last cached copy of their identity, marked stale; nothing they wrote stops resolving, and nothing is refused."
+  },
+  "createdAt": "2026-12-20T17:08:42.844649318+00:00",
+  "updatedAt": "2026-12-20T17:08:42.844654346+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

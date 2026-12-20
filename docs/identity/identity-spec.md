@@ -31,7 +31,7 @@ An identity is **proposed** (asked for, not yet accepted), **active** (accepted 
 
 #### Identity: the id the domain issues
 
-An **identity** record stands for one person (`actor_kind: human`) or one AI agent (`actor_kind: ai`). Its `actor_id` is the identity's own id. The domain should issue it as a UUID when the identity is accepted, rather than adopt the first id a host issued: an identity then outlives any one provider (see Portability), and every host's id is a binding to it (see Reference). A person and an agent are never the same identity.
+An **identity** record stands for one person (`actor_kind: human`) or one AI agent (`actor_kind: ai`). Its `actor_id` is the identity's own id. The identity's home domain should issue it as a UUID when the identity is affirmed, rather than adopt the first id a host issued: an identity then outlives any one provider (see Portability), and every host's id is a binding to it (see Reference). A person and an agent are never the same identity.
 
 **Notes**: Today the package's `actor_id` is any string, and existing stamps such as `claude-code` are used as it. Domain-issued UUIDs are proposed, not yet a rule.
 
@@ -52,6 +52,11 @@ A write with no `createdBy` is unattributed: SRS accepts it (RFC-046), and no id
 **Notes**: Proposed, not yet a rule. Open: whether a domain can require its member repositories' hosts to stamp, and how a host learns the domain's id for itself.
 
 
+##### Edits made through a file share
+
+Members without git edit the building's files through a file share, and a nightly job commits the changes. Those edits carry no stamp. The commit must be recorded as unattributed, not stamped as the agent or the job that swept them up; where the share's account is known, a steward can attribute the edits after the fact.
+
+
 
 
 ### Relational: how an identity connects
@@ -67,16 +72,26 @@ Two identity records can turn out to be one actor (a person who signed up twice)
 
 #### Containment: belonging to a domain
 
-An identity belongs to a domain by being a record in the domain's repository; a repository belongs by having a `member-repository` record there. Membership is declared, never inferred from who wrote what. One person may belong to several domains, with an identity in each.
+**An identity lives once, in its home domain.** Its `identity` record and bindings are held there. It belongs to any other domain through a **membership**: a record in that domain naming the identity, which the domain's steward affirms. A membership may name an identity homed elsewhere only when the domain **recognises** the home domain (see Governance) and the home domain's repository can be reached (see Repository). Without recognition, the other domain holds a local identity for the person, which can be joined to their home identity later (see Succession). A repository belongs to a domain by having a `member-repository` record there, and may belong to more than one. Membership is declared and affirmed, never inferred from who wrote what.
 
-**Notes**: Proposed, not yet a rule. Open: whether one identity record can be shared by two domains, or each keeps its own and they are linked (see Portability).
+**Notes**: Proposed, not yet a rule. A membership has the lifecycle proposed, affirmed, revoked. Open: whether to show a membership whose home domain cannot be reached from the last cached copy, marked stale (recommended), or as unresolved.
+
+##### One person in three domains
+
+A person keeps a personal domain as the home of their identity, and works in a community building's domain and an organisation's domain. Each of those recognises the personal domain, and holds a membership naming the person's identity there, affirmed by its own steward. The agent the person uses acts for them in their personal domain, and that holds wherever they are a member.
+
+
+##### A member whose home domain is offline
+
+The community domain's server cannot reach the person's personal domain, because the person's laptop is off. Their membership is shown from the last cached copy of their identity, marked stale; nothing they wrote stops resolving, and nothing is refused.
+
 
 
 #### Reference: bindings, which is signing in
 
 **Signing in happens at a host, never in SRS or in the domain.** A host authenticates someone its own way and issues an id: srs-web issues `github:<login>` after a GitHub sign-in, `local:<uuid>` for a browser with no sign-in, and `agent:<uuid>` for each agent paired through the relay; Claude Code uses whatever id it is configured with. A **binding** connects one such id to an identity. A stamp resolves to the identity its id is bound to. A binding records who issued the id and on what evidence (an OAuth sign-in, a pairing, the same browser, a signed commit, or only the steward's word), and can be revoked. The domain never holds passwords, tokens or keys.
 
-**Notes**: Proposed, not yet a rule. Today a binding is an entry in the identity's `aliases` list, which cannot record issuer, evidence or revocation; a `binding` record per issued id is proposed to replace it.
+**Notes**: Proposed, not yet a rule. Today a binding is an entry in the identity's `aliases` list, which cannot record issuer, evidence or revocation; a binding that carries them is proposed. Issuers seen so far: srs-web (`github:`, `local:`, `agent:`), configured hosts (`claude-code`), chat channels through an agent host (a Telegram sender), file shares (an SMB account) and git (a commit author or signing key).
 
 ##### A resolved stamp is shown as claimed
 
@@ -116,6 +131,18 @@ While the owner is signed in, srs-web pairs a claude.ai connection and issues `a
 Claude Code never signs in: its id (`claude-code`) is configuration, and any host could configure the same. The steward binds it to the Claude Code identity, which acts for the owner, on the evidence of the steward's word. It stays a claim until a signing profile covers it, for example commits from this machine signed with the owner's SSH key.
 
 
+##### Sessions bound to a person: the principal of each write
+
+An agent host that keeps a separate session for each person it talks to already knows, for every write, on whose behalf it is acting: the session's person. The identity layer adopts that. Such a host stamps a **per-principal id** for the agent (for example the agent's id followed by the person's), each one a binding of the agent's identity that also names the principal. A stamp then resolves to the agent, acting for that person. A host whose sessions are shared between people cannot know the principal, and stamps the agent's own id, acting for no one in particular. A host's own approval of a new sender (a pairing code the owner approves, as OpenClaw does) is evidence for the binding of that sender's channel id, and its approver is the affirming steward.
+
+**Notes**: Proposed, not yet a rule. Chosen over a new SRS anchor (an on-behalf-of field on the stamp) because it needs no SRS change; that anchor stays an option if per-principal ids prove clumsy.
+
+
+##### An agent that works for several people over a chat channel
+
+A community building runs an agent host that several people message through a chat app. The host keeps one session per sender. When one member asks it to write up a meeting, the write is stamped with the agent's per-principal id for that member, and resolves to the agent acting for that member. Another member's request in their own session is stamped for them. Under a shared session the host would stamp only the agent's own id.
+
+
 
 #### Assertion: acting for someone
 
@@ -138,9 +165,9 @@ The domain as a system: who keeps it and accepts new identities, the repository 
 
 #### Governance: the steward, roles and signing up
 
-The **steward** is the role that keeps the domain: whoever holds it accepts and revokes identities, records role holdings and states attribution after the fact. **Signing up** is a change to the domain repository that the steward accepts: an identity is proposed (by the person, or by srs-web on their behalf after they sign in) and becomes active when accepted, through the same review as any change to a repository. A standing office (clerk, relay, steward) is a `role`, and an identity acting in one `holds-role` it: its authority then comes from the role, not from any one instruction.
+The **steward** is the role that keeps the domain. Whoever holds it **affirms** what the domain accepts: a proposed identity or membership, a binding, a role holding, attribution after the fact, and the recognition of another domain. Affirming is the steward's act; until it, a proposal is only a request. **Signing up** is a proposal that the steward affirms, through the same review as any change to a repository. A new domain's first steward affirms their own membership: the one self-affirmation allowed, recorded as such. A standing office (clerk, relay, steward, assistant) is a `role`, and an identity acting in one `holds-role` it: its authority then comes from the role, not from any one instruction.
 
-**Notes**: Proposed, not yet a rule. The steward as a named role, and acceptance as the sign-up step, are proposed; roles and `holds-role` are in the package.
+**Notes**: Proposed, not yet a rule. The steward as a named role, affirmation as its act, and the bootstrap rule are proposed; roles and `holds-role` are in the package. Open: whether some affirmations need two stewards.
 
 ##### Agency and office are read from the domain, never from the stamp
 
@@ -161,12 +188,24 @@ They sign in to srs-web with GitHub and ask to join the domain. srs-web proposes
 The relay acts on its own, not on anyone's instruction. The steward creates an identity for it, which `holds-role` the relay role; the relay's credential is its deployment secret, which the domain never stores. Configured to stamp that identity's id, its writes resolve. Unconfigured, they are unstamped, as 25 muSrs records were in November 2026.
 
 
+##### Recognising another domain
+
+A domain **recognises** another domain by a record naming that domain's repository, affirmed by its steward. Recognition is the federation an identity needs to be shared: with it, a membership here may name an identity homed there. Recognition is one-way: the domain that grants membership carries the trust, and the home domain need not recognise it back. Revoking recognition suspends every membership that depends on it, without deleting them.
+
+**Notes**: Proposed, not yet a rule. One-way recognition is recommended; mutual recognition remains an option.
+
+
+##### A new member pairs with the agent
+
+Someone new messages the building's agent. The host replies with a pairing code and ignores their messages until a steward approves it. The approval is the affirmation: the domain records a proposed identity (homed locally, since they have no domain of their own), a binding of their chat id with the evidence "paired by code, approved by" the steward, and an affirmed membership.
+
+
 
 #### Repository: the domain is a repository
 
 A **domain** is the set of repositories and actors that belong together. A domain is itself an SRS repository with the `com.semanticops.identity` package installed: its `member-repository` records name the repositories that belong, its `identity` records name the actors, and its `role` records name the standing offices. Because it is an ordinary repository, it is read, edited, versioned and reviewed with the same tools as any other, and a registry lists it as one more repository. A registry still says *where* each repository is, per machine; the domain says *which ones belong*, for everyone in it.
 
-**Notes**: Whoever controls the domain repository is its steward: the same office that controls any repository. Machines agree on a domain by using the same repository.
+**Notes**: Whoever controls the domain repository is its steward: the same office that controls any repository. Machines agree on a domain by using the same repository. Another domain can rely on this one only if it can reach it: through a registry entry, local or remote (RFC-049; remote reach and caching are srs-rust#1780). A domain that names people is usually private, and other domains see only identity ids and memberships.
 
 
 #### Conformance: the rules, and verification

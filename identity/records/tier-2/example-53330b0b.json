@@ -1,0 +1,18 @@
+{
+  "instanceId": "53330b0b-8bc9-43c3-9051-a0947e0706ae",
+  "typeId": "2a000009-0000-4000-a000-000000000009",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "example",
+  "fieldValues": {
+    "title": "One person in three domains",
+    "content": "A person keeps a personal domain as the home of their identity, and works in a community building's domain and an organisation's domain. Each of those recognises the personal domain, and holds a membership naming the person's identity there, affirmed by its own steward. The agent the person uses acts for them in their personal domain, and that holds wherever they are a member."
+  },
+  "createdAt": "2026-12-20T17:08:42.665347086+00:00",
+  "updatedAt": "2026-12-20T17:08:42.665353051+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

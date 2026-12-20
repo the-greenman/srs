@@ -7,11 +7,11 @@
   "fieldValues": {
     "canonical_key": "cell:containment",
     "title": "Containment: belonging to a domain",
-    "description": "An identity belongs to a domain by being a record in the domain's repository; a repository belongs by having a `member-repository` record there. Membership is declared, never inferred from who wrote what. One person may belong to several domains, with an identity in each.",
-    "notes": "Proposed, not yet a rule. Open: whether one identity record can be shared by two domains, or each keeps its own and they are linked (see Portability)."
+    "description": "**An identity lives once, in its home domain.** Its `identity` record and bindings are held there. It belongs to any other domain through a **membership**: a record in that domain naming the identity, which the domain's steward affirms. A membership may name an identity homed elsewhere only when the domain **recognises** the home domain (see Governance) and the home domain's repository can be reached (see Repository). Without recognition, the other domain holds a local identity for the person, which can be joined to their home identity later (see Succession). A repository belongs to a domain by having a `member-repository` record there, and may belong to more than one. Membership is declared and affirmed, never inferred from who wrote what.",
+    "notes": "Proposed, not yet a rule. A membership has the lifecycle proposed, affirmed, revoked. Open: whether to show a membership whose home domain cannot be reached from the last cached copy, marked stale (recommended), or as unresolved."
   },
   "createdAt": "2026-12-20T16:28:12.927874940+00:00",
-  "updatedAt": "2026-12-20T16:28:12.927881359+00:00",
+  "updatedAt": "2026-12-20T17:08:41.784729846+00:00",
   "createdBy": {
     "kind": "ai",
     "id": "claude-code"

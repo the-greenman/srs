@@ -7,11 +7,11 @@
   "fieldValues": {
     "canonical_key": "cell:identity",
     "title": "Identity: the id the domain issues",
-    "description": "An **identity** record stands for one person (`actor_kind: human`) or one AI agent (`actor_kind: ai`). Its `actor_id` is the identity's own id. The domain should issue it as a UUID when the identity is accepted, rather than adopt the first id a host issued: an identity then outlives any one provider (see Portability), and every host's id is a binding to it (see Reference). A person and an agent are never the same identity.",
+    "description": "An **identity** record stands for one person (`actor_kind: human`) or one AI agent (`actor_kind: ai`). Its `actor_id` is the identity's own id. The identity's home domain should issue it as a UUID when the identity is affirmed, rather than adopt the first id a host issued: an identity then outlives any one provider (see Portability), and every host's id is a binding to it (see Reference). A person and an agent are never the same identity.",
     "notes": "Today the package's `actor_id` is any string, and existing stamps such as `claude-code` are used as it. Domain-issued UUIDs are proposed, not yet a rule."
   },
   "createdAt": "2026-12-20T14:45:25.885597660+00:00",
-  "updatedAt": "2026-12-20T16:28:12.455271330+00:00",
+  "updatedAt": "2026-12-20T17:08:54.060746916+00:00",
   "createdBy": {
     "kind": "ai",
     "id": "claude-code"

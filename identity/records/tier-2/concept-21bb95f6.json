@@ -1,0 +1,20 @@
+{
+  "instanceId": "21bb95f6-355a-4287-9d64-6dd5b5d4c20e",
+  "typeId": "2a000004-0000-4000-a000-000000000004",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "concept",
+  "fieldValues": {
+    "canonical_key": "id:recognition",
+    "title": "Recognising another domain",
+    "description": "A domain **recognises** another domain by a record naming that domain's repository, affirmed by its steward. Recognition is the federation an identity needs to be shared: with it, a membership here may name an identity homed there. Recognition is one-way: the domain that grants membership carries the trust, and the home domain need not recognise it back. Revoking recognition suspends every membership that depends on it, without deleting them.",
+    "notes": "Proposed, not yet a rule. One-way recognition is recommended; mutual recognition remains an option."
+  },
+  "createdAt": "2026-12-20T17:08:41.980697613+00:00",
+  "updatedAt": "2026-12-20T17:08:41.980703926+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

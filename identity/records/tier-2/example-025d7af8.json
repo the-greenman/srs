@@ -1,0 +1,18 @@
+{
+  "instanceId": "025d7af8-61af-403a-bc4a-4d0b3de03747",
+  "typeId": "2a000009-0000-4000-a000-000000000009",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "example",
+  "fieldValues": {
+    "title": "An agent that works for several people over a chat channel",
+    "content": "A community building runs an agent host that several people message through a chat app. The host keeps one session per sender. When one member asks it to write up a meeting, the write is stamped with the agent's per-principal id for that member, and resolves to the agent acting for that member. Another member's request in their own session is stamped for them. Under a shared session the host would stamp only the agent's own id."
+  },
+  "createdAt": "2026-12-20T17:08:42.329491875+00:00",
+  "updatedAt": "2026-12-20T17:08:42.329497954+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

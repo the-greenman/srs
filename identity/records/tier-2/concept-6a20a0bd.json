@@ -1,0 +1,20 @@
+{
+  "instanceId": "6a20a0bd-a612-4fd6-aed3-c75688cdf926",
+  "typeId": "2a000004-0000-4000-a000-000000000004",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "concept",
+  "fieldValues": {
+    "canonical_key": "id:session-principal",
+    "title": "Sessions bound to a person: the principal of each write",
+    "description": "An agent host that keeps a separate session for each person it talks to already knows, for every write, on whose behalf it is acting: the session's person. The identity layer adopts that. Such a host stamps a **per-principal id** for the agent (for example the agent's id followed by the person's), each one a binding of the agent's identity that also names the principal. A stamp then resolves to the agent, acting for that person. A host whose sessions are shared between people cannot know the principal, and stamps the agent's own id, acting for no one in particular. A host's own approval of a new sender (a pairing code the owner approves, as OpenClaw does) is evidence for the binding of that sender's channel id, and its approver is the affirming steward.",
+    "notes": "Proposed, not yet a rule. Chosen over a new SRS anchor (an on-behalf-of field on the stamp) because it needs no SRS change; that anchor stays an option if per-principal ids prove clumsy."
+  },
+  "createdAt": "2026-12-20T17:08:42.149782930+00:00",
+  "updatedAt": "2026-12-20T17:08:42.149786366+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}
