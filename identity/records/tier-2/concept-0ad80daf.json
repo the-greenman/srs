@@ -1,0 +1,20 @@
+{
+  "instanceId": "0ad80daf-03c8-4963-9bc9-478a9185726a",
+  "typeId": "2a000004-0000-4000-a000-000000000004",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "concept",
+  "fieldValues": {
+    "canonical_key": "cell:portability",
+    "title": "Portability: changing provider, moving domain",
+    "description": "An identity must not be trapped by where it signed in or where it belongs. Because the domain issues the identity's own id, a person who leaves GitHub keeps their identity and binds their new provider's id to it; stamps made under the old id keep resolving. A person who moves to another domain, or belongs to two, can be linked across them.",
+    "notes": "Proposed, not yet a rule. Open: how two domains state that their identities are the same actor (a cross-repository relation, RFC-062, is the likely form)."
+  },
+  "createdAt": "2026-12-20T16:28:13.236603469+00:00",
+  "updatedAt": "2026-12-20T16:28:13.236610155+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

@@ -1,0 +1,20 @@
+{
+  "instanceId": "2b43875a-f663-41dc-8617-63eb3ff87803",
+  "typeId": "2a000004-0000-4000-a000-000000000004",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "concept",
+  "fieldValues": {
+    "canonical_key": "cell:versioning",
+    "title": "Versioning: an identity's lifecycle",
+    "description": "An identity is **proposed** (asked for, not yet accepted), **active** (accepted by the steward) or **revoked** (no longer accepted). A stamp made while an identity was active keeps resolving after revocation, marked as made before it: revocation stops new claims, and never rewrites old ones.",
+    "notes": "Proposed, not yet a rule. Needs a lifecycle on the `identity` type."
+  },
+  "createdAt": "2026-12-20T16:28:12.641124774+00:00",
+  "updatedAt": "2026-12-20T16:28:12.641127254+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

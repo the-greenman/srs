@@ -1,0 +1,20 @@
+{
+  "instanceId": "0a0886f1-cae7-4c33-8900-2625e397ca91",
+  "typeId": "2a000004-0000-4000-a000-000000000004",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "concept",
+  "fieldValues": {
+    "canonical_key": "cell:governance",
+    "title": "Governance: the steward, roles and signing up",
+    "description": "The **steward** is the role that keeps the domain: whoever holds it accepts and revokes identities, records role holdings and states attribution after the fact. **Signing up** is a change to the domain repository that the steward accepts: an identity is proposed (by the person, or by srs-web on their behalf after they sign in) and becomes active when accepted, through the same review as any change to a repository. A standing office (clerk, relay, steward) is a `role`, and an identity acting in one `holds-role` it: its authority then comes from the role, not from any one instruction.",
+    "notes": "Proposed, not yet a rule. The steward as a named role, and acceptance as the sign-up step, are proposed; roles and `holds-role` are in the package."
+  },
+  "createdAt": "2026-12-20T16:28:13.113857353+00:00",
+  "updatedAt": "2026-12-20T16:28:13.113863396+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

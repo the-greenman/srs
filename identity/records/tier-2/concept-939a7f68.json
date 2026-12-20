@@ -1,0 +1,19 @@
+{
+  "instanceId": "939a7f68-89fa-45e7-b3e7-17d21f52dcce",
+  "typeId": "2a000004-0000-4000-a000-000000000004",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "concept",
+  "fieldValues": {
+    "canonical_key": "cell:attribution",
+    "title": "Attribution: the stamp",
+    "description": "The stamp (`createdBy`, RFC-046) is the identity's own testimony about what it made: the host writes it at creation, and nobody changes it afterwards. Everything this specification says about who made something starts from the stamp, and treats it as a claim until a signing profile verifies it."
+  },
+  "createdAt": "2026-12-20T16:28:12.753277932+00:00",
+  "updatedAt": "2026-12-20T16:28:12.753280717+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

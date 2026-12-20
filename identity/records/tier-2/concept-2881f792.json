@@ -1,0 +1,20 @@
+{
+  "instanceId": "2881f792-cf28-45d8-bb15-014b91a31122",
+  "typeId": "2a000004-0000-4000-a000-000000000004",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "concept",
+  "fieldValues": {
+    "canonical_key": "cell:succession",
+    "title": "Succession: merging and splitting identities",
+    "description": "Two identity records can turn out to be one actor (a person who signed up twice), or one record can turn out to cover two (a shared agent id). The steward then makes a **successor**: the surviving identity `supersedes` the others, and their bindings move to it. Past stamps keep resolving, now to the successor. Nothing is deleted.",
+    "notes": "Proposed, not yet a rule. Open: how a split assigns past stamps, which may need attribution after the fact."
+  },
+  "createdAt": "2026-12-20T16:28:12.870099447+00:00",
+  "updatedAt": "2026-12-20T16:28:12.870104762+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

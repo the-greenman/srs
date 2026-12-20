@@ -1,0 +1,20 @@
+{
+  "instanceId": "9eae156b-4ada-4e7e-abfc-2267ceefbba2",
+  "typeId": "2a000004-0000-4000-a000-000000000004",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "concept",
+  "fieldValues": {
+    "canonical_key": "cell:reference",
+    "title": "Reference: bindings, which is signing in",
+    "description": "**Signing in happens at a host, never in SRS or in the domain.** A host authenticates someone its own way and issues an id: srs-web issues `github:<login>` after a GitHub sign-in, `local:<uuid>` for a browser with no sign-in, and `agent:<uuid>` for each agent paired through the relay; Claude Code uses whatever id it is configured with. A **binding** connects one such id to an identity. A stamp resolves to the identity its id is bound to. A binding records who issued the id and on what evidence (an OAuth sign-in, a pairing, the same browser, a signed commit, or only the steward's word), and can be revoked. The domain never holds passwords, tokens or keys.",
+    "notes": "Proposed, not yet a rule. Today a binding is an entry in the identity's `aliases` list, which cannot record issuer, evidence or revocation; a `binding` record per issued id is proposed to replace it."
+  },
+  "createdAt": "2026-12-20T16:28:12.988344958+00:00",
+  "updatedAt": "2026-12-20T16:28:12.988347506+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

@@ -5,13 +5,13 @@
   "typeNamespace": "com.semanticops.spec",
   "typeName": "concept",
   "fieldValues": {
-    "canonical_key": "id:agency",
-    "title": "Acting for someone, and holding a role",
-    "description": "An agent acts in one of two ways. **Under instruction**: it acts because a person told it to, and that person answers for the result. The domain records the standing relationship with an `acts-for` relation from the agent's identity to the person's. **In a role**: it acts in a standing office, such as clerk, steward or relay, and its authority comes from the role, not from any one instruction. The domain records this with a `holds-role` relation from the identity to the role. A person can hold roles too. The two are different: acting for someone is testimony that points at who answers; holding a role is office, and the domain's steward records it.",
-    "notes": "A stamp records only who typed. Which instruction or which role a single write was made under is not yet recorded per write; a later revision may add it, as a claim beside the stamp."
+    "canonical_key": "cell:assertion",
+    "title": "Assertion: acting for someone",
+    "description": "An agent that acts because a person told it to acts **under instruction**, and that person answers for the result. The domain records the standing relationship as an `acts-for` relation from the agent's identity to the person's. Connecting an agent is when this is asserted: pairing claude.ai in srs-web, or configuring Claude Code on a person's machine. Assertions about an identity are claims made by whoever holds them; the steward's own assertions (who made an unstamped write) are below.",
+    "notes": "Which instruction a single write was made under is not recorded per write; a later revision may add it, as a claim beside the stamp."
   },
   "createdAt": "2026-12-20T14:45:26.110029720+00:00",
-  "updatedAt": "2026-12-20T14:45:26.110035196+00:00",
+  "updatedAt": "2026-12-20T16:28:12.518150684+00:00",
   "createdBy": {
     "kind": "ai",
     "id": "claude-code"
