@@ -7,11 +7,11 @@
   "fieldValues": {
     "canonical_key": "cell:versioning",
     "title": "Versioning: an identity's lifecycle",
-    "description": "An identity is **proposed** (asked for, not yet accepted), **active** (accepted by the steward) or **revoked** (no longer accepted). A stamp made while an identity was active keeps resolving after revocation, marked as made before it: revocation stops new claims, and never rewrites old ones.",
-    "notes": "Proposed, not yet a rule. Needs a lifecycle on the `identity` type."
+    "description": "An identity is **proposed** (asked for, not yet accepted), **active** (accepted by the steward) or **revoked** (no longer accepted): its `identity_state`. A proposed identity takes no part in resolving stamps. A binding is active until it is revoked, and is never deleted: its `revoked_at` says when. Revocation stops new claims and never rewrites old ones: a stamp whose instance is dated before the revocation keeps resolving, shown as claiming to predate it, and a later one is shown as made after it.",
+    "notes": "The states are in the package (`identity_state`, `revoked_at`); how they are shown is proposed. \"Dated before\" reads the instance's own `createdAt`, which the writer sets, so it is a claim: whoever holds a stolen key can backdate. Only a signing profile with a witness turns it into a fact (see Signed changes)."
   },
   "createdAt": "2026-12-20T16:28:12.641124774+00:00",
-  "updatedAt": "2026-12-20T16:28:12.641127254+00:00",
+  "updatedAt": "2026-12-20T18:34:33.472977562+00:00",
   "createdBy": {
     "kind": "ai",
     "id": "claude-code"

@@ -24,16 +24,16 @@ What an identity is by itself: how it changes, the id it is known by, how it is 
 
 #### Versioning: an identity's lifecycle
 
-An identity is **proposed** (asked for, not yet accepted), **active** (accepted by the steward) or **revoked** (no longer accepted). A stamp made while an identity was active keeps resolving after revocation, marked as made before it: revocation stops new claims, and never rewrites old ones.
+An identity is **proposed** (asked for, not yet accepted), **active** (accepted by the steward) or **revoked** (no longer accepted): its `identity_state`. A proposed identity takes no part in resolving stamps. A binding is active until it is revoked, and is never deleted: its `revoked_at` says when. Revocation stops new claims and never rewrites old ones: a stamp whose instance is dated before the revocation keeps resolving, shown as claiming to predate it, and a later one is shown as made after it.
 
-**Notes**: Proposed, not yet a rule. Needs a lifecycle on the `identity` type.
+**Notes**: The states are in the package (`identity_state`, `revoked_at`); how they are shown is proposed. "Dated before" reads the instance's own `createdAt`, which the writer sets, so it is a claim: whoever holds a stolen key can backdate. Only a signing profile with a witness turns it into a fact (see Signed changes).
 
 
 #### Identity: the id the domain issues
 
-An **identity** record stands for one person (`actor_kind: human`) or one AI agent (`actor_kind: ai`). Its `actor_id` is the identity's own id. The identity's home domain should issue it as a UUID when the identity is affirmed, rather than adopt the first id a host issued: an identity then outlives any one provider (see Portability), and every host's id is a binding to it (see Reference). A person and an agent are never the same identity.
+An **identity** record is one domain's own record of one person (`actor_kind: human`) or one AI agent (`actor_kind: ai`). Its `actor_id` is the identity's own id, issued by its home as a UUID when the identity is first affirmed, rather than adopted from the first id a host issued: an identity then outlives any one provider (see Portability), and every host's id is a binding to it (see Reference). Every domain that knows the actor uses that same id in its own record. A person and an agent are never the same identity.
 
-**Notes**: Today the package's `actor_id` is any string, and existing stamps such as `claude-code` are used as it. Domain-issued UUIDs are proposed, not yet a rule.
+**Notes**: The package's `actor_id` is any string, and existing stamps such as `claude-code` are used as it. Home-issued UUIDs are proposed, not yet a rule.
 
 
 #### Description: name and kind
@@ -101,9 +101,9 @@ A building and an organisation share one repository, and each lists it in its ow
 
 #### Reference: bindings, which is signing in
 
-**Signing in happens at a host, never in SRS or in the domain.** A host authenticates someone its own way and issues an id: srs-web issues `github:<login>` after a GitHub sign-in, `local:<uuid>` for a browser with no sign-in, and `agent:<uuid>` for each agent paired through the relay; Claude Code uses whatever id it is configured with. A **binding** connects one such id to an identity. A stamp resolves to the identity its id is bound to. A binding records who issued the id and on what evidence (an OAuth sign-in, a pairing, the same browser, a signed commit, or only the steward's word), and can be revoked. The domain never holds passwords, tokens or keys.
+**Signing in happens at a host, never in SRS or in the domain.** A host authenticates someone its own way and issues an id: srs-web issues `github:<login>` after a GitHub sign-in, `local:<uuid>` for a browser with no sign-in, and `agent:<uuid>` for each agent paired through the relay; Claude Code uses whatever id it is configured with. A **binding** is a record that connects one such id to an identity (`binds`): it holds the id exactly as stamped (`bound_id`), who issued it (`issuer`) and on what evidence the steward accepted it (`evidence`: an OAuth sign-in, a pairing, the same browser, a signed commit, or only the steward's word). A stamp resolves to the identity its id is bound to. A binding is revoked by setting `revoked_at`, and never deleted. A signing key is bound the same way, as one more id. The domain never holds passwords, tokens or private keys.
 
-**Notes**: Proposed, not yet a rule. Today a binding is an entry in the identity's `aliases` list, which cannot record issuer, evidence or revocation. That is no longer enough: a binding has to be a record of its own, with a state (active, revoked) and the time of each change, because a revoked binding must keep resolving the stamps made before it (see Versioning) and a list entry can only disappear. Whether a stamp was made before a revocation is read from the instance's `createdAt`, which the writer sets, so it is itself a claim until a signing profile supplies a time that can be trusted (RFC-063 Change D). Issuers seen so far: srs-web (`github:`, `local:`, `agent:`), configured hosts (`claude-code`), chat channels through an agent host (a Telegram sender), file shares (an SMB account), git (a commit author or signing key) and other domains (an id another domain issued for the same actor).
+**Notes**: The `binding` type and the `binds` relation are in the package; the first draft's `aliases` list is removed, because a list entry can only disappear and a revoked binding must keep resolving the stamps made before it (see Versioning). Issuers seen so far: srs-web (`github:`, `local:`, `agent:`), configured hosts (`claude-code`), chat channels through an agent host (a Telegram sender), file shares (an SMB account), git (a commit author or signing key) and other domains (an id another domain issued for the same actor).
 
 ##### A resolved stamp is shown as claimed
 
@@ -118,9 +118,9 @@ An implementation that shows a stamp as resolved to an identity MUST present it 
 
 **Number**: ID-3
 
-If an id equals the `actor_id` or an alias of more than one identity record in a domain, a stamp with that id MUST NOT resolve to any of them, and the implementation SHOULD report the collision. Only records the steward has accepted are counted: a proposed record takes no part in resolution. If a stamp's `kind` differs from the `actor_kind` of the identity it resolves to, the implementation SHOULD report the mismatch; the resolution stands.
+If an id equals the `actor_id` of, or a `bound_id` bound to, more than one identity record in a domain, a stamp with that id MUST NOT resolve to any of them, and the implementation SHOULD report the collision. Only records the steward has accepted are counted: a proposed identity takes no part in resolution, and a revoked binding still counts. If a stamp's `kind` differs from the `actor_kind` of the identity it resolves to, the implementation SHOULD report the mismatch; the resolution stands.
 
-**Rationale**: A mistyped alias must never attribute one actor's work to another. A person and an agent are never the same actor, so a kind mismatch points to a wrong stamp or a wrong record. If proposals counted, anyone able to propose a record could make a member's id ambiguous and silence them.
+**Rationale**: A mistyped binding must never attribute one actor's work to another. A person and an agent are never the same actor, so a kind mismatch points to a wrong stamp or a wrong record. If proposals counted, anyone able to propose a record could make a member's id ambiguous and silence them.
 
 
 ##### Signing in to srs-web with GitHub for the first time
@@ -207,7 +207,7 @@ The relay acts on its own, not on anyone's instruction. The steward creates an i
 
 ##### Recognising another domain
 
-A domain **recognises** another domain by a record naming that domain's repository, affirmed by its steward. Recognition is what lets a record here name a home there, and lets that home's later changes be shown here as proposals. It never lets the home decide anything here: each record is still affirmed by this domain's steward. A domain MAY go further for a home it trusts and accept that home's additions automatically; that is a choice per recognised domain, and it gives up the protection against a hostile home steward for the members homed there. Recognition is one-way: the home need not recognise the domains its members join. Revoking recognition stops proposals from that home; the records already affirmed stay, as this domain's own.
+A domain **recognises** another domain by a record naming that domain's repository, affirmed by its steward. Recognition is what lets a record here name a home there, and lets that home's later changes be shown here as proposals. It never lets the home decide anything here: each record is still affirmed by this domain's steward. A domain MAY go further for a home it trusts and accept that home's additions automatically; that is a choice per recognised domain, and it gives up the protection against a hostile home steward for the members homed there. Recognition is one-way: the home need not recognise the domains its members join. Revoking recognition stops proposals from that home; the records already affirmed stay, as this domain's own. A home's revocations are applied here at once, which is safe because a revoked binding keeps resolving the past; this domain's steward can reinstate one the home revoked wrongly.
 
 **Notes**: Proposed, not yet a rule. One-way recognition is recommended; mutual recognition remains an option. Learned from Bluesky's verification records (held in the verifier's own repository, stale when the subject changes) and OpenID Federation (trust is chosen by the one relying on it).
 
@@ -240,6 +240,13 @@ Signed changes are left to **signing profiles**. A profile says what is signed, 
 
 **Notes**: The first profile is expected to build on signed git commits, which the ecosystem already uses. Under it a stamp can be verified only when its commit holds writes from that one actor and the commit's key is bound to that actor's identity (see the save pass below); a host that batches several actors' writes into one commit leaves all their stamps unverified. Two ways out: hosts commit once per actor, or a second profile signs each instance's canonical form (RFC-003 [C5]), which survives batching and every kind of merge. Learned from OpenSSH: a domain can generate an `allowed_signers` file from its key bindings, each key valid from when it was bound until it was revoked; that needs a trusted time of signing, which a commit's own date is not, since whoever commits sets it. Learned from AT Protocol: keys that sign changes should be separate from keys that control the identity, so losing a signing key never loses the identity.
 
+###### A candidate profile: a signed log of changes
+
+One way to sign changes is a **log**: one small entry per change, holding the instance's id, the hash of its canonical form after the change, the previous entry for that instance, the actor (with whom it acted for) and a signature by the session's own key, which is bound to the actor's identity like any other id. Each change then carries its own writer's signature, however the host batches commits; every writer of an instance is kept, not only the last (`updatedBy`); a hand-edited record or stamp no longer matches the log; and because an entry names the instance and its state, not the repository, the log still verifies in an archive or a slice, where git history does not travel. The chain proves the order of changes, not their time: telling an honest write from one backdated with a stolen key still needs a witness, someone other than the writer who saw the entries before the key was revoked (a pushed remote, a steward's countersignature).
+
+**Notes**: Proposed, not yet a rule. Modelled, not specified (`rfcs/prototypes/rfc-062-063/model.mjs` in the RFC worktree, 2026-12-20). It is not the changelog that `rfc-decision-2a1e1590` removed: it keeps hashes, never old values, so it is no revision history. Open: it needs the implementation to write an entry with each change, so it is an optional capability of an implementation, not something a domain can add alone; two clones changing one instance fork its chain, and whoever merges must sign an entry naming both heads, which today's save pass cannot do because it has no actor or key; the log keeps actor ids for good.
+
+
 
 ##### Someone claims to be the owner
 
@@ -249,6 +256,11 @@ Someone configures `github:the-greenman` in a command-line host. Resolution says
 ##### A signed change through the save pass
 
 Two agent sessions on the owner's machine write through the shared local SRS server: one acting for the owner, one working in its own role. A couple of minutes later the save pass commits everything, signed with the owner's key, and opens a pull request that merges itself as a merge commit. The owner's signature survives the merge and verifies, while the merge commit itself is signed by the code host, which is no one in the domain. What the signature proves is that the owner's key committed this snapshot of files. It does not say which session wrote which record, nor that any stamp in it is true: a stamp naming the owner and a stamp naming the other agent sit in the same signed commit. Had the pull request been squashed or rebased, the host would have replaced the owner's signature with its own, and even that proof would be gone.
+
+
+##### A stolen key and a backdated change
+
+A member's signing key is stolen and they revoke it. The thief writes a record with the key and dates it a week before the revocation. By its own date the record claims to predate the revocation, and its signature is good. What tells it from the member's real work of that week is a witness: the member's real changes were pushed to the shared remote before the revocation, and the thief's appeared only after. Without a witness, the two cannot be told apart, so a stamp or signature made with a revoked key is shown as claiming to predate the revocation, never as verified.
 
 
 
