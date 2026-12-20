@@ -7,11 +7,11 @@
   "fieldValues": {
     "canonical_key": "id:signing",
     "title": "Signed changes",
-    "description": "Signed changes are left to **signing profiles**. A profile says what is signed, with which keys, and how a key is bound to an identity. Several profiles may exist side by side: for example, signed git commits over the repository files, or signatures over the canonical form of each instance. Whatever the profile, it signs only the anchors SRS provides (the canonical form, stable ids and preserved stamps), so SRS itself never changes for a new profile. No profile is defined yet.",
+    "description": "Signed changes are left to **signing profiles**. A profile says what is signed, with which keys, and how a key is bound to an identity. Several profiles may exist side by side: for example, signed git commits over the repository files, or signatures over the canonical form of each instance. Whatever the profile, it signs only the anchors SRS provides (the canonical form, stable ids and preserved stamps), so SRS itself never changes for a new profile. No profile is defined yet; the first will be signed git commits, and a signed log of changes is deferred (below).",
     "notes": "The first profile is expected to build on signed git commits, which the ecosystem already uses. Under it a stamp can be verified only when its commit holds writes from that one actor and the commit's key is bound to that actor's identity (see the save pass below); a host that batches several actors' writes into one commit leaves all their stamps unverified. Two ways out: hosts commit once per actor, or a second profile signs each instance's canonical form (RFC-003 [C5]), which survives batching and every kind of merge. Learned from OpenSSH: a domain can generate an `allowed_signers` file from its key bindings, each key valid from when it was bound until it was revoked; that needs a trusted time of signing, which a commit's own date is not, since whoever commits sets it. Learned from AT Protocol: keys that sign changes should be separate from keys that control the identity, so losing a signing key never loses the identity."
   },
   "createdAt": "2026-12-20T14:45:26.248555166+00:00",
-  "updatedAt": "2026-12-20T17:29:20.305544112+00:00",
+  "updatedAt": "2026-12-20T21:17:50.605495612+00:00",
   "createdBy": {
     "kind": "ai",
     "id": "claude-code"
