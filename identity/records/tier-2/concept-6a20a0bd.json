@@ -8,10 +8,10 @@
     "canonical_key": "id:session-principal",
     "title": "Sessions bound to a person: the principal of each write",
     "description": "An agent host that keeps a separate session for each person it talks to already knows, for every write, on whose behalf it is acting: the session's person. The identity layer adopts that. Such a host stamps a **per-principal id** for the agent (for example the agent's id followed by the person's), each one a binding of the agent's identity that also names the principal. A stamp then resolves to the agent, acting for that person. A host whose sessions are shared between people cannot know the principal, and stamps the agent's own id, acting for no one in particular. A host's own approval of a new sender (a pairing code the owner approves, as OpenClaw does) is evidence for the binding of that sender's channel id, and its approver is the affirming steward.",
-    "notes": "Proposed, not yet a rule. Chosen over a new SRS anchor (an on-behalf-of field on the stamp) because it needs no SRS change; that anchor stays an option if per-principal ids prove clumsy. OAuth Token Exchange (RFC 8693) names the same arrangement: the person is the subject, the agent the actor, and the agent always names itself (delegation), never only the person (impersonation). An SRS anchor would take that shape, the principal beside the actor in the stamp, and would amend RFC-046, which takes the actor from the session and refuses one supplied by a request. Open: edits. RFC-046 stamps creation only, so who changed an instance afterwards, and for whom, is recorded only in the repository's history."
+    "notes": "Proposed, not yet a rule, and pending RFC-063 Ruling 1. OAuth Token Exchange (RFC 8693) names the same arrangement: the person is the subject, the agent the actor, and the agent always names itself (delegation), never only the person (impersonation). RFC-063 Revision 8 recommends stating the principal on the stamp itself, as `Actor.onBehalfOf`, so that any reader sees it without the domain and the domain holds one binding per agent; if the owner rules that way, per-principal ids are withdrawn and this concept is rewritten. Edits: RFC-046 stamps creation only; RFC-063 Ruling 2 recommends `updatedBy`, the last change's writer, beside `updatedAt`."
   },
   "createdAt": "2026-12-20T17:08:42.149782930+00:00",
-  "updatedAt": "2026-12-20T17:29:20.074734104+00:00",
+  "updatedAt": "2026-12-20T17:48:32.323271687+00:00",
   "createdBy": {
     "kind": "ai",
     "id": "claude-code"
