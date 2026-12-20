@@ -66,6 +66,20 @@ An implementation MUST read whom an identity acts for, and which roles it holds,
 
 
 
+### Writes without a stamp
+
+A write with no `createdBy` is unattributed: SRS accepts it (RFC-046), and no identity layer can resolve it. In practice this happens when a host has no session actor configured, for example a relay that wrote 25 muSrs records on 19 and 23 November 2026 with none. The remedy is at the host: every host that writes on behalf of a person or an agent SHOULD stamp, and a host that acts on its own (a relay, a scheduled job) SHOULD have an identity of its own in the domain, holding the role it acts in, so its stamps resolve.
+
+**Notes**: Proposed, not yet a rule. Open: whether a domain can require its member repositories' hosts to stamp, and how a host learns the domain's id for itself.
+
+
+### Attribution after the fact
+
+`createdBy` is set only at creation and never changed (RFC-046), so a write that went unstamped, or was stamped with the wrong id, cannot be repaired in place. The identity layer can instead let the domain's steward **state** who made it: a relation held by the domain repository from the instance (in its own repository, a cross-repository end, RFC-062) to the identity record. It is a claim, like a resolved stamp (ID-2), never an edit to `createdBy`, and where it disagrees with a stamp both stay visible. muSrs did this by hand on 2026-11-24 with `authored-by` relations to a stand-in role; this would make it one standard construct.
+
+**Notes**: Proposed, not yet in the package: it needs a relation type (for example `attributed-to`) and depends on RFC-062 (Draft). Owner, 2026-11-24: where we do not always catch these, we should be able to retrospectively fix them (srs-programme vignette b6aaba09).
+
+
 ### Signed changes
 
 Signed changes are left to **signing profiles**. A profile says what is signed, with which keys, and how a key is bound to an identity. Several profiles may exist side by side: for example, signed git commits over the repository files, or signatures over the canonical form of each instance. Whatever the profile, it signs only the anchors SRS provides (the canonical form, stable ids and preserved stamps), so SRS itself never changes for a new profile. No profile is defined yet.
