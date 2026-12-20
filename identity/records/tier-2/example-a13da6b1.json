@@ -6,10 +6,10 @@
   "typeName": "example",
   "fieldValues": {
     "title": "A home steward acts against a member",
-    "content": "A person's identity is homed in a community domain, and its steward falls out with them. The steward can revoke the identity, or bind someone else's sign-in to it, and every domain that reads the home sees the change. The repository's history shows who changed what and when, but nothing in the model stops it. The person's way out is to move home: they make a new home, and each other domain's steward accepts the move on evidence the person controls, as when a domain is lost. Their past stamps keep resolving to the same identity, because its id does not name the home they left. The case shows two weaknesses: a binding affirmed on the steward's word alone lets a steward put words in a member's mouth, so a binding SHOULD rest on evidence from its issuer wherever the issuer gives one; and the person holds nothing the steward cannot override."
+    "content": "A person's identity is homed in a community domain, and its steward falls out with them. The steward revokes the identity there, or binds someone else's sign-in to it. Inside that domain the change takes effect, and its history shows who made it. In every other domain where the person is a member, nothing happens: each still resolves from its own record, and sees the home's change as a difference its own steward may decline. The person makes a new home with the same id, and each other domain points its record there on evidence the person controls. What remains weak is the home itself: within it, a binding affirmed on the steward's word alone lets a steward put words in a member's mouth, so a binding SHOULD rest on evidence from its issuer wherever the issuer gives one; and the person holds nothing in their home that its steward cannot override, which is the case for a person keeping a home of their own."
   },
   "createdAt": "2026-12-20T17:29:19.848488710+00:00",
-  "updatedAt": "2026-12-20T17:29:19.848493219+00:00",
+  "updatedAt": "2026-12-20T18:15:51.137874708+00:00",
   "createdBy": {
     "kind": "ai",
     "id": "claude-code"

@@ -7,11 +7,11 @@
   "fieldValues": {
     "invariant_number": "ID-3",
     "title": "An ambiguous id resolves to no one",
-    "normative_statement": "If an id equals the `actor_id` or an alias of more than one identity record in a domain, a stamp with that id MUST NOT resolve to any of them, and the implementation SHOULD report the collision. If a stamp's `kind` differs from the `actor_kind` of the identity it resolves to, the implementation SHOULD report the mismatch; the resolution stands.",
-    "rationale": "A mistyped alias must never attribute one actor's work to another. A person and an agent are never the same actor, so a kind mismatch points to a wrong stamp or a wrong record."
+    "normative_statement": "If an id equals the `actor_id` or an alias of more than one identity record in a domain, a stamp with that id MUST NOT resolve to any of them, and the implementation SHOULD report the collision. Only records the steward has accepted are counted: a proposed record takes no part in resolution. If a stamp's `kind` differs from the `actor_kind` of the identity it resolves to, the implementation SHOULD report the mismatch; the resolution stands.",
+    "rationale": "A mistyped alias must never attribute one actor's work to another. A person and an agent are never the same actor, so a kind mismatch points to a wrong stamp or a wrong record. If proposals counted, anyone able to propose a record could make a member's id ambiguous and silence them."
   },
   "createdAt": "2026-12-20T14:45:26.016442795+00:00",
-  "updatedAt": "2026-12-20T14:45:26.016448343+00:00",
+  "updatedAt": "2026-12-20T18:15:50.716847846+00:00",
   "createdBy": {
     "kind": "ai",
     "id": "claude-code"

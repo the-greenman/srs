@@ -6,10 +6,10 @@
   "typeName": "example",
   "fieldValues": {
     "title": "One person in three domains",
-    "content": "A person keeps a personal domain as the home of their identity, and works in a community building's domain and an organisation's domain. Each of those recognises the personal domain, and holds a membership naming the person's identity there, affirmed by its own steward. The agent the person uses acts for them in their personal domain, and that holds wherever they are a member."
+    "content": "A person keeps a personal domain as the home of their identity, and works in a community building's domain and an organisation's domain. Each of those holds its own record of the person, with the same id their home issued, affirmed by its own steward, so a stamp with that id resolves in all three. The person's agent is a separate matter in each: the building's steward also affirms a record for the agent and an `acts-for` to the person's record, so there the agent's writes resolve as the agent acting for the person. The organisation admits the person and not their agent: there the same stamp shows a known person, an unknown actor, and a delegation the organisation does not back."
   },
   "createdAt": "2026-12-20T17:08:42.665347086+00:00",
-  "updatedAt": "2026-12-20T17:08:42.665353051+00:00",
+  "updatedAt": "2026-12-20T18:15:50.287315308+00:00",
   "createdBy": {
     "kind": "ai",
     "id": "claude-code"

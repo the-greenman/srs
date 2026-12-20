@@ -6,10 +6,10 @@
   "typeName": "example",
   "fieldValues": {
     "title": "A personal domain is lost",
-    "content": "A person's personal domain is the home of their identity and lived only on their laptop, which is lost. The domains that recognise it still hold their last cached copy of the identity, so everything the person wrote keeps resolving, marked stale (see Containment). If the person can restore the repository from any clone, nothing has changed: the identity, its id and its bindings come back with it. If no copy survives, they start a new personal domain, which issues a new identity, and the steward of each domain where they were a member makes it the successor of the old one (see Succession), on evidence the person can still show: a sign-in with a provider bound to the old identity, or a commit signed with a key bound to it. Each domain decides for itself; none can decide for another."
+    "content": "A person's personal domain is the home of their identity and lived only on their laptop, which is lost. In every domain where they are a member, nothing changes: each resolves their stamps from its own record. If the person can restore the repository from any clone, the home is back as it was. If no copy survives, they start a new personal domain and give their identity there the same id. Each domain's steward then points its record at the new home, on evidence the person can still show there: a sign-in or a signing key already bound to that record. No new identity and no succession is needed. What is lost for good is only what the home alone held: bindings no other domain had copied."
   },
   "createdAt": "2026-12-20T17:29:19.667351896+00:00",
-  "updatedAt": "2026-12-20T17:29:19.667356944+00:00",
+  "updatedAt": "2026-12-20T18:15:51.079911154+00:00",
   "createdBy": {
     "kind": "ai",
     "id": "claude-code"

@@ -67,25 +67,35 @@ How an identity connects to other things: identities that turn out to be one, th
 
 #### Succession: merging and splitting identities
 
-Two identity records can turn out to be one actor (a person who signed up twice), or one record can turn out to cover two (a shared agent id). The steward then makes a **successor**: the surviving identity `supersedes` the others, and their bindings move to it. Past stamps keep resolving, now to the successor. Nothing is deleted.
+Two identity records in one domain can turn out to be one actor (a person who signed up twice), or one record can turn out to cover two (a shared agent id). The steward then makes a **successor**: the surviving identity `supersedes` the others, and their bindings move to it. Past stamps keep resolving, now to the successor. Nothing is deleted. Succession is always inside one domain, between its own records; a domain never states that one of another domain's identities succeeds another.
 
-**Notes**: Proposed, not yet a rule. Open: how a split assigns past stamps, which may need attribution after the fact.
+**Notes**: Proposed, not yet a rule. A relation between two records that both live elsewhere is not something a third repository can hold (RFC-062 allows at most one foreign end). A lost or changed home needs no succession: see Portability. Open: how a split assigns past stamps, which may need attribution after the fact.
 
 
 #### Containment: belonging to a domain
 
-**An identity lives once, in its home domain.** Its `identity` record and bindings are held there. It belongs to any other domain through a **membership**: a record in that domain naming the identity, which the domain's steward affirms. A membership may name an identity homed elsewhere only when the domain **recognises** the home domain (see Governance) and the home domain's repository can be reached (see Repository). Without recognition, the other domain holds a local identity for the person, which can be joined to their home identity later (see Succession). A repository belongs to a domain by having a `member-repository` record there, and may belong to more than one. Membership is declared and affirmed, never inferred from who wrote what.
+**Every domain keeps its own record of each actor it knows, and resolves stamps from its own records alone.** It never reads another domain to decide who a stamp is. An identity record may name a **home**: the domain that issued the identity's id and keeps the person's or agent's own record of themselves. A record with a home elsewhere is a **membership**: the domain's steward affirms it, copying from the home the id, the kind and the bindings this domain needs. From then on the record is this domain's own. What the home says later (a new binding, a revoked one, a changed name) is shown to this domain's steward as a difference to accept or decline, and takes effect here only when accepted. So a home that is offline, lost or hostile changes nothing in the domains its members belong to. A repository belongs to a domain by having a `member-repository` record there, and may belong to more than one. Membership is declared and affirmed, never inferred from who wrote what. A resolution therefore always belongs to a domain, and is shown with it: the same stamp may resolve in one domain and not in another, and both readings are correct.
 
-**Notes**: Proposed, not yet a rule. A membership has the lifecycle proposed, affirmed, revoked. Open: whether to show a membership whose home domain cannot be reached from the last cached copy, marked stale (recommended), or as unresolved.
+**Notes**: Proposed, not yet a rule. This replaces the first draft, in which a membership pointed at the home identity and was resolved through it; a model of that draft showed the member's stamps going dark when the home was offline, and a home steward's rebinding taking effect in every other domain at once (srs#1108, 2026-12-20). The pointer to the home is a cross-repository relation from the record to the home's record (RFC-062, Draft). The cost is delay: a binding added at home resolves elsewhere only after each steward accepts it, unless the domain accepts additions from that home automatically (see Recognising another domain).
 
 ##### One person in three domains
 
-A person keeps a personal domain as the home of their identity, and works in a community building's domain and an organisation's domain. Each of those recognises the personal domain, and holds a membership naming the person's identity there, affirmed by its own steward. The agent the person uses acts for them in their personal domain, and that holds wherever they are a member.
+A person keeps a personal domain as the home of their identity, and works in a community building's domain and an organisation's domain. Each of those holds its own record of the person, with the same id their home issued, affirmed by its own steward, so a stamp with that id resolves in all three. The person's agent is a separate matter in each: the building's steward also affirms a record for the agent and an `acts-for` to the person's record, so there the agent's writes resolve as the agent acting for the person. The organisation admits the person and not their agent: there the same stamp shows a known person, an unknown actor, and a delegation the organisation does not back.
 
 
 ##### A member whose home domain is offline
 
-The community domain's server cannot reach the person's personal domain, because the person's laptop is off. Their membership is shown from the last cached copy of their identity, marked stale; nothing they wrote stops resolving, and nothing is refused.
+The community domain's server cannot reach the person's personal domain, because the person's laptop is off. Nothing changes: the community domain resolves the person's stamps from its own record of them. It only cannot see whether the home has said anything new.
+
+
+##### A member adds a key at home, and revokes another
+
+A person adds their new laptop's signing key to their identity at home. In the building's domain, stamps made with that key resolve to no one until the building's steward accepts the addition; once accepted, the earlier stamps resolve too, because resolution happens when a stamp is read. Later the person revokes an old key at home as stolen. The two changes are not alike. Accepting an addition automatically would let a hostile home impersonate a member, so a domain waits for its steward unless it has chosen to trust that home. A revocation is safe to apply at once only because it never removes the binding: the binding stays, marked revoked from that time, so everything the person wrote with the key before still resolves to them, and only later stamps are shown as made with a revoked key. If a revocation deleted the binding, a hostile home could erase a member's past work in every domain by revoking their keys.
+
+
+##### A repository shared by two domains
+
+A building and an organisation share one repository, and each lists it in its own domain. The building's agent writes a record there for a member. Read in the building's domain, the stamp is the agent acting for that member, backed. Read in the organisation's domain, which knows the member but has never admitted the agent, it is an unknown actor claiming to act for a known person, unbacked. A reader who holds both domains is shown both readings, each with its domain. They are never merged: merging would let one steward's affirmation count in the other's domain.
 
 
 
@@ -93,7 +103,7 @@ The community domain's server cannot reach the person's personal domain, because
 
 **Signing in happens at a host, never in SRS or in the domain.** A host authenticates someone its own way and issues an id: srs-web issues `github:<login>` after a GitHub sign-in, `local:<uuid>` for a browser with no sign-in, and `agent:<uuid>` for each agent paired through the relay; Claude Code uses whatever id it is configured with. A **binding** connects one such id to an identity. A stamp resolves to the identity its id is bound to. A binding records who issued the id and on what evidence (an OAuth sign-in, a pairing, the same browser, a signed commit, or only the steward's word), and can be revoked. The domain never holds passwords, tokens or keys.
 
-**Notes**: Proposed, not yet a rule. Today a binding is an entry in the identity's `aliases` list, which cannot record issuer, evidence or revocation; a binding that carries them is proposed. Issuers seen so far: srs-web (`github:`, `local:`, `agent:`), configured hosts (`claude-code`), chat channels through an agent host (a Telegram sender), file shares (an SMB account) and git (a commit author or signing key).
+**Notes**: Proposed, not yet a rule. Today a binding is an entry in the identity's `aliases` list, which cannot record issuer, evidence or revocation. That is no longer enough: a binding has to be a record of its own, with a state (active, revoked) and the time of each change, because a revoked binding must keep resolving the stamps made before it (see Versioning) and a list entry can only disappear. Whether a stamp was made before a revocation is read from the instance's `createdAt`, which the writer sets, so it is itself a claim until a signing profile supplies a time that can be trusted (RFC-063 Change D). Issuers seen so far: srs-web (`github:`, `local:`, `agent:`), configured hosts (`claude-code`), chat channels through an agent host (a Telegram sender), file shares (an SMB account), git (a commit author or signing key) and other domains (an id another domain issued for the same actor).
 
 ##### A resolved stamp is shown as claimed
 
@@ -108,9 +118,9 @@ An implementation that shows a stamp as resolved to an identity MUST present it 
 
 **Number**: ID-3
 
-If an id equals the `actor_id` or an alias of more than one identity record in a domain, a stamp with that id MUST NOT resolve to any of them, and the implementation SHOULD report the collision. If a stamp's `kind` differs from the `actor_kind` of the identity it resolves to, the implementation SHOULD report the mismatch; the resolution stands.
+If an id equals the `actor_id` or an alias of more than one identity record in a domain, a stamp with that id MUST NOT resolve to any of them, and the implementation SHOULD report the collision. Only records the steward has accepted are counted: a proposed record takes no part in resolution. If a stamp's `kind` differs from the `actor_kind` of the identity it resolves to, the implementation SHOULD report the mismatch; the resolution stands.
 
-**Rationale**: A mistyped alias must never attribute one actor's work to another. A person and an agent are never the same actor, so a kind mismatch points to a wrong stamp or a wrong record.
+**Rationale**: A mistyped alias must never attribute one actor's work to another. A person and an agent are never the same actor, so a kind mismatch points to a wrong stamp or a wrong record. If proposals counted, anyone able to propose a record could make a member's id ambiguous and silence them.
 
 
 ##### Signing in to srs-web with GitHub for the first time
@@ -135,9 +145,9 @@ Claude Code never signs in: its id (`claude-code`) is configuration, and any hos
 
 ##### Sessions bound to a person: the principal of each write
 
-An agent host that keeps a separate session for each person it talks to already knows, for every write, on whose behalf it is acting: the session's person. The identity layer adopts that. Such a host stamps the agent as the actor and the session's person as its `onBehalfOf` (RFC-063 Change F), so the stamp itself says the agent acted for that person, for any reader. The principal's id SHOULD be the person's identity id in the domain, never their chat handle or phone number, since the stamp travels with the record. A host whose sessions are shared between people cannot know the principal, and leaves `onBehalfOf` absent. The domain then needs one binding per agent, and reads whether the agent was entitled to act for that person from its `acts-for` relations (ID-4), never from the stamp. A host's own approval of a new sender (a pairing code the owner approves, as OpenClaw does) is evidence for the binding of that sender's channel id, and its approver is the affirming steward.
+An agent host that keeps a separate session for each person it talks to already knows, for every write, on whose behalf it is acting: the session's person. The identity layer adopts that. Such a host stamps the agent as the actor and the session's person as its `onBehalfOf` (RFC-063 Change F), so the stamp itself says the agent acted for that person, for any reader. The principal's id is the person's identity id in the domain, never their chat handle or phone number, since the stamp travels with the record: the host reads the domain to turn a sender into that id, and for a sender the domain does not yet know it stamps no principal. A host whose sessions are shared between people cannot know the principal, and leaves `onBehalfOf` absent. A reader resolves the principal as it resolves the actor, and then looks for an `acts-for` in its own domain from the one to the other (ID-4). If there is one, the delegation is **backed**; if not, it is shown as claimed and **unbacked**, never hidden and never refused (ID-1). A host's own approval of a new sender (a pairing code the owner approves, as OpenClaw does) is evidence for the binding of that sender's channel id, and its approver is the affirming steward.
 
-**Notes**: Proposed, not yet a rule. Per-principal ids (a separate agent id per agent–person pair) were proposed first and withdrawn when RFC-063 Ruling 1 put the principal on the stamp (owner, 2026-12-20, vignette a407193e). This follows OAuth Token Exchange (RFC 8693): the agent always names itself, never only the person.
+**Notes**: Proposed, not yet a rule. Per-principal ids (a separate agent id per agent–person pair) were proposed first and withdrawn when RFC-063 Ruling 1 put the principal on the stamp (owner, 2026-12-20, vignette a407193e). This follows OAuth Token Exchange (RFC 8693): the agent always names itself, never only the person. The host needs read access to the domain repository; a sender bound after their session began gets a principal from their next session.
 
 
 ##### An agent that works for several people over a chat channel
@@ -161,7 +171,7 @@ An agent that acts because a person told it to acts **under instruction**, and t
 
 `createdBy` is set only at creation and never changed (RFC-046), so a write that went unstamped, or was stamped with the wrong id, cannot be repaired in place. The identity layer can instead let the domain's steward **state** who made it: a relation held by the domain repository from the instance (in its own repository, a cross-repository end, RFC-062) to the identity record. It is a claim, like a resolved stamp (ID-2), never an edit to `createdBy`, and where it disagrees with a stamp both stay visible. muSrs did this by hand on 2026-11-24 with `authored-by` relations to a stand-in role; this would make it one standard construct.
 
-**Notes**: Proposed, not yet in the package: it needs a relation type (for example `attributed-to`) and depends on RFC-062 (Draft). Owner, 2026-11-24: where we do not always catch these, we should be able to retrospectively fix them (srs-programme vignette b6aaba09).
+**Notes**: Proposed, not yet in the package: it needs a relation type (for example `attributed-to`) and depends on RFC-062 (Draft). A stamp travels with its instance into every copy; an attribution after the fact does not. It names the instance by its Address, and a slice or re-identified copy of the content repository holds a different Address, so the copy's instance is unattributed again unless a reader follows the copy back to its origin. Owner, 2026-11-24: where we do not always catch these, we should be able to retrospectively fix them (srs-programme vignette b6aaba09).
 
 
 
@@ -174,7 +184,7 @@ The domain as a system: who keeps it and accepts new identities, the repository 
 
 The **steward** is the role that keeps the domain. Whoever holds it **affirms** what the domain accepts: a proposed identity or membership, a binding, a role holding, attribution after the fact, and the recognition of another domain. Affirming is the steward's act; until it, a proposal is only a request. **Signing up** is a proposal that the steward affirms, through the same review as any change to a repository. A new domain's first steward affirms their own membership: the one self-affirmation allowed, recorded as such. A standing office (clerk, relay, steward, assistant) is a `role`, and an identity acting in one `holds-role` it: its authority then comes from the role, not from any one instruction.
 
-**Notes**: Proposed, not yet a rule. The steward as a named role, affirmation as its act, and the bootstrap rule are proposed; roles and `holds-role` are in the package. Open: whether some affirmations need two stewards.
+**Notes**: Proposed, not yet a rule. The steward as a named role, affirmation as its act, and the bootstrap rule are proposed; roles and `holds-role` are in the package. Two rules make affirmation safe, both proposed: a record that is only proposed takes no part in resolution (ID-3), and affirming MUST refuse an id or a binding that another active record in the domain already holds. Open: whether some affirmations need two stewards.
 
 ##### Agency and office are read from the domain, never from the stamp
 
@@ -197,9 +207,9 @@ The relay acts on its own, not on anyone's instruction. The steward creates an i
 
 ##### Recognising another domain
 
-A domain **recognises** another domain by a record naming that domain's repository, affirmed by its steward. Recognition is the federation an identity needs to be shared: with it, a membership here may name an identity homed there. Recognition is one-way: the domain that grants membership carries the trust, and the home domain need not recognise it back. Revoking recognition suspends every membership that depends on it, without deleting them.
+A domain **recognises** another domain by a record naming that domain's repository, affirmed by its steward. Recognition is what lets a record here name a home there, and lets that home's later changes be shown here as proposals. It never lets the home decide anything here: each record is still affirmed by this domain's steward. A domain MAY go further for a home it trusts and accept that home's additions automatically; that is a choice per recognised domain, and it gives up the protection against a hostile home steward for the members homed there. Recognition is one-way: the home need not recognise the domains its members join. Revoking recognition stops proposals from that home; the records already affirmed stay, as this domain's own.
 
-**Notes**: Proposed, not yet a rule. One-way recognition is recommended; mutual recognition remains an option.
+**Notes**: Proposed, not yet a rule. One-way recognition is recommended; mutual recognition remains an option. Learned from Bluesky's verification records (held in the verifier's own repository, stale when the subject changes) and OpenID Federation (trust is chosen by the one relying on it).
 
 
 ##### A new member pairs with the agent
@@ -207,12 +217,17 @@ A domain **recognises** another domain by a record naming that domain's reposito
 Someone new messages the building's agent. The host replies with a pairing code and ignores their messages until a steward approves it. The approval is the affirmation: the domain records a proposed identity (homed locally, since they have no domain of their own), a binding of their chat id with the evidence "paired by code, approved by" the steward, and an affirmed membership.
 
 
+##### Another domain claims a member's id
+
+A member's identity is homed in their personal domain. Someone sets up a domain of their own, creates an identity there with the member's id and a different sign-in, and asks the building's domain for a membership. The proposal sits unaffirmed and changes nothing: the member's stamps still resolve to the member. When the steward tries to affirm it, the domain refuses, because an active record already holds that id. Had the member really moved home, they would show it with evidence they control (a sign-in or a key already bound to their record), and the steward would move the existing record's home, not affirm a second one.
+
+
 
 #### Repository: the domain is a repository
 
 A **domain** is the set of repositories and actors that belong together. A domain is itself an SRS repository with the `com.semanticops.identity` package installed: its `member-repository` records name the repositories that belong, its `identity` records name the actors, and its `role` records name the standing offices. Because it is an ordinary repository, it is read, edited, versioned and reviewed with the same tools as any other, and a registry lists it as one more repository. A registry still says *where* each repository is, per machine; the domain says *which ones belong*, for everyone in it.
 
-**Notes**: Whoever controls the domain repository is its steward: the same office that controls any repository. Machines agree on a domain by using the same repository. Another domain can rely on this one only if it can reach it: through a registry entry, local or remote (RFC-049; remote reach and caching are srs-rust#1780). A domain that names people is usually private, and other domains see only identity ids and memberships.
+**Notes**: Whoever controls the domain repository is its steward: the same office that controls any repository. Machines agree on a domain by using the same repository. A domain resolves from its own records, so it needs to reach another domain only to see what a home has proposed (through a registry entry, local or remote: RFC-049; remote reach is srs-rust#1780). A domain that names people is usually private. Because each domain a person joins holds its own record of them, their sign-in ids sit in each of those repositories, under each steward; a domain SHOULD copy from the home only the bindings used there, and leaving or being forgotten means asking each domain.
 
 
 #### Conformance: the rules, and verification
@@ -239,18 +254,18 @@ Two agent sessions on the owner's machine write through the shared local SRS ser
 
 #### Portability: changing provider, moving domain
 
-An identity must not be trapped by where it signed in or where it belongs. Because the domain issues the identity's own id, a person who leaves GitHub keeps their identity and binds their new provider's id to it; stamps made under the old id keep resolving. The id never names its home domain, so **moving home keeps it**: the new home holds the identity record, and each domain that recognises the new home accepts the move on evidence the person controls (a sign-in with a provider bound to the identity, or a signature with a key bound to it). The old home's cooperation is welcome but never required. A person who belongs to two domains, or holds identities in both, can be linked across them.
+An identity must not be trapped by where it signed in or where it belongs. Because the home issues the identity's own id, a person who leaves GitHub keeps their identity and binds their new provider's id to it; stamps made under the old id keep resolving. The id never names its home, and every domain the person belongs to holds its own record of them, so **a home can be lost, rebuilt or left without anything else changing**: the other domains go on resolving from their own records, and a new home issues the same id. Each domain then moves its record's home to the new one, on evidence the person controls (a sign-in or a key already bound to their record there). The old home's cooperation is welcome but never required. Where two domains know one person under different ids, either can bind the other's id to its own record: a domain is one more issuer of ids.
 
-**Notes**: Proposed, not yet a rule. Learned from AT Protocol and ActivityPub: an identity whose id contains its server (a Matrix id, an ActivityPub URL) cannot move without leaving its old stamps behind, while one whose id only points at its current home (an AT Protocol DID) can. Open: whether an identity carries a key only the person holds, as AT Protocol's rotation keys do, so that a move or a new binding needs the person and not only the home's steward; whether a cooperating old home records a pointer to the new one (ActivityPub's `movedTo`); and how two domains state that their identities are the same actor (a cross-repository relation, RFC-062, is the likely form).
+**Notes**: Proposed, not yet a rule. Learned from AT Protocol and ActivityPub: an identity whose id contains its server (a Matrix id, an ActivityPub URL) cannot move without leaving its old stamps behind, while one whose id only points at its current home (an AT Protocol DID) can. Open: whether an identity carries a key only the person holds, as AT Protocol's rotation keys do, so that the home's own record of a person also needs the person and not only its steward; and whether a cooperating old home records a pointer to the new one (ActivityPub's `movedTo`).
 
 ##### A personal domain is lost
 
-A person's personal domain is the home of their identity and lived only on their laptop, which is lost. The domains that recognise it still hold their last cached copy of the identity, so everything the person wrote keeps resolving, marked stale (see Containment). If the person can restore the repository from any clone, nothing has changed: the identity, its id and its bindings come back with it. If no copy survives, they start a new personal domain, which issues a new identity, and the steward of each domain where they were a member makes it the successor of the old one (see Succession), on evidence the person can still show: a sign-in with a provider bound to the old identity, or a commit signed with a key bound to it. Each domain decides for itself; none can decide for another.
+A person's personal domain is the home of their identity and lived only on their laptop, which is lost. In every domain where they are a member, nothing changes: each resolves their stamps from its own record. If the person can restore the repository from any clone, the home is back as it was. If no copy survives, they start a new personal domain and give their identity there the same id. Each domain's steward then points its record at the new home, on evidence the person can still show there: a sign-in or a signing key already bound to that record. No new identity and no succession is needed. What is lost for good is only what the home alone held: bindings no other domain had copied.
 
 
 ##### A home steward acts against a member
 
-A person's identity is homed in a community domain, and its steward falls out with them. The steward can revoke the identity, or bind someone else's sign-in to it, and every domain that reads the home sees the change. The repository's history shows who changed what and when, but nothing in the model stops it. The person's way out is to move home: they make a new home, and each other domain's steward accepts the move on evidence the person controls, as when a domain is lost. Their past stamps keep resolving to the same identity, because its id does not name the home they left. The case shows two weaknesses: a binding affirmed on the steward's word alone lets a steward put words in a member's mouth, so a binding SHOULD rest on evidence from its issuer wherever the issuer gives one; and the person holds nothing the steward cannot override.
+A person's identity is homed in a community domain, and its steward falls out with them. The steward revokes the identity there, or binds someone else's sign-in to it. Inside that domain the change takes effect, and its history shows who made it. In every other domain where the person is a member, nothing happens: each still resolves from its own record, and sees the home's change as a difference its own steward may decline. The person makes a new home with the same id, and each other domain points its record there on evidence the person controls. What remains weak is the home itself: within it, a binding affirmed on the steward's word alone lets a steward put words in a member's mouth, so a binding SHOULD rest on evidence from its issuer wherever the issuer gives one; and the person holds nothing in their home that its steward cannot override, which is the case for a person keeping a home of their own.
 
 
 

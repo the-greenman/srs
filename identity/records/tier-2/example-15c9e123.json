@@ -6,10 +6,10 @@
   "typeName": "example",
   "fieldValues": {
     "title": "A member whose home domain is offline",
-    "content": "The community domain's server cannot reach the person's personal domain, because the person's laptop is off. Their membership is shown from the last cached copy of their identity, marked stale; nothing they wrote stops resolving, and nothing is refused."
+    "content": "The community domain's server cannot reach the person's personal domain, because the person's laptop is off. Nothing changes: the community domain resolves the person's stamps from its own record of them. It only cannot see whether the home has said anything new."
   },
   "createdAt": "2026-12-20T17:08:42.844649318+00:00",
-  "updatedAt": "2026-12-20T17:08:42.844654346+00:00",
+  "updatedAt": "2026-12-20T18:15:50.352054714+00:00",
   "createdBy": {
     "kind": "ai",
     "id": "claude-code"
