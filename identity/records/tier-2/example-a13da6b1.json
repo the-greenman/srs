@@ -1,0 +1,18 @@
+{
+  "instanceId": "a13da6b1-9949-4dfe-9cde-3c36d1e6f70b",
+  "typeId": "2a000009-0000-4000-a000-000000000009",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "example",
+  "fieldValues": {
+    "title": "A home steward acts against a member",
+    "content": "A person's identity is homed in a community domain, and its steward falls out with them. The steward can revoke the identity, or bind someone else's sign-in to it, and every domain that reads the home sees the change. The repository's history shows who changed what and when, but nothing in the model stops it. The person's way out is to move home: they make a new home, and each other domain's steward accepts the move on evidence the person controls, as when a domain is lost. Their past stamps keep resolving to the same identity, because its id does not name the home they left. The case shows two weaknesses: a binding affirmed on the steward's word alone lets a steward put words in a member's mouth, so a binding SHOULD rest on evidence from its issuer wherever the issuer gives one; and the person holds nothing the steward cannot override."
+  },
+  "createdAt": "2026-12-20T17:29:19.848488710+00:00",
+  "updatedAt": "2026-12-20T17:29:19.848493219+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

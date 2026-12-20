@@ -135,12 +135,17 @@ Claude Code never signs in: its id (`claude-code`) is configuration, and any hos
 
 An agent host that keeps a separate session for each person it talks to already knows, for every write, on whose behalf it is acting: the session's person. The identity layer adopts that. Such a host stamps a **per-principal id** for the agent (for example the agent's id followed by the person's), each one a binding of the agent's identity that also names the principal. A stamp then resolves to the agent, acting for that person. A host whose sessions are shared between people cannot know the principal, and stamps the agent's own id, acting for no one in particular. A host's own approval of a new sender (a pairing code the owner approves, as OpenClaw does) is evidence for the binding of that sender's channel id, and its approver is the affirming steward.
 
-**Notes**: Proposed, not yet a rule. Chosen over a new SRS anchor (an on-behalf-of field on the stamp) because it needs no SRS change; that anchor stays an option if per-principal ids prove clumsy.
+**Notes**: Proposed, not yet a rule. Chosen over a new SRS anchor (an on-behalf-of field on the stamp) because it needs no SRS change; that anchor stays an option if per-principal ids prove clumsy. OAuth Token Exchange (RFC 8693) names the same arrangement: the person is the subject, the agent the actor, and the agent always names itself (delegation), never only the person (impersonation). An SRS anchor would take that shape, the principal beside the actor in the stamp, and would amend RFC-046, which takes the actor from the session and refuses one supplied by a request. Open: edits. RFC-046 stamps creation only, so who changed an instance afterwards, and for whom, is recorded only in the repository's history.
 
 
 ##### An agent that works for several people over a chat channel
 
 A community building runs an agent host that several people message through a chat app. The host keeps one session per sender. When one member asks it to write up a meeting, the write is stamped with the agent's per-principal id for that member, and resolves to the agent acting for that member. Another member's request in their own session is stamped for them. Under a shared session the host would stamp only the agent's own id.
+
+
+##### Two people ask the agent to work on one record
+
+Two members of the building each message its agent in their own session. The first asks it to write up a meeting: the record is stamped with the agent's per-principal id for that member, and resolves to the agent acting for them. The second asks it to correct a decision in that record: the record is updated, but `createdBy` still names only the first request (RFC-046 stamps creation, never an edit), so the second member's part is recorded nowhere in the repository. Only the repository's history can show it, and only if the host commits each request separately. Had either asked in the building's group chat, where one session is shared, the host could not tell who asked and would stamp only the agent's own id. In no case may the agent stamp a member's own id: the record would then claim the member wrote it, and nothing would show that an agent did.
 
 
 
@@ -216,7 +221,7 @@ What every implementation of the identity layer must do is the invariants ID-1 t
 
 Signed changes are left to **signing profiles**. A profile says what is signed, with which keys, and how a key is bound to an identity. Several profiles may exist side by side: for example, signed git commits over the repository files, or signatures over the canonical form of each instance. Whatever the profile, it signs only the anchors SRS provides (the canonical form, stable ids and preserved stamps), so SRS itself never changes for a new profile. No profile is defined yet.
 
-**Notes**: The first profile is expected to build on signed git commits, which the ecosystem already uses.
+**Notes**: The first profile is expected to build on signed git commits, which the ecosystem already uses. Under it a stamp can be verified only when its commit holds writes from that one actor and the commit's key is bound to that actor's identity (see the save pass below); a host that batches several actors' writes into one commit leaves all their stamps unverified. Two ways out: hosts commit once per actor, or a second profile signs each instance's canonical form (RFC-003 [C5]), which survives batching and every kind of merge. Learned from OpenSSH: a domain can generate an `allowed_signers` file from its key bindings, each key valid from when it was bound until it was revoked; that needs a trusted time of signing, which a commit's own date is not, since whoever commits sets it. Learned from AT Protocol: keys that sign changes should be separate from keys that control the identity, so losing a signing key never loses the identity.
 
 
 ##### Someone claims to be the owner
@@ -224,12 +229,27 @@ Signed changes are left to **signing profiles**. A profile says what is signed, 
 Someone configures `github:the-greenman` in a command-line host. Resolution says the write claims to be the owner and cannot tell otherwise (ID-2). A signing profile can: their commit is not signed by a key bound to the owner's identity.
 
 
+##### A signed change through the save pass
+
+Two agent sessions on the owner's machine write through the shared local SRS server: one acting for the owner, one working in its own role. A couple of minutes later the save pass commits everything, signed with the owner's key, and opens a pull request that merges itself as a merge commit. The owner's signature survives the merge and verifies, while the merge commit itself is signed by the code host, which is no one in the domain. What the signature proves is that the owner's key committed this snapshot of files. It does not say which session wrote which record, nor that any stamp in it is true: a stamp naming the owner and a stamp naming the other agent sit in the same signed commit. Had the pull request been squashed or rebased, the host would have replaced the owner's signature with its own, and even that proof would be gone.
+
+
 
 #### Portability: changing provider, moving domain
 
-An identity must not be trapped by where it signed in or where it belongs. Because the domain issues the identity's own id, a person who leaves GitHub keeps their identity and binds their new provider's id to it; stamps made under the old id keep resolving. A person who moves to another domain, or belongs to two, can be linked across them.
+An identity must not be trapped by where it signed in or where it belongs. Because the domain issues the identity's own id, a person who leaves GitHub keeps their identity and binds their new provider's id to it; stamps made under the old id keep resolving. The id never names its home domain, so **moving home keeps it**: the new home holds the identity record, and each domain that recognises the new home accepts the move on evidence the person controls (a sign-in with a provider bound to the identity, or a signature with a key bound to it). The old home's cooperation is welcome but never required. A person who belongs to two domains, or holds identities in both, can be linked across them.
 
-**Notes**: Proposed, not yet a rule. Open: how two domains state that their identities are the same actor (a cross-repository relation, RFC-062, is the likely form).
+**Notes**: Proposed, not yet a rule. Learned from AT Protocol and ActivityPub: an identity whose id contains its server (a Matrix id, an ActivityPub URL) cannot move without leaving its old stamps behind, while one whose id only points at its current home (an AT Protocol DID) can. Open: whether an identity carries a key only the person holds, as AT Protocol's rotation keys do, so that a move or a new binding needs the person and not only the home's steward; whether a cooperating old home records a pointer to the new one (ActivityPub's `movedTo`); and how two domains state that their identities are the same actor (a cross-repository relation, RFC-062, is the likely form).
+
+##### A personal domain is lost
+
+A person's personal domain is the home of their identity and lived only on their laptop, which is lost. The domains that recognise it still hold their last cached copy of the identity, so everything the person wrote keeps resolving, marked stale (see Containment). If the person can restore the repository from any clone, nothing has changed: the identity, its id and its bindings come back with it. If no copy survives, they start a new personal domain, which issues a new identity, and the steward of each domain where they were a member makes it the successor of the old one (see Succession), on evidence the person can still show: a sign-in with a provider bound to the old identity, or a commit signed with a key bound to it. Each domain decides for itself; none can decide for another.
+
+
+##### A home steward acts against a member
+
+A person's identity is homed in a community domain, and its steward falls out with them. The steward can revoke the identity, or bind someone else's sign-in to it, and every domain that reads the home sees the change. The repository's history shows who changed what and when, but nothing in the model stops it. The person's way out is to move home: they make a new home, and each other domain's steward accepts the move on evidence the person controls, as when a domain is lost. Their past stamps keep resolving to the same identity, because its id does not name the home they left. The case shows two weaknesses: a binding affirmed on the steward's word alone lets a steward put words in a member's mouth, so a binding SHOULD rest on evidence from its issuer wherever the issuer gives one; and the person holds nothing the steward cannot override.
+
 
 
 

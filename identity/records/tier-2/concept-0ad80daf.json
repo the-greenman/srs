@@ -7,11 +7,11 @@
   "fieldValues": {
     "canonical_key": "cell:portability",
     "title": "Portability: changing provider, moving domain",
-    "description": "An identity must not be trapped by where it signed in or where it belongs. Because the domain issues the identity's own id, a person who leaves GitHub keeps their identity and binds their new provider's id to it; stamps made under the old id keep resolving. A person who moves to another domain, or belongs to two, can be linked across them.",
-    "notes": "Proposed, not yet a rule. Open: how two domains state that their identities are the same actor (a cross-repository relation, RFC-062, is the likely form)."
+    "description": "An identity must not be trapped by where it signed in or where it belongs. Because the domain issues the identity's own id, a person who leaves GitHub keeps their identity and binds their new provider's id to it; stamps made under the old id keep resolving. The id never names its home domain, so **moving home keeps it**: the new home holds the identity record, and each domain that recognises the new home accepts the move on evidence the person controls (a sign-in with a provider bound to the identity, or a signature with a key bound to it). The old home's cooperation is welcome but never required. A person who belongs to two domains, or holds identities in both, can be linked across them.",
+    "notes": "Proposed, not yet a rule. Learned from AT Protocol and ActivityPub: an identity whose id contains its server (a Matrix id, an ActivityPub URL) cannot move without leaving its old stamps behind, while one whose id only points at its current home (an AT Protocol DID) can. Open: whether an identity carries a key only the person holds, as AT Protocol's rotation keys do, so that a move or a new binding needs the person and not only the home's steward; whether a cooperating old home records a pointer to the new one (ActivityPub's `movedTo`); and how two domains state that their identities are the same actor (a cross-repository relation, RFC-062, is the likely form)."
   },
   "createdAt": "2026-12-20T16:28:13.236603469+00:00",
-  "updatedAt": "2026-12-20T16:28:13.236610155+00:00",
+  "updatedAt": "2026-12-20T17:29:19.656312922+00:00",
   "createdBy": {
     "kind": "ai",
     "id": "claude-code"
