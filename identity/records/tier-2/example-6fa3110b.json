@@ -1,0 +1,18 @@
+{
+  "instanceId": "6fa3110b-8ce2-4acc-ad59-d92ba7e08a4b",
+  "typeId": "2a000009-0000-4000-a000-000000000009",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "example",
+  "fieldValues": {
+    "title": "A new laptop, not signed in",
+    "content": "Writes are stamped `local:<uuid>` and resolve to no one. When the person later signs in with GitHub in the same browser, srs-web holds both ids and offers to bind the local id to their identity. The evidence is recorded as \"same browser\", which is weak, and the steward can see it."
+  },
+  "createdAt": "2026-12-20T16:28:13.354985466+00:00",
+  "updatedAt": "2026-12-20T16:28:13.354990222+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

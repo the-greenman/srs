@@ -1,0 +1,11 @@
+{
+  "id": "d0632e0a-dbde-464e-b566-070976dc679b",
+  "version": 1,
+  "key": "homed-at",
+  "namespace": "com.semanticops.identity",
+  "label": "Homed at",
+  "description": "Source identity, this domain's own record of an actor, names the target as the same actor's record in its home domain, which issued its id. The target is in another repository (a cross-repository relation, RFC-062). The home proposes changes; it never decides what this domain resolves.",
+  "category": "governance",
+  "createdAt": "2026-12-20T18:31:58.004815563+00:00",
+  "$schema": "https://srs.semanticops.com/schema/2.0/relation-type.json"
+}

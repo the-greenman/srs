@@ -1,0 +1,18 @@
+{
+  "instanceId": "40d5234b-ce6b-4f95-ad60-fc0f1d9d6938",
+  "typeId": "2a000009-0000-4000-a000-000000000009",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "example",
+  "fieldValues": {
+    "title": "Claude Code on the owner's machine",
+    "content": "Claude Code never signs in: its id (`claude-code`) is configuration, and any host could configure the same. The steward binds it to the Claude Code identity, which acts for the owner, on the evidence of the steward's word. It stays a claim until a signing profile covers it, for example commits from this machine signed with the owner's SSH key."
+  },
+  "createdAt": "2026-12-20T16:28:13.472516566+00:00",
+  "updatedAt": "2026-12-20T16:28:13.472522855+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

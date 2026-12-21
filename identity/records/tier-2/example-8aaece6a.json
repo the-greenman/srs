@@ -1,0 +1,18 @@
+{
+  "instanceId": "8aaece6a-9413-4b9b-b10c-ed4a63c10f01",
+  "typeId": "2a000009-0000-4000-a000-000000000009",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "example",
+  "fieldValues": {
+    "title": "A member adds a key at home, and revokes another",
+    "content": "A person adds their new laptop's signing key to their identity at home. In the building's domain, stamps made with that key resolve to no one until the building's steward accepts the addition; once accepted, the earlier stamps resolve too, because resolution happens when a stamp is read. Later the person revokes an old key at home as stolen. The two changes are not alike. Accepting an addition automatically would let a hostile home impersonate a member, so a domain waits for its steward unless it has chosen to trust that home. A revocation is safe to apply at once for two reasons. It never removes the binding: the binding stays, marked revoked, so everything the person wrote with the key before still resolves to them, and only later stamps are shown as made with a revoked key. And it counts from the moment the building's domain learned of it, whatever date the home gives: the person says the key was stolen last week, and that date is kept as their home's claim, but a home cannot reach back and disown work by naming an early date. The revocation is recorded as made on the home's word, so if the home itself turns out to be the problem, the building's steward withdraws its word once and every binding it revoked is good again."
+  },
+  "createdAt": "2026-12-20T18:15:50.359282856+00:00",
+  "updatedAt": "2026-12-20T23:53:05.955406352+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

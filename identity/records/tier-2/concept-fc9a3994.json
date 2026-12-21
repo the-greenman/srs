@@ -1,0 +1,20 @@
+{
+  "instanceId": "fc9a3994-7ab8-45ce-a3a1-d16a39f0f94c",
+  "typeId": "2a000004-0000-4000-a000-000000000004",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "concept",
+  "fieldValues": {
+    "canonical_key": "id:late-attribution",
+    "title": "Attribution after the fact",
+    "description": "`createdBy` is set only at creation and never changed (RFC-046), so a write that went unstamped, or was stamped with the wrong id, cannot be repaired in place. The identity layer can instead let the domain's steward **state** who made it: a relation held by the domain repository from the instance (in its own repository, a cross-repository end, RFC-062) to the identity record. It is a claim, like a resolved stamp (ID-2), never an edit to `createdBy`, and where it disagrees with a stamp both stay visible. muSrs did this by hand on 2026-11-24 with `authored-by` relations to a stand-in role; this would make it one standard construct.",
+    "notes": "Proposed, not yet in the package: it needs a relation type (for example `attributed-to`) and depends on RFC-062 (Draft). A stamp travels with its instance into every copy; an attribution after the fact does not. It names the instance by its Address, and a slice or re-identified copy of the content repository holds a different Address, so the copy's instance is unattributed again unless a reader follows the copy back to its origin. Owner, 2026-11-24: where we do not always catch these, we should be able to retrospectively fix them (srs-programme vignette b6aaba09)."
+  },
+  "createdAt": "2026-12-20T16:13:18.160463243+00:00",
+  "updatedAt": "2026-12-20T18:15:51.255729760+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

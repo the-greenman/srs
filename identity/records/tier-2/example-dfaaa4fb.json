@@ -1,0 +1,18 @@
+{
+  "instanceId": "dfaaa4fb-e975-4684-9380-abee5106b721",
+  "typeId": "2a000009-0000-4000-a000-000000000009",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "example",
+  "fieldValues": {
+    "title": "A new member pairs with the agent",
+    "content": "Someone new messages the building's agent. The host replies with a pairing code and ignores their messages until a steward approves it. The approval is the affirmation: the domain records a proposed identity (homed locally, since they have no domain of their own), a binding of their chat id with the evidence \"paired by code, approved by\" the steward, and an affirmed membership."
+  },
+  "createdAt": "2026-12-20T17:08:42.495402549+00:00",
+  "updatedAt": "2026-12-20T17:08:42.495405285+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

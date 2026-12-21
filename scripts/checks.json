@@ -526,6 +526,15 @@
       "description": "The gallery corpus target (docs/spec/examples/gallery-project-v2/) stays a conforming SRS repository: its .srs/ marker resolves as a non-empty directory, and the pinned srs CLI reports zero repo-validate errors against it. Run as its own CI workflow step, not through check-release-drift.mjs or validate-all.mjs \u2014 not in the issue #495 inventory, found during implementation."
     },
     {
+      "id": "identity-spec",
+      "script": "identity-spec.mjs",
+      "args": ["--check"],
+      "tier": "pinned-cli",
+      "cell": "identity",
+      "governing": "srs#1108",
+      "description": "The identity layer specification (identity/) stays a valid SRS repository: the pinned srs CLI reports zero repo-validate errors against it, and the committed docs/identity/identity-spec.md equals a fresh render of its composition. Run as its own step of release-drift.yml, beside the gallery check."
+    },
+    {
       "id": "governance-seed-drift",
       "script": "build-governance-seed.mjs",
       "args": ["--check"],

@@ -1,0 +1,11 @@
+{
+  "id": "a7e0f65c-4cc1-497e-83cf-e7872016a096",
+  "version": 1,
+  "key": "acts-for",
+  "namespace": "com.semanticops.identity",
+  "label": "Acts for",
+  "description": "Source identity (usually an agent) acts under the direct instruction of the target identity (usually a person). The target answers for what the source does on its instruction.",
+  "category": "governance",
+  "createdAt": "2026-12-20T00:00:00Z",
+  "$schema": "https://srs.semanticops.com/schema/2.0/relation-type.json"
+}
