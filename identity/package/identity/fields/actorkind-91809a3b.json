@@ -1,0 +1,19 @@
+{
+  "id": "91809a3b-5bdf-4c56-8275-716ae910df88",
+  "namespace": "com.semanticops.identity",
+  "name": "actor_kind",
+  "version": 1,
+  "description": "Whether the identity is a person or an AI agent: the RFC-046 Actor kind vocabulary.",
+  "aiGuidance": {
+    "purpose": "human for a person, ai for an agent. A human and an agent are never the same identity."
+  },
+  "fieldType": {
+    "datatype": "string",
+    "valueDomain": "closed",
+    "allowedValues": [
+      "human",
+      "ai"
+    ]
+  },
+  "createdAt": "2026-12-20T00:00:00Z"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "2f1e1db8-fe1a-4ef0-905e-2fbdec77a790",
+  "namespace": "com.semanticops.identity",
+  "name": "evidence",
+  "version": 1,
+  "description": "What the steward accepted the binding on: a sign-in, a pairing, a signed commit, or only the steward's word.",
+  "aiGuidance": {
+    "purpose": "State the evidence plainly, including when it is weak. A binding on the steward's word alone should say so."
+  },
+  "fieldType": {
+    "datatype": "string",
+    "format": "plain"
+  },
+  "createdAt": "2026-12-20T18:31:48.200927173+00:00"
+}

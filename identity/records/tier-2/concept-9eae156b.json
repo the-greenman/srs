@@ -1,0 +1,20 @@
+{
+  "instanceId": "9eae156b-4ada-4e7e-abfc-2267ceefbba2",
+  "typeId": "2a000004-0000-4000-a000-000000000004",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "concept",
+  "fieldValues": {
+    "canonical_key": "cell:reference",
+    "title": "Reference: bindings, which is signing in",
+    "description": "**Signing in happens at a host, never in SRS or in the domain.** A host authenticates someone its own way and issues an id: srs-web issues `github:<login>` after a GitHub sign-in, `local:<uuid>` for a browser with no sign-in, and `agent:<uuid>` for each agent paired through the relay; Claude Code uses whatever id it is configured with. A **binding** is a record that connects one such id to an identity (`binds`): it holds the id exactly as stamped (`bound_id`), who issued it (`issuer`) and on what evidence the steward accepted it (`evidence`: an OAuth sign-in, a pairing, the same browser, a signed commit, or only the steward's word). A stamp resolves to the identity its id is bound to. A binding is revoked by setting `revoked_at`, and never deleted. A signing key is bound the same way, as one more id. The domain never holds passwords, tokens or private keys.",
+    "notes": "The `binding` type and the `binds` relation are in the package; the first draft's `aliases` list is removed, because a list entry can only disappear and a revoked binding must keep resolving the stamps made before it (see Versioning). Issuers seen so far: srs-web (`github:`, `local:`, `agent:`), configured hosts (`claude-code`), chat channels through an agent host (a Telegram sender), file shares (an SMB account), git (a commit author or signing key) and other domains (an id another domain issued for the same actor)."
+  },
+  "createdAt": "2026-12-20T16:28:12.988344958+00:00",
+  "updatedAt": "2026-12-20T18:34:33.598678150+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://srs.semanticops.com/schema/2.0/composition.json",
+  "id": "f6ad19ed-49b2-403e-9c79-3106407e8dc1",
+  "namespace": "com.semanticops.srs.identity",
+  "name": "identity-spec",
+  "version": 1,
+  "description": "Renders the identity layer specification in the root container's order.",
+  "sections": [
+    {
+      "sectionId": "identity-layer",
+      "title": "The identity layer",
+      "order": 0,
+      "source": {
+        "type": "container-subset"
+      },
+      "typeDispatch": {
+        "com.semanticops.spec/concept": "989bc844-65a8-47f6-848d-1fe61f0666b2",
+        "com.semanticops.spec/example": "493ffbb5-3cf9-438d-bebf-ef02d5aeb478",
+        "com.semanticops.spec/invariant": "c20c6fff-f993-4573-b1bb-14f74593899f",
+        "com.semanticops.spec/mechanism": "d82ad74f-0560-4e14-b1be-e442aa706964",
+        "com.semanticops.spec/table": "77f51737-191c-4229-ac24-3ae28dfc946c"
+      },
+      "titleFieldId": "1a000001-0000-4000-a000-000000000001",
+      "ordering": {
+        "source": "arranged"
+      },
+      "emptyBehavior": "hide"
+    }
+  ],
+  "exportConfig": {
+    "format": "markdown"
+  },
+  "createdAt": "2026-12-20T00:00:00Z"
+}
