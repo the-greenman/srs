@@ -1,0 +1,24 @@
+{
+  "instanceId": "c99030b4-93fa-45f3-850f-a8503b194f15",
+  "typeId": "6a000001-0000-4000-a000-000000000001",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "rfc",
+  "fieldValues": {
+    "title": "RFC-062: Cross-repository relations",
+    "rfc_number": "062",
+    "author": "Owner direction (decision 31e9fd27, 2026-10-16; srs-programme vignettes 3e7befaf, 53534220 and ddd4133e, 2026-12-20); drafted by Claude Code",
+    "affected_components": "Relation (two new optional properties, sourceRepositoryId and targetRepositoryId, the repository components of its endpoint Addresses), relation validation (the dangling-endpoint rule reads local endpoints only; irreflexive tests Address equality; requireSameType on a foreign end is a warning), relation write and read operations, copies, archives and slices (RFC-026 [R6], [R7], Change E and I-153 amended), RFC-038 [R13] and [R22], RFC-005 E3, RFC-049 [R11] and its Relationship sentence, Invariant 16, and the dataModelRevision generation (13 to 14). Folded into docs/schema/2.0/relation.json, relation-type.json and the dataModelRevision description in manifest.json and srsj-envelope.json; the rules as three mechanism records in Part: Foundations; decisions D1 to D4. Revision choreography: the 13 to 14 migration lands after revision 13 (RFC-058 to RFC-061) and srs-rust support; the pins advance afterwards.\n\n<!-- srs-integration:v1\nschema:relation.json\nschema:relation-type.json\nschema:manifest.json\nschema:srsj-envelope.json\nI-153\nmechanism:Relation\nmechanism:Conformance Rules (RFC-062): cross-repository endpoints\nmechanism:Conformance Rules (RFC-062): writing a cross-repository relation\nmechanism:Conformance Rules (RFC-062): traversal, reads, copies and slices\ncell:reference\ncell:assertion\ncell:repository\ncell:portability\ncell:identity\n-->",
+    "dependency_refs": "Builds on RFC-049 (Implemented, Revision 13: the Address, the boundary, resolution outcomes including repository-absent), RFC-038 (Accepted), RFC-046 (Accepted), RFC-026 (Accepted) and RFC-005 (Accepted). Companion: RFC-063 (Accepted). Scheduled by programme decision 31e9fd27 as step 2 of federation's return. Consults rfc-decision-4f1e12e5, rfc-decision-c8704763, rfc-decision-83cbc4e0, rfc-decision-a42ec697, rfc-decision-2ac33212, rfc-decision-c20fcff8, rfc-decision-16b20c56, rfc-decision-7caca3a1.",
+    "proposal_artifact_path": "rfcs/rfc-062-cross-repository-relations.md",
+    "content": "A Relation may name an endpoint in another repository: two optional properties, sourceRepositoryId and targetRepositoryId, give each endpoint's repository; absent means the repository that holds the relation. At most one end may be foreign. A foreign end is valid whether or not it resolves, no traversal steps through it, and a write refuses only when the foreign repository is held and the instance is not in it (target-not-found). Every relation type may cross and no actor is required. Slices carry a cross-repository relation whole when its local end is included. The data model moves to revision 14. Accepted by the owner 2026-12-21 (srs#1106) as Revision 10. Charter Check: cell:reference, cell:assertion, cell:repository, cell:portability, cell:identity; decision mode complicated."
+  },
+  "lifecycleState": "accepted",
+  "createdAt": "2026-12-21T08:51:55.335456934+00:00",
+  "updatedAt": "2026-12-21T08:52:13.572970572+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

@@ -95,7 +95,7 @@ The mechanism has to sit below content: in the instance envelope, written by the
 
 ### Change A — the `Actor` shape (one shape, used everywhere)
 
-An **Actor** names who performed an act. It has exactly three properties and no others:
+An **Actor** names who performed an act. It has three properties, and may have a fourth, `onBehalfOf` (RFC-063 Change F); no others *(amended by RFC-063)*:
 
 - **`kind`** (required): `human` or `ai`. These are the actor values of `FieldMeta.source`, so the standard has one actor vocabulary (Change E).
   - `human` means a person stands directly behind the act.
@@ -187,13 +187,15 @@ The bump follows the established revision choreography:
 
 - **That every instance has an author.** Attribution is optional. Instances written by a session without an actor, by older tools, or by hand are unattributed. An application that needs every comment attributed (muDemocracy.org#227) must make sure its own sessions always carry an actor. The standard does not force it.
 - **That an author is genuine.** A stamp shows what the writing session said its actor was, and anyone with direct file access can change it. Verification is future work.
-- **Who last changed an instance.** Only the creator is recorded (Alt B).
+- **Who changed an instance before its last change.** The last change's writer is recorded in `updatedBy` (RFC-063 Change G); earlier ones only in the repository's history *(amended by RFC-063; this line read "Who last changed an instance. Only the creator is recorded (Alt B).")*.
 
 ---
 
 ## Conformance Rules
 
 > **[R1]** An `Actor` MUST have a `kind` of `human` or `ai` and a non-empty string `id`, MAY have a string `name`, and MUST NOT have any other property. The `$defs/Actor` entries in `record.json`, `note.json` and `relation.json` MUST be byte-identical.
+
+> **Amended by RFC-063 (effective at `dataModelRevision` 15).** **[R1]** reads: "An `Actor` MUST have a `kind` of `human` or `ai` and a non-empty string `id`, MAY have a string `name`, MAY have an `onBehalfOf`, and MUST NOT have any other property. An `onBehalfOf` MUST be an `Actor` that has no `onBehalfOf` of its own, and MUST NOT have the same `id` as the Actor that holds it. The `$defs/Actor` entries in `record.json`, `note.json` and `relation.json` MUST be byte-identical." A stored Actor that breaks the self-delegation rule is the error `actor-self-delegation` (RFC-063 [R7]).
 >
 > **[R2]** `createdBy` is OPTIONAL on Record, Note and Relation. Its absence MUST NOT make an instance invalid, and an implementation MUST NOT infer an actor for an instance that lacks it.
 >
@@ -206,8 +208,12 @@ The bump follows the established revision choreography:
 > **[R6]** Repository copy, archive pack and unpack, `.srsj` load and export, bringing instances in from another copy of the same repository, and data-model and repair migrations MUST preserve the value of every existing instance's `createdBy`, and MUST NOT add, remove or alter one. An instance such an operation carries in is an existing instance, moved and not created, even when its id is new to the target. A request MUST NOT supply or override a carried instance's `createdBy`; one that does MUST be rejected as [R4] requires. An instance such an operation itself originates falls under [R3].
 >
 > **[R7]** An application that compares Actors MUST compare by `id` alone, using exact string equality, and MUST NOT treat `name` as identity. This rule constrains applications; no rule of the standard compares Actors ([R8]).
+
+> **Amended by RFC-063 (effective at `dataModelRevision` 15).** **[R7]** reads: "An application that compares Actors MUST compare by `id` alone, using exact string equality, and MUST NOT treat `name` as identity. This rule constrains applications; no rule of the standard compares Actors ([R8]), except RFC-063 [R7]'s test that an `onBehalfOf` does not repeat its holder's `id`."
 >
 > **[R8]** No validation or conformance outcome defined by this standard MAY depend on the presence or value of `createdBy`, other than the rules of this RFC that govern `createdBy` itself: [R1], [R3]–[R6], [R10] and [R13]. *(A design constraint, checked by inspection of the rules, not by a fixture.)*
+
+> **Amended by RFC-063 (effective at `dataModelRevision` 15).** **[R8]** reads: "No validation or conformance outcome defined by this standard MAY depend on the presence or value of `createdBy`, other than the rules of this RFC that govern `createdBy` itself: [R1], [R3]–[R6], [R10] and [R13], and the rules of RFC-063 that govern the Actor shape: [R7] and [R10]."
 >
 > **[R9]** The Actor `kind` values and the actor values of `FieldMeta.source` are one vocabulary. A change to either MUST change both.
 >

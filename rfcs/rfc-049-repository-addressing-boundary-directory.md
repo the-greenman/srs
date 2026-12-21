@@ -251,6 +251,8 @@ Each rule names its conformance class: **Core** (Foundation group), **`ext:repos
 > **[R10]** *(`ext:registry`)* A read resolved through a `repository` entry MUST return the same result as the same request made directly against the target repository.
 >
 > **[R11]** *(Core)* An Address whose `repositoryId` is outside the boundary, whose resolution fails, or whose space the implementation does not support is still a valid Address. Failure to resolve it is a resolution result and MUST NOT make the record, relation or other construct that holds it invalid, and an implementation that rewrites a construct holding an Address MUST write the Address unchanged.
+
+> **Amended by RFC-062 (effective at `dataModelRevision` 14).** **[R11]** gains: "A stored `repositoryId` equal to the holding repository's own id is a local reference; a copy that gives the repository a new id rebinds it by writing it absent (RFC-062 [R8])."
 >
 > **[R12]** *(Core)* Two Addresses are equal when they have the same space, the same `repositoryId` (an absent one standing for the repository that holds the Address, [R13]) and the same identity components; in the `document` space, when `recordId` is present, `containerId` is context and does not take part. A context is still checked when the Address is resolved, so of two equal Addresses the one whose container does not hold the record resolves to `target-not-found` ([R5]): equality says what is named, resolution says whether the context given is right. Address equality says which repository's copy is meant; it does not define record identity, which is the `instanceId` wherever a record is held.
 >
@@ -391,7 +393,7 @@ Each ruling of 2026-10-30 and 2026-11-02, with its reason and the signals that w
 - **RFC-003** fixes the canonical JSON writing rules ([C5]) and the reader stamp pattern ([C6]) that [R9] reuses.
 - **RFC-026** gives a slice a new `repositoryId` and an `origin.repositoryId`, keeps `instanceId`s, and records the relations it cut in `slice.externalRelationRefs`. This RFC relies on the first two (Problem 3, D4); the cut relations are the natural seed for step 2.
 - **RFC-033** sets the absent-stamp convention (absent ⇒ 0) that [R9] follows for registries.
-- **RFC-038** reserved `sourceRepositoryId`/`targetRepositoryId` on relations and a federation registry; `rfc-decision-4f1e12e5` removed them. They stay removed.
+- **RFC-038** reserved `sourceRepositoryId`/`targetRepositoryId` on relations and a federation registry; `rfc-decision-4f1e12e5` removed them. RFC-062 brings back two properties with those names, as the repository components of a relation's endpoint Addresses.
 - **RFC-044** keys package dependencies by `packageId`; the `package` kind is where a `packageId` and version find a locator.
 - **RFC-045** describes a readme beside `srs://<repositoryId>/map`; unaffected.
 - **RFC-047** (Draft) develops the `package` kind (discovery metadata, checksum semantics, binding) on this core. Its manifest `bindings[]` may name a source repository by `sourceRepositoryId`: that is a reference by id, allowed by [R2], and is located through the consumer's boundary, never by a locator in the binding. Its `childRegistries` is referral, left open here. Its `RepositoryRegistry` is dropped. The rebase is a follow-up on srs#871.
