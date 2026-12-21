@@ -1445,3 +1445,69 @@ cell:portability
 **Content**: A `DiscoveryQuery` can select Tier 2 Records by their own field values through `fieldFilters`: each filter names a Field by id and tests it with `in`, `notIn`, `range` (date or numeric, inclusive) or `missing`, the tests allowed depending on the Field's datatype. Queries stay a flat conjunction. Invalid filters refuse the query; an unknown field id selects nothing with a warning. Full text: rfcs/rfc-056-discovery-field-filters.md.
 
 
+**Title**: RFC-062: Cross-repository relations
+
+**RFC Number**: 062
+
+**Status**: Accepted
+
+**Author**: Owner direction (decision 31e9fd27, 2026-10-16; srs-programme vignettes 3e7befaf, 53534220 and ddd4133e, 2026-12-20); drafted by Claude Code
+
+**Affected Components**: Relation (two new optional properties, sourceRepositoryId and targetRepositoryId, the repository components of its endpoint Addresses), relation validation (the dangling-endpoint rule reads local endpoints only; irreflexive tests Address equality; requireSameType on a foreign end is a warning), relation write and read operations, copies, archives and slices (RFC-026 [R6], [R7], Change E and I-153 amended), RFC-038 [R13] and [R22], RFC-005 E3, RFC-049 [R11] and its Relationship sentence, Invariant 16, and the dataModelRevision generation (13 to 14). Folded into docs/schema/2.0/relation.json, relation-type.json and the dataModelRevision description in manifest.json and srsj-envelope.json; the rules as three mechanism records in Part: Foundations; decisions D1 to D4. Revision choreography: the 13 to 14 migration lands after revision 13 (RFC-058 to RFC-061) and srs-rust support; the pins advance afterwards.
+
+<!-- srs-integration:v1
+schema:relation.json
+schema:relation-type.json
+schema:manifest.json
+schema:srsj-envelope.json
+I-153
+mechanism:Relation
+mechanism:Conformance Rules (RFC-062): cross-repository endpoints
+mechanism:Conformance Rules (RFC-062): writing a cross-repository relation
+mechanism:Conformance Rules (RFC-062): traversal, reads, copies and slices
+cell:reference
+cell:assertion
+cell:repository
+cell:portability
+cell:identity
+-->
+
+**Dependency Refs**: Builds on RFC-049 (Implemented, Revision 13: the Address, the boundary, resolution outcomes including repository-absent), RFC-038 (Accepted), RFC-046 (Accepted), RFC-026 (Accepted) and RFC-005 (Accepted). Companion: RFC-063 (Accepted). Scheduled by programme decision 31e9fd27 as step 2 of federation's return. Consults rfc-decision-4f1e12e5, rfc-decision-c8704763, rfc-decision-83cbc4e0, rfc-decision-a42ec697, rfc-decision-2ac33212, rfc-decision-c20fcff8, rfc-decision-16b20c56, rfc-decision-7caca3a1.
+
+**Proposal Artifact Path**: rfcs/rfc-062-cross-repository-relations.md
+
+**Content**: A Relation may name an endpoint in another repository: two optional properties, sourceRepositoryId and targetRepositoryId, give each endpoint's repository; absent means the repository that holds the relation. At most one end may be foreign. A foreign end is valid whether or not it resolves, no traversal steps through it, and a write refuses only when the foreign repository is held and the instance is not in it (target-not-found). Every relation type may cross and no actor is required. Slices carry a cross-repository relation whole when its local end is included. The data model moves to revision 14. Accepted by the owner 2026-12-21 (srs#1106) as Revision 10. Charter Check: cell:reference, cell:assertion, cell:repository, cell:portability, cell:identity; decision mode complicated.
+
+
+**Title**: RFC-063: Identity anchors — what SRS core guarantees an identity layer
+
+**RFC Number**: 063
+
+**Status**: Accepted
+
+**Author**: Owner direction, 2026-12-20 (srs-programme vignettes 53534220, a50390cf, 662ed69e, 670c1e16, a407193e and ea69f86e; problems SP-210 and SP-211); drafted by Claude Code
+
+**Affected Components**: RFC-046's Actor (optional onBehalfOf, one level, never the holder's own id), Record and Note (optional updatedBy beside updatedAt, stamped by every update), the meaning of Actor.id (opaque to SRS), RFC-046 Change A, [R1], [R7], [R8] and Alt B amended, the compass source-of-truth map (one OPERATION row for the identity layer), and the dataModelRevision generation (14 to 15). Folded into docs/schema/2.0/record.json, note.json and relation.json (byte-identical $defs/Actor) and the dataModelRevision description in manifest.json and srsj-envelope.json; the rules as four mechanism records in Part: Foundations; four decision records. Revision choreography: the 14 to 15 migration lands after revision 14 and srs-rust support; the pins advance afterwards.
+
+<!-- srs-integration:v1
+schema:record.json
+schema:note.json
+schema:relation.json
+schema:manifest.json
+schema:srsj-envelope.json
+mechanism:Conformance Rules (RFC-063): Actor ids and the identity layer
+mechanism:Conformance Rules (RFC-063): who last changed an instance
+mechanism:Conformance Rules (RFC-063): the Actor shape and onBehalfOf
+mechanism:Conformance Rules (RFC-063): the revision step
+cell:attribution
+cell:identity
+cell:conformance
+-->
+
+**Dependency Refs**: Builds on RFC-046 (Accepted), RFC-049 (Implemented), RFC-003 (Accepted, [C5] canonical JSON) and rfc-decision-16b20c56. Companions: RFC-062 (Accepted) and the SRS Identity Layer (identity/, srs#1108). Refines rfc-decision-d5524758. Consults rfc-decision-2a1e1590, rfc-decision-7caca3a1, rfc-decision-c20fcff8.
+
+**Proposal Artifact Path**: rfcs/rfc-063-identity-anchors.md
+
+**Content**: Says what SRS core guarantees an identity layer, which is its own specification: Actor.id is opaque to SRS, no SRS outcome depends on an identity layer, a domain is an ordinary repository, and what a signing scheme signs is already fixed. Adds two stamps only a host can make: Actor.onBehalfOf, the principal an actor acted for (Ruling 1), and updatedBy on Record and Note, the writer of the latest change (Ruling 2). An actor session's updates to a corpus below the new revision are refused (Ruling 3). The data model moves to revision 15. Accepted by the owner 2026-12-21 (srs#1107) as Revision 13. Charter Check: cell:attribution, cell:identity, cell:conformance; decision mode complicated.
+
+

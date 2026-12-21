@@ -1,0 +1,24 @@
+{
+  "instanceId": "08ed50a0-8ca9-4a97-8c76-dd9ee4abc668",
+  "typeId": "6a000001-0000-4000-a000-000000000001",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "rfc",
+  "fieldValues": {
+    "title": "RFC-063: Identity anchors — what SRS core guarantees an identity layer",
+    "rfc_number": "063",
+    "author": "Owner direction, 2026-12-20 (srs-programme vignettes 53534220, a50390cf, 662ed69e, 670c1e16, a407193e and ea69f86e; problems SP-210 and SP-211); drafted by Claude Code",
+    "affected_components": "RFC-046's Actor (optional onBehalfOf, one level, never the holder's own id), Record and Note (optional updatedBy beside updatedAt, stamped by every update), the meaning of Actor.id (opaque to SRS), RFC-046 Change A, [R1], [R7], [R8] and Alt B amended, the compass source-of-truth map (one OPERATION row for the identity layer), and the dataModelRevision generation (14 to 15). Folded into docs/schema/2.0/record.json, note.json and relation.json (byte-identical $defs/Actor) and the dataModelRevision description in manifest.json and srsj-envelope.json; the rules as four mechanism records in Part: Foundations; four decision records. Revision choreography: the 14 to 15 migration lands after revision 14 and srs-rust support; the pins advance afterwards.\n\n<!-- srs-integration:v1\nschema:record.json\nschema:note.json\nschema:relation.json\nschema:manifest.json\nschema:srsj-envelope.json\nmechanism:Conformance Rules (RFC-063): Actor ids and the identity layer\nmechanism:Conformance Rules (RFC-063): who last changed an instance\nmechanism:Conformance Rules (RFC-063): the Actor shape and onBehalfOf\nmechanism:Conformance Rules (RFC-063): the revision step\ncell:attribution\ncell:identity\ncell:conformance\n-->",
+    "dependency_refs": "Builds on RFC-046 (Accepted), RFC-049 (Implemented), RFC-003 (Accepted, [C5] canonical JSON) and rfc-decision-16b20c56. Companions: RFC-062 (Accepted) and the SRS Identity Layer (identity/, srs#1108). Refines rfc-decision-d5524758. Consults rfc-decision-2a1e1590, rfc-decision-7caca3a1, rfc-decision-c20fcff8.",
+    "proposal_artifact_path": "rfcs/rfc-063-identity-anchors.md",
+    "content": "Says what SRS core guarantees an identity layer, which is its own specification: Actor.id is opaque to SRS, no SRS outcome depends on an identity layer, a domain is an ordinary repository, and what a signing scheme signs is already fixed. Adds two stamps only a host can make: Actor.onBehalfOf, the principal an actor acted for (Ruling 1), and updatedBy on Record and Note, the writer of the latest change (Ruling 2). An actor session's updates to a corpus below the new revision are refused (Ruling 3). The data model moves to revision 15. Accepted by the owner 2026-12-21 (srs#1107) as Revision 13. Charter Check: cell:attribution, cell:identity, cell:conformance; decision mode complicated."
+  },
+  "lifecycleState": "accepted",
+  "createdAt": "2026-12-21T08:51:55.435085874+00:00",
+  "updatedAt": "2026-12-21T08:52:13.670351379+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}
