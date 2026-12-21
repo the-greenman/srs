@@ -1,0 +1,20 @@
+{
+  "instanceId": "fd81526e-3337-44ef-86ec-ccc36885644e",
+  "typeId": "2a000004-0000-4000-a000-000000000004",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "concept",
+  "fieldValues": {
+    "canonical_key": "cell:assertion",
+    "title": "Assertion: acting for someone",
+    "description": "An agent that acts because a person told it to acts **under instruction**, and that person answers for the result. The domain records the standing relationship as an `acts-for` relation from the agent's identity to the person's. Connecting an agent is when this is asserted: pairing claude.ai in srs-web, or configuring Claude Code on a person's machine. Assertions about an identity are claims made by whoever holds them; the steward's own assertions (who made an unstamped write) are below.",
+    "notes": "Which instruction a single write was made under is not recorded per write; a later revision may add it, as a claim beside the stamp."
+  },
+  "createdAt": "2026-12-20T14:45:26.110029720+00:00",
+  "updatedAt": "2026-12-20T16:28:12.518150684+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

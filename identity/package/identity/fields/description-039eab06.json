@@ -1,0 +1,15 @@
+{
+  "id": "039eab06-51da-45b8-a694-a6a5447a2797",
+  "namespace": "com.semanticops.identity",
+  "name": "description",
+  "version": 1,
+  "description": "What this is and why it belongs to the domain.",
+  "aiGuidance": {
+    "purpose": "A short explanation in plain words."
+  },
+  "fieldType": {
+    "datatype": "string",
+    "format": "markdown"
+  },
+  "createdAt": "2026-12-20T00:00:00Z"
+}

@@ -169,6 +169,12 @@ jobs:
           SRS_CLI_PATH: /tmp/srs-cli/srs
         run: node scripts/check-gallery-conformance.mjs
 
+      - name: Run identity spec check (srs#1108)
+        working-directory: srs
+        env:
+          SRS_CLI_PATH: /tmp/srs-cli/srs
+        run: node scripts/identity-spec.mjs --check
+
       # The programme repository conformance check moved with the programme repo itself
       # (srs#786): the-greenman/srs-programme is a published repo with its own `validate`
       # CI workflow (scripts/check-programme-conformance.mjs there), not checked here.

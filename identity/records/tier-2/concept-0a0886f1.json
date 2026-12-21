@@ -1,0 +1,20 @@
+{
+  "instanceId": "0a0886f1-cae7-4c33-8900-2625e397ca91",
+  "typeId": "2a000004-0000-4000-a000-000000000004",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "concept",
+  "fieldValues": {
+    "canonical_key": "cell:governance",
+    "title": "Governance: the steward, roles and signing up",
+    "description": "The **steward** is the role that keeps the domain. Whoever holds it **affirms** what the domain accepts: a proposed identity or membership, a binding, a role holding, attribution after the fact, and the recognition of another domain. Affirming is the steward's act; until it, a proposal is only a request. **Signing up** is a proposal that the steward affirms, through the same review as any change to a repository. A new domain's first steward affirms their own membership: the one self-affirmation allowed, recorded as such. A standing office (clerk, relay, steward, assistant) is a `role`, and an identity acting in one `holds-role` it: its authority then comes from the role, not from any one instruction. Write access to a domain repository is not stewardship: a record counts as accepted only when the change that accepted it was made by an identity holding the steward role, read from the record's own stamp (`updatedBy`, or `createdBy` for a record created already accepted). A record set active by anyone else is shown as not accepted and takes no part in resolution.",
+    "notes": "The owner ruled on 2026-12-20 that write access is not stewardship (srs-programme vignette ddd4133e); the rest is proposed, not yet a rule. The steward as a named role, affirmation as its act, and the bootstrap rule are proposed; roles and `holds-role` are in the package. Two rules make affirmation safe, both proposed: a record that is only proposed takes no part in resolution (ID-3), and affirming MUST refuse an id or a binding that another active record in the domain already holds. Open: whether some affirmations need two stewards. Who accepted a record is read from a stamp, so it is a claim until a signing profile verifies it; it still separates someone who merely has write access from the steward, visibly."
+  },
+  "createdAt": "2026-12-20T16:28:13.113857353+00:00",
+  "updatedAt": "2026-12-20T23:41:34.187495184+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

@@ -1,0 +1,20 @@
+{
+  "instanceId": "939a7f68-89fa-45e7-b3e7-17d21f52dcce",
+  "typeId": "2a000004-0000-4000-a000-000000000004",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "concept",
+  "fieldValues": {
+    "canonical_key": "cell:attribution",
+    "title": "Attribution: the stamp",
+    "description": "The stamp is the identity's own testimony about what it made. The host writes `createdBy` at creation, and nobody changes it afterwards (RFC-046); it writes `updatedBy` at every update, naming the last change's writer (RFC-063). When an agent acts for someone, the stamp's Actor names that person too, in `onBehalfOf` (RFC-063). Everything this specification says about who made or changed something starts from the stamp, and treats it as a claim until a signing profile verifies it.",
+    "notes": "`updatedBy` and `onBehalfOf` are ruled (RFC-063 Rulings 1 and 2, option (b), 2026-12-20) and land with RFC-063's revision step; until then, stamps carry `createdBy` alone."
+  },
+  "createdAt": "2026-12-20T16:28:12.753277932+00:00",
+  "updatedAt": "2026-12-20T18:01:02.489807990+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

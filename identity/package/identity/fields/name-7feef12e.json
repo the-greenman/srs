@@ -1,0 +1,15 @@
+{
+  "id": "7feef12e-d4a4-4f87-b99e-35583d7dab9a",
+  "namespace": "com.semanticops.identity",
+  "name": "name",
+  "version": 1,
+  "description": "The display name of an identity, role or repository.",
+  "aiGuidance": {
+    "purpose": "A human-readable name. Never used to resolve anything: identity is by actor_id or repository_id."
+  },
+  "fieldType": {
+    "datatype": "string",
+    "format": "plain"
+  },
+  "createdAt": "2026-12-20T00:00:00Z"
+}
