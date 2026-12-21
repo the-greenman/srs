@@ -1,0 +1,18 @@
+{
+  "instanceId": "d3342e8a-b6a4-447a-aaae-db0a02ff917f",
+  "typeId": "2a000009-0000-4000-a000-000000000009",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "example",
+  "fieldValues": {
+    "title": "Another domain claims a member's id",
+    "content": "A member's identity is homed in their personal domain. Someone sets up a domain of their own, creates an identity there with the member's id and a different sign-in, and asks the building's domain for a membership. The proposal sits unaffirmed and changes nothing: the member's stamps still resolve to the member. When the steward tries to affirm it, the domain refuses, because an active record already holds that id. Had the member really moved home, they would show it with evidence they control (a sign-in or a key already bound to their record), and the steward would move the existing record's home, not affirm a second one."
+  },
+  "createdAt": "2026-12-20T18:15:50.723800456+00:00",
+  "updatedAt": "2026-12-20T18:15:50.723808038+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

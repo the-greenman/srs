@@ -1,0 +1,18 @@
+{
+  "instanceId": "6a5ab796-78db-4397-b671-9624228c9c4c",
+  "typeId": "2a000009-0000-4000-a000-000000000009",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "example",
+  "fieldValues": {
+    "title": "A signed change through the save pass",
+    "content": "Two agent sessions on the owner's machine write through the shared local SRS server: one acting for the owner, one working in its own role. A couple of minutes later the save pass commits everything, signed with the owner's key, and opens a pull request that merges itself as a merge commit. The owner's signature survives the merge and verifies, while the merge commit itself is signed by the code host, which is no one in the domain. What the signature proves is that the owner's key committed this snapshot of files. It does not say which session wrote which record, nor that any stamp in it is true: a stamp naming the owner and a stamp naming the other agent sit in the same signed commit. Had the pull request been squashed or rebased, the host would have replaced the owner's signature with its own, and even that proof would be gone."
+  },
+  "createdAt": "2026-12-20T17:29:20.316959766+00:00",
+  "updatedAt": "2026-12-20T17:29:20.316963745+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

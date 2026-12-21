@@ -1,0 +1,20 @@
+{
+  "instanceId": "c0ea1501-347f-4756-ac2a-de89ecc1d32e",
+  "typeId": "2a000004-0000-4000-a000-000000000004",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "concept",
+  "fieldValues": {
+    "canonical_key": "id:anchors",
+    "title": "What SRS core provides",
+    "description": "The identity layer gives meaning to who acted in a repository. SRS core gives it three anchors and nothing more. **The stamp**: every Record, Note and Relation may carry `createdBy`, an Actor `{kind, id, name?}` stamped by the host at creation (RFC-046). Its `id` is an opaque string: SRS never resolves it. **Stable things to point at**: repository ids, instance ids and Addresses, including a relation endpoint in another repository (RFC-049, RFC-062). **Something exact to sign**: the canonical JSON form of RFC-003 [C5], which gives one byte sequence per instance. Everything else in this specification (domains, identities, agency, roles, signing) is built on those anchors and can change without changing SRS.",
+    "notes": "SRS validity never depends on this layer. A repository with no domain is complete and valid."
+  },
+  "createdAt": "2026-12-20T14:45:25.703863445+00:00",
+  "updatedAt": "2026-12-20T14:45:25.703867951+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

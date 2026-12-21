@@ -1,0 +1,11 @@
+{
+  "id": "a10bbfd7-ecee-4fa0-a527-f40d47ea1422",
+  "version": 1,
+  "key": "holds-role",
+  "namespace": "com.semanticops.identity",
+  "label": "Holds role",
+  "description": "Source identity holds the target role. Acting in a role is office: its authority comes from the role, not from any one instruction.",
+  "category": "governance",
+  "createdAt": "2026-12-20T00:00:00Z",
+  "$schema": "https://srs.semanticops.com/schema/2.0/relation-type.json"
+}

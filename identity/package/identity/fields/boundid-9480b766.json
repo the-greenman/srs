@@ -1,0 +1,15 @@
+{
+  "id": "9480b766-da44-4320-a9ce-65a3a6c966a8",
+  "namespace": "com.semanticops.identity",
+  "name": "bound_id",
+  "version": 1,
+  "description": "The id a host issued for the actor: the exact string that host stamps as Actor.id.",
+  "aiGuidance": {
+    "purpose": "Copy the id exactly as stamped. For a login provider use its permanent account id, never a name that can be reassigned."
+  },
+  "fieldType": {
+    "datatype": "string",
+    "format": "plain"
+  },
+  "createdAt": "2026-12-20T18:31:48.083335135+00:00"
+}

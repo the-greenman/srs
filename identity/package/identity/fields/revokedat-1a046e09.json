@@ -1,0 +1,14 @@
+{
+  "id": "1a046e09-e2bb-44c5-ad62-0694eebceb67",
+  "namespace": "com.semanticops.identity",
+  "name": "revoked_at",
+  "version": 1,
+  "description": "When the binding was revoked. Absent while the binding is active.",
+  "aiGuidance": {
+    "purpose": "Set once, when revoking. A revoked binding is kept: stamps made before this time still resolve, and later ones are shown as made with a revoked binding."
+  },
+  "fieldType": {
+    "datatype": "date"
+  },
+  "createdAt": "2026-12-20T18:31:48.255020066+00:00"
+}
