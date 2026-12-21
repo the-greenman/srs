@@ -2847,3 +2847,263 @@ SETTLED BY EXISTING RFCs, no change needed. Upgrade is in place in the same pack
 3. A second availability state is asked for (scheduled, or asleep and wakeable). *Checked at:* the work that lets an absent repository be requested.
 
 
+**Title**: A relation's foreign end is stored as two flat repository ids beside the instance ids
+
+**Status**: Accepted
+
+**Decision Date**: 2026-12-21
+
+**Decision Rationale**: The endpoint already sits at the Relation's root as `*InstanceId`; adding its repository beside it keeps one endpoint form for every relation, local or foreign. A nested object would give relations two endpoint forms, or force a migration of every relation in every repository. The Reference taxonomy's "one rule, two positions" clause (`rfc-decision-c8704763`) is the precedent for spreading at a root, not the rule that requires it.
+
+**Decision**: A relation's endpoint repository is stored as `sourceRepositoryId`/`targetRepositoryId` beside `sourceInstanceId`/`targetInstanceId`, read as the `document`-space Address `{repositoryId, recordId}` with a fixed mapping, not as a nested Address object. Absent, or equal to the holder's id, means local.
+
+**Scope**: The stored shape of a Relation's endpoints (RFC-062 Change A, [R1], [R3]). Not resolution, which RFC-049 defines, and not what a foreign end means for validation (D2).
+
+**Governing Values**:
+- semantic-integrity
+- portability
+
+**Project Phase**: formation
+
+**Alternatives Considered**: A nested `source`/`target` Address object (two endpoint forms, or a migration of every relation). An Address-valued Field on a mirror record (a link that is not a Relation). A canonical `srs://` string in a field (a second, unparsed reference form).
+
+**Accepted Costs**: Two more optional properties on every reader of `relation.json`; the repository id and the instance id of one end are two properties a writer must keep together.
+
+**Evidence**:
+- the-greenman/srs#1106 (RFC-062, accepted 2026-12-21)
+- rfcs/rfc-062-cross-repository-relations.md, Revision 10, Decisions
+- docs/schema/2.0/relation.json (sourceRepositoryId, targetRepositoryId)
+- rfcs/prototypes/rfc-062-063/model.mjs (executable model, 23 scenarios)
+
+**Review Trigger**:
+1. A relation endpoint needs an Address component this mapping cannot carry (a `containerId` context, a `fieldId`, another space); then the nested form is reconsidered. *Checked at:* the next RFC that proposes a new Address space or component.
+
+
+**Title**: A foreign relation endpoint is open-world: valid whether or not it resolves
+
+**Status**: Accepted
+
+**Decision Date**: 2026-12-21
+
+**Decision Rationale**: RFC-049 [R11] and Portability: a repository must not become invalid on a machine that lacks its neighbours. The strict check moves to write time, where a mistake is cheap to catch, and only the outcome that says the link names nothing in a repository the operator holds refuses.
+
+**Decision**: A relation endpoint in another repository is valid whether or not it resolves; the holder's closed-world checks (the dangling-endpoint rule, the instance set) stop at it. A validator that resolves it reports failure as a warning or info, never an error; a write refuses only on `target-not-found`.
+
+**Scope**: Validation and writing of a relation's foreign end (RFC-062 Change B, [R4], [R6]). Not traversal, which never steps through a foreign end ([R7]).
+
+**Governing Values**:
+- portability
+- local-autonomy
+
+**Project Phase**: formation
+
+**Alternatives Considered**: Require the foreign end to resolve (a repository's validity would depend on which machine checks it). Refuse every write the writer cannot check (a link into an offline or on-demand repository could never be made).
+
+**Accepted Costs**: Links into records that no longer exist can accumulate, visible only to a validator that resolves them.
+
+**Evidence**:
+- the-greenman/srs#1106 (RFC-062, accepted 2026-12-21)
+- rfcs/rfc-062-cross-repository-relations.md, Revision 10, Decisions
+- docs/schema/2.0/relation.json (sourceRepositoryId, targetRepositoryId)
+- rfcs/prototypes/rfc-062-063/model.mjs (executable model, 23 scenarios)
+
+**Review Trigger**:
+1. Unresolvable cross-repository links accumulate unnoticed: a census of `foreign-endpoint-unresolved` warnings shows growth. *Checked at:* the first multi-repository srs-web, and each dream-cycle census after cross-repository relations ship.
+
+
+**Title**: `irreflexive` tests Address equality, not record identity
+
+**Status**: Accepted
+
+**Decision Date**: 2026-12-21
+
+**Decision Rationale**: The Address is what names which copy is meant. A relation between a slice's copy of a record and the origin's copy, such as `derived-from`, is a meaningful claim about two copies, which record identity would forbid on every irreflexive type. Within one repository the two readings coincide, so nothing existing changes.
+
+**Decision**: A relation type's `irreflexive` constraint forbids a relation whose two endpoint Addresses are equal (RFC-049 [R12]); a relation between two copies of one record in different repositories is not reflexive.
+
+**Scope**: RFC-005 E3 as amended by RFC-062 ([R5]); the `irreflexive` description in `relation-type.json`.
+
+**Governing Values**:
+- semantic-integrity
+
+**Project Phase**: formation
+
+**Alternatives Considered**: Record identity, the `instanceId` alone, as RFC-005 E3 read: forbids meaningful claims between copies.
+
+**Accepted Costs**: A slice merged back into its origin can turn a valid cross-repository relation into a reflexive local one; the merge must validate and report it (RFC-062 Change E).
+
+**Evidence**:
+- the-greenman/srs#1106 (RFC-062, accepted 2026-12-21)
+- rfcs/rfc-062-cross-repository-relations.md, Revision 10, Decisions
+- docs/schema/2.0/relation.json (sourceRepositoryId, targetRepositoryId)
+- rfcs/prototypes/rfc-062-063/model.mjs (executable model, 23 scenarios)
+
+**Review Trigger**:
+1. A relation type needs to forbid links between copies of one record; then a separate constraint is added, not a change to `irreflexive`. *Checked at:* any proposal for a new relation-type constraint.
+
+
+**Title**: A relation has at most one foreign end, and it may be either end
+
+**Status**: Accepted
+
+**Decision Date**: 2026-12-21
+
+**Decision Rationale**: A repository holds claims about its own content, and with forward-only storage a link in either direction needs either end to be foreign. A claim with no local end would make a repository a third-party annotation store, which RFC-049 D5 keeps out. Restricting relation types or requiring an actor would add exceptions the owner ruled against: attribution is never required for validity (`rfc-decision-16b20c56`).
+
+**Decision**: A relation has at most one endpoint in another repository, and it may be the source or the target. A relation with two foreign ends is invalid (`relation-not-local`). Every installed relation type may cross, `contains` and `precedes` included, and no actor is required on a cross-repository relation (owner rulings, 2026-12-20).
+
+**Scope**: RFC-062 [R2], Change A; RFC-062 Open Questions 1 and 2 as ruled.
+
+**Governing Values**:
+- local-autonomy
+- shared-coherence
+
+**Project Phase**: formation
+
+**Alternatives Considered**: Both ends foreign (third-party annotation repositories). Only the target foreign (an inbound link from a foreign source could not be stored). A list of relation types allowed to cross. A required `createdBy` on a cross-repository relation.
+
+**Accepted Costs**: A third party cannot record a link between two records it does not hold; a cross-repository `contains` or `precedes` adds nothing to the holder's tree or chain.
+
+**Evidence**:
+- the-greenman/srs#1106 (RFC-062, accepted 2026-12-21)
+- rfcs/rfc-062-cross-repository-relations.md, Revision 10, Decisions
+- docs/schema/2.0/relation.json (sourceRepositoryId, targetRepositoryId)
+- rfcs/prototypes/rfc-062-063/model.mjs (executable model, 23 scenarios)
+- srs-programme vignette ddd4133e (owner rulings, 2026-12-20)
+
+**Review Trigger**:
+1. A real need for a third-party annotation repository linking two foreign records; then reconsidered against RFC-049 D5. *Checked at:* the first request for such a repository.
+
+
+**Title**: SRS core provides identity anchors only; identity is a separate specification
+
+**Status**: Accepted
+
+**Decision Date**: 2026-12-20
+
+**Decision Rationale**: Identity moves at a different pace from records and has several reasonable implementations (signed commits, DIDs, OIDC subjects). Putting a domain document in core (RFC-063 Revision 6) needed amendments to RFC-046 and RFC-049 for a fast-moving concern. An explicit boundary stops the next identity feature from being proposed into core.
+
+**Decision**: SRS core says only what it guarantees an identity layer: `Actor.id` is opaque to SRS and is never resolved, checked against a list or read for meaning; no SRS outcome depends on an identity layer; a domain repository is an ordinary repository; and what a signing scheme signs is already fixed (canonical form, stable instance ids, preserved stamps). Identities, bindings, roles, recognition between domains and signing profiles belong to the SRS Identity Layer (`identity/`), its own specification.
+
+**Scope**: RFC-063 Changes A to E, [R1] to [R5]; the compass OPERATION row for the identity layer.
+
+**Governing Values**:
+- local-autonomy
+- evolution
+
+**Project Phase**: formation
+
+**Alternatives Considered**: A `domain.json`, `ext:domain` and a registry `domain` kind in core (RFC-063 Revision 6). No RFC at all, leaving the boundary implicit.
+
+**Accepted Costs**: SRS can never warn that an actor id is unknown; that warning lives in the identity layer. Two specifications to keep in step.
+
+**Evidence**:
+- the-greenman/srs#1107 (RFC-063, accepted 2026-12-21)
+- rfcs/rfc-063-identity-anchors.md, Revision 13
+- docs/schema/2.0/record.json, note.json, relation.json ($defs/Actor)
+- identity/ (the SRS Identity Layer, srs#1108)
+- srs-programme vignettes a50390cf and 662ed69e (owner direction, 2026-12-20)
+
+**Review Trigger**:
+1. An identity feature needs a change to an SRS outcome, not only to the identity layer. *Checked at:* each identity-layer revision that proposes an SRS change.
+
+
+**Title**: The principal of a write is stated on the stamp, as Actor.onBehalfOf
+
+**Status**: Accepted
+
+**Decision Date**: 2026-12-20
+
+**Decision Rationale**: The identity examples (an agent on a chat host acting for several people) showed delegation must be visible to every reader, not only to readers holding the domain. The shape follows OAuth Token Exchange's `act` (RFC 8693). Per-principal ids multiplied bindings and left the stamp silent about delegation.
+
+**Decision**: An Actor may carry `onBehalfOf`, the actor it acted for: itself an Actor, one level only, never with the holder's own id. The host that knows the principal supplies it with the session actor, outside any request, and it is stamped wherever the session actor is (`createdBy`, `updatedBy`). It is testimony of whom the act was for, never of entitlement.
+
+**Scope**: RFC-063 Change F, [R7] to [R9]; RFC-046 [R1], [R7] and [R8] amended; `dataModelRevision` 15.
+
+**Governing Values**:
+- integrity-of-provenance
+- shared-coherence
+
+**Project Phase**: formation
+
+**Alternatives Considered**: Per-principal ids in the identity layer (no SRS change; delegation visible only with the domain). `createdFor`/`updatedFor` beside the stamps (two more properties that could drift from the actor). A delegation chain (no host passes on more than one principal).
+
+**Accepted Costs**: An amendment to accepted RFC-046 and a revision step. Third parties' principal ids travel with content that may be public, mitigated by pseudonymous ids. Delegation depth needs a further amendment.
+
+**Evidence**:
+- the-greenman/srs#1107 (RFC-063, accepted 2026-12-21)
+- rfcs/rfc-063-identity-anchors.md, Revision 13
+- docs/schema/2.0/record.json, note.json, relation.json ($defs/Actor)
+- identity/ (the SRS Identity Layer, srs#1108)
+- srs-programme vignette a407193e (owner ruling, 2026-12-20)
+
+**Review Trigger**:
+1. A host must act for a principal whose identity may not be disclosed to the repository's readers even pseudonymously. *Checked at:* each new agent host integration.
+
+
+**Title**: Who last changed a Record or Note is stamped, as updatedBy
+
+**Status**: Accepted
+
+**Decision Date**: 2026-12-20
+
+**Decision Rationale**: RFC-046 Alt B's trigger, "no consumer has asked for it", is met by the identity layer's example of two people asking one agent to work on one record. Repository history holds the writer only when a host commits each actor's changes separately, which the save pass does not, and archives and `.srsj` copies lose it. A Relation's claim cannot change, so it has nothing to stamp.
+
+**Decision**: Record and Note carry an optional `updatedBy` Actor beside `updatedAt`, set from the session actor by every update (removed when the session has no actor), left absent at creation, preserved by copies and migrations, and never taken from a request. Relation carries none.
+
+**Scope**: RFC-063 Change G, [R6]; RFC-046 Alt B taken up; `dataModelRevision` 15.
+
+**Governing Values**:
+- integrity-of-provenance
+- practical-expression
+
+**Project Phase**: formation
+
+**Alternatives Considered**: Leave edits to repository history. A list of every modifier (a revision history under another name, which `rfc-decision-2a1e1590` removed). Reject a mismatched `updatedBy` in an update request (stops no forgery, refuses stale clients).
+
+**Accepted Costs**: A session with no actor clears the last writer on every edit. Edits to a relation's annotations stay unattributed. Earlier modifiers are only in history.
+
+**Evidence**:
+- the-greenman/srs#1107 (RFC-063, accepted 2026-12-21)
+- rfcs/rfc-063-identity-anchors.md, Revision 13
+- docs/schema/2.0/record.json, note.json, relation.json ($defs/Actor)
+- identity/ (the SRS Identity Layer, srs#1108)
+- srs-programme vignette a407193e (owner ruling, 2026-12-20)
+
+**Review Trigger**:
+1. A consumer needs transition history or field-level audit (`rfc-decision-2a1e1590`'s return trigger): that calls for a redesigned history, not a longer `updatedBy`. 2. A consumer needs to know who annotated a relation. *Checked at:* each request for audit or history features.
+
+
+**Title**: An actor session's updates to a corpus below revision 15 are refused
+
+**Status**: Accepted
+
+**Decision Date**: 2026-12-20
+
+**Decision Rationale**: Letting the update proceed unstamped would make attribution silently depend on a corpus's revision. Refusal matches RFC-046 [R11] for creation.
+
+**Decision**: If the session has an actor and the corpus declares a `dataModelRevision` below 15, every update is refused with `revision-too-old`, nothing written, and every corpus is migrated when the release lands.
+
+**Scope**: RFC-063 [R11] (Ruling 3).
+
+**Governing Values**:
+- semantic-integrity
+- integrity-of-provenance
+
+**Project Phase**: formation
+
+**Alternatives Considered**: Let an update below the revision proceed without stamping `updatedBy`, since absent already means not stated.
+
+**Accepted Costs**: Until a corpus is migrated, srs-web and every MCP server with an actor cannot update it; the cheapest way past the refusal is to drop the actor.
+
+**Evidence**:
+- the-greenman/srs#1107 (RFC-063, accepted 2026-12-21)
+- rfcs/rfc-063-identity-anchors.md, Revision 13
+- docs/schema/2.0/record.json, note.json, relation.json ($defs/Actor)
+- identity/ (the SRS Identity Layer, srs#1108)
+- srs-programme vignette ea69f86e (owner ruling, 2026-12-20)
+
+**Review Trigger**:
+1. A corpus that cannot be migrated promptly needs attributed writers, such as another group's repository we may write to but do not migrate. *Checked at:* the revision 15 rollout.
+
+

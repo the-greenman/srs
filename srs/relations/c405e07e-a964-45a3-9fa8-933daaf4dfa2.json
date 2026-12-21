@@ -1,7 +1,0 @@
-{
-  "$schema": "https://srs.semanticops.com/schema/2.0/relation.json",
-  "relationId": "c405e07e-a964-45a3-9fa8-933daaf4dfa2",
-  "relationType": "precedes",
-  "sourceInstanceId": "07c8a806-83fc-47ea-bf5c-39c164b12193",
-  "targetInstanceId": "774e74c1-80f2-4303-b2e9-67f41d0c6875"
-}

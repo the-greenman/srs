@@ -962,6 +962,8 @@ the closure `ext:slices` needs.
 
 > **Amended by RFC-052 (effective at `dataModelRevision` 10).** **[R22]**'s manifest clause reads: a routine instance create, update or delete that is not an explicit container-membership operation MUST NOT modify `manifest.json`, and a record delete's cascade MUST remove that record's entries from the root container as from any other (RFC-052 [R4]). Its other clauses stand.
 
+> **Amended by RFC-062 (effective at `dataModelRevision` 14).** **[R13]**: `Relation.sourceInstanceId` and `Relation.targetInstanceId` resolve against the instance set only when that endpoint is local (RFC-062 [R1]); a foreign endpoint is not resolved against it (RFC-062 [R4]). **[R22]**: a Relation is incident to a deleted instance when one of its endpoint Addresses equals the deleted instance's Address in the holder (RFC-062 [R9]); a relation whose foreign end has the same `instanceId` is not incident.
+
 > **[R23]** The store enumeration interface MUST return, per authoritative set, entries of
 > `{id, kind, tier?, locator?}` with `kind` from the closed list in Change L and `tier` present only
 > for instances. Enumeration MUST be materialised, not streaming, and MUST return diagnostics
