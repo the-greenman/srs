@@ -1104,7 +1104,7 @@ This is more reliable than `repo diff` for large repos because `changelog list` 
 A registry is a **standalone JSON file**, held outside every repository it lists (`docs/schema/2.0/registry.json`). It is one list of entries by `kind`, and each entry maps an identity to a `locator` in the LOCATOR shape `{mode: local|remote|bundled, path|url|id}`. There are two kinds:
 
 - **`package`.** Identity `packageId` + `packageVersion`. The shipped reader also requires the catalog fields `packageName`, `publisher`, `publishedAt`, `fieldCount` and `typeCount`. It accepts `description`, `tags`, `viewCount`, `schemaCount`, `protocolCount`, `relationTypeCount` and `checksum`.
-- **`repository`.** Identity `id` (the repository's `repositoryId`), plus an optional `readOnly: true`. It is what `srs mcp serve --registry` serves (see **5i**).
+- **`repository`.** Identity `id` (the repository's `repositoryId`), plus an optional `readOnly: true`. It is what `srs mcp serve --registry` serves (see **5i**). RFC-049 Revision 13 adds an optional `onDemand: true` for a repository expected to be away some of the time; the shipped build does not read it yet (srs-rust#1781) and treats such an entry as an ordinary one.
 
 `registryRevision` counts registry shapes: this one is `1`. An absent stamp reads as `0`, a pre-RFC-049 catalog, which the reader brings forward. A stamp above `1` is refused (`registry-revision-unsupported`). A published catalog may also carry `registryId`, `registryName`, `catalogVersion`, `updatedAt` and `homepage`. An operator's own list of repositories carries `entries` only.
 
@@ -1888,6 +1888,7 @@ Refusals are tool errors carrying a stable `code`, checked in this order:
 | `not-in-boundary` | The named id is not a served repository (also: a read of another repository from a `--repo` server) |
 | `read-only` | A write to a `readOnly` entry |
 | `locator-unusable` | The entry's locator doesn't lead to a repository (no `.srs/`, unreadable manifest, or a `remote` locator) |
+| `repository-absent` | Not shipped yet (srs-rust#1781; RFC-049 Revision 13): an `onDemand` entry whose locator leads to no repository, or to one with a different id. Until then such an entry reports `locator-unusable` or `id-mismatch` |
 | `id-mismatch` | The located repository reports a different `repositoryId` |
 | `revision-unsupported` | The located repository's `dataModelRevision` isn't the one this build reads |
 | `write-not-routed` | A `--repo` server is asked to write to a repository other than its own |

@@ -70,7 +70,8 @@ A write is a separate act. It is applied to exactly one named repository, and no
 
 **[R5]** *(Core)* Resolving an Address, or any read an implementation scopes by repository id, has one of these outcomes besides success, each a result of that one resolution:
 - `not-in-boundary`: the repository id is not in the implementation's boundary ([R8]), including an id whose registry entries failed at load ([R15]);
-- `locator-unusable` (only with `ext:registry`): the entry's locator mode or URL scheme is not one the implementation can reach, or it does not lead to a repository;
+- `locator-unusable` (only with `ext:registry`): the entry's locator mode or URL scheme is not one the implementation can reach, or the entry is not `onDemand` and its locator does not lead to a repository;
+- `repository-absent` (only with `ext:registry`): the entry is `onDemand`, its locator's mode and URL scheme are ones the implementation can reach, and it does not lead to a repository, or leads to one that reports a different id ([R18]);
 - `id-mismatch` (only with `ext:registry`): see [R6];
 - `revision-unsupported`: the target repository's `dataModelRevision` is above what the implementation supports, or below it and not migrated;
 - `target-not-found`: the repository resolves but the container, record or field addressed is not in it, or the record is not a member of the given container (RFC-049 Change C);

@@ -2813,3 +2813,37 @@ SETTLED BY EXISTING RFCs, no change needed. Upgrade is in place in the same pack
 **Review Trigger**: Review when contains is ruled on after revision 13, or when an export needs something of the system that only a tree can give.
 
 
+**Title**: A registry entry can declare its repository on-demand
+
+**Status**: Accepted
+
+**Decision Date**: 2026-12-20
+
+**Decision Rationale**: Some repositories are offline on purpose: the prompting case is a personal repository loaded into a browser and served through a relay only while its owner has it open, which is the safest way to keep personal data. Only the operator knows whether a repository is meant to be away. With one outcome for both, the normal state of such a repository reads as a fault on every link into it, and a reader cannot tell a broken entry from a repository that is simply away. The owner ruled on 2026-12-20 that the distinction be added, that it is a registry rule and so a revision of RFC-049, and that a different repository answering at an on-demand locator counts as absent, because the same browser may hold a different repository at another time.
+
+**Decision**: An operator marks a `repository` registry entry `onDemand`. A locator on such an entry that can be reached but does not lead to a repository, or leads to one that reports a different id, gives the outcome `repository-absent` in place of `locator-unusable` or `id-mismatch`. A routed write to an absent repository is refused with that code. The registry's shape generation does not move.
+
+**Scope**: The `onDemand` field on a `repository` registry entry, the `repository-absent` resolution outcome and its place in the order of refusals (RFC-049 [R18], [R19]; [R5], [R6], [R14], [R15], [R17] amended). Not how the owner of an absent repository is asked to bring it online, not whether a remote repository may be kept as a local copy, and not a locator that leads to several repositories (the deferred referral).
+
+**Governing Values**:
+- practical-expression
+- local-autonomy
+
+**Project Phase**: formation
+
+**Alternatives Considered**: Report `locator-unusable` at info for every entry: quiet, but a broken entry is never seen. The repository says so in its manifest: an absent repository cannot be read to find out, and it is against the spirit of RFC-049 [R2]. Leave it to clients to filter: each client guesses, and they disagree.
+
+**Accepted Costs**: One more outcome code for every consumer of RFC-049 [R5] to handle. A flag an operator can set wrongly, in which case a broken entry reads as a quiet absence. On an on-demand entry a wrong id is no longer reported as `id-mismatch`.
+
+**Evidence**:
+- the-greenman/srs#1110 (RFC-049 Revision 13, owner rulings of 2026-12-20)
+- rfcs/rfc-049-repository-addressing-boundary-directory.md, Revision 13, Decisions D7
+- srs-programme vignettes 0c8673e8 and 1966752d (the owner's words, 2026-12-20)
+- the-greenman/srs#1106 review round 5 (the text reviewed as RFC-062 Change H: 0 blocking)
+
+**Review Trigger**:
+1. Operators mark entries `onDemand` that are in fact broken, and faults go unseen. *Checked at:* the first friction finding against a registry with on-demand entries.
+2. An `onDemand` entry with a wrong id goes unnoticed, because it reads as absent. *Checked at:* the first multi-repository srs-web.
+3. A second availability state is asked for (scheduled, or asleep and wakeable). *Checked at:* the work that lets an absent repository be requested.
+
+
