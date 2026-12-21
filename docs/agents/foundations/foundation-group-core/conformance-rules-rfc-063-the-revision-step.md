@@ -1,0 +1,9 @@
+# Conformance Rules (RFC-063): the revision step
+
+> [R10] (Core; revision 15) A corpus containing any updatedBy or any onBehalfOf MUST declare dataModelRevision 15 or later.
+
+Specification: SRS 2.0-draft, data model revision 12. Part of the [SRS specification index](/llms.txt). Up: [Foundation Group (Core)](/agents/foundations/foundation-group-core.md).
+
+**[R10]** *(Core; revision 15)* A corpus containing any `updatedBy` or any `onBehalfOf` MUST declare `dataModelRevision` 15 or later. An implementation that does not support that revision MUST refuse such a corpus and MUST NOT read it. A copy, archive unpack, `.srsj` load or bringing instances in from another copy that would place an instance carrying either into an existing corpus below that revision MUST be refused with `revision-too-old`, nothing written. A migration to revision 15 MUST refuse a corpus that already carries either, and MUST NOT re-stamp it.
+
+**[R11]** *(Core; revision 15)* If the session has an actor and the corpus declares a `dataModelRevision` below 15: every operation in the *Update* row of the table in *Conformance Rules (RFC-063): who last changed an instance* MUST be refused with `revision-too-old`, nothing written; and, if the session actor carries `onBehalfOf`, every operation that would originate a new Record, Note or Relation MUST be refused with `revision-too-old`, nothing written. A session actor that does not satisfy RFC-046 [R1] as amended MUST NOT be treated as "no actor" for updates either: every update in that session MUST be refused with `actor-invalid`, nothing written. When more than one diagnostic applies to one operation, exactly one is reported: for a creation, in RFC-046 [R12]'s order (`actor-invalid`, `actor-supplied`, `revision-too-old`); for an update, `actor-invalid`, then `actor-changed`, then `revision-too-old`.

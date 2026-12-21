@@ -20,6 +20,8 @@ Custom types not covered by these should use `namespace/name` format (e.g. `com.
 
 `precedes` is a claim about the records that a different order would be wrong; it is never read for navigation or document presentation ([R12], [R13]). Navigation follows the root container's entries, and a document's order is declared on its Container. Rule [N+12] remains the order of a rule section only.
 
+**An endpoint may be in another repository** (RFC-062, `dataModelRevision` 14). A Relation may carry `sourceRepositoryId` or `targetRepositoryId`, naming the repository that holds that endpoint's instance; absent, or equal to the holder's own id, means the endpoint is local. At most one end may be foreign (`relation-not-local`). A foreign end is valid whether or not it resolves; no traversal steps through it; only `target-not-found` refuses a write; every installed relation type may cross. See *Conformance Rules (RFC-062)*.
+
 **Intro**: **Directionality convention:**
 `sourceInstanceId` is the asserting instance; `targetInstanceId` is the related instance. The Relation reads: "source [relationType] target."
 

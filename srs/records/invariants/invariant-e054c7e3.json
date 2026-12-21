@@ -7,9 +7,9 @@
   "fieldValues": {
     "invariant_number": "I-153",
     "title": "Slice relation-endpoint tests resolve against the instance set",
-    "normative_statement": "A conformant slice producer MUST NOT place a relation in the archive's relations collection when its `sourceInstanceId` or `targetInstanceId` is absent from the repository's tree-authoritative instance enumeration (RFC-038 [R1]), not a manifest `instanceIndex`, which is retired (RFC-038 [R2]); such relations belong in `slice.externalRelationRefs[]` instead. A validator applying the RFC-026 Change E relaxations MUST NOT treat an `externalRelationRefs` UUID absent from that enumeration as an error. (RFC-026 [R6], Change E item 1, amended by RFC-038 [R25].)"
+    "normative_statement": "A conformant slice producer MUST NOT place a relation in the archive's relations collection when its `sourceInstanceId` or `targetInstanceId` is absent from the repository's tree-authoritative instance enumeration (RFC-038 [R1]), not a manifest `instanceIndex`, which is retired (RFC-038 [R2]); such relations belong in `slice.externalRelationRefs[]` instead. A validator applying the RFC-026 Change E relaxations MUST NOT treat an `externalRelationRefs` UUID absent from that enumeration as an error. (RFC-026 [R6], Change E item 1, amended by RFC-038 [R25].) A relation with an endpoint in another repository is decided by RFC-062 [R11] instead: carried whole when its local endpoint is in the instance set, omitted otherwise, never recorded in `externalRelationRefs`."
   },
   "createdAt": "2026-09-12T02:43:45.376210908+00:00",
-  "updatedAt": "2026-09-12T02:43:45.376216080+00:00",
+  "updatedAt": "2026-12-21T08:50:37.888551422+00:00",
   "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
 }

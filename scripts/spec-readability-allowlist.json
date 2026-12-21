@@ -324,6 +324,12 @@
       ],
       "issue": "the-greenman/srs#805",
       "note": "Composition (Part 6: Presentation, reading position 369) is introduced before Discovery (Part 7: Extensions, position 414) but depends on it. Discovery moved from Part 4: Structure to Part 7: Extensions under ruling R2 (the-greenman/srs#787) as part of unit P4; the edge is now forward as a consequence of that move. Fold candidate for a later Wave 5 unit."
+    },
+    {
+      "check": "undefined-before-use",
+      "id": "0f56fef0-2ce0-4609-be07-286f702dece1",
+      "issue": "the-greenman/srs#787",
+      "note": "Address (RFC-049) is first mentioned in Conformance Rules (RFC-062): cross-repository endpoints (mechanism-4b11b944), which sits with Relation, before the Address concept in the total reading order. Fold candidate for the Wave 5 Part: Foundations rewrite, tracked as reading-order input by #787."
     }
   ]
 }

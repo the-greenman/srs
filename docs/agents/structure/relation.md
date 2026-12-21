@@ -6,7 +6,7 @@ Specification: SRS 2.0-draft, data model revision 12. Part of the [SRS specifica
 
 A first-class, typed, independently identified assertion between two instances. It is always binary, a source and a target and never a set, and it always reads in one direction: source, relation type, target. Only the forward form is stored; the inverse is derived for display and never written. A Relation is a semantic claim carrying its own provenance, not a container, not ownership, and not a lifecycle act: asserting one never changes a state.
 
-**Notes**: Relations are reserved for assertions with semantic consequence. A lightweight prose mention or citation must not be modelled as one (Invariant 17). Relations span tiers, so a Note may be the target of edges from the Records it became.
+**Notes**: Relations are reserved for assertions with semantic consequence. A lightweight prose mention or citation must not be modelled as one (Invariant 17). Relations span tiers, so a Note may be the target of edges from the Records it became. An endpoint may be an instance in another repository, named by `sourceRepositoryId` or `targetRepositoryId` (RFC-062); the repository that holds the relation makes the claim.
 
 **Examples**: The canonical seven: `contains`, `depends-on`, `supersedes`, `refines`, `derived-from`, `evidences`, `precedes`.
 
@@ -14,7 +14,7 @@ A first-class, typed, independently identified assertion between two instances. 
 
 **Number**: 16
 
-In a `Relation`, `sourceInstanceId` is the asserting instance and `targetInstanceId` is the related instance. The Relation reads: "source [relationType] target." This convention must not be reversed.
+In a `Relation`, `sourceInstanceId` is the asserting instance and `targetInstanceId` is the related instance. The Relation reads: "source [relationType] target." This convention must not be reversed. With a source in another repository (RFC-062), 'asserting' names the grammatical subject; the claim is made by the repository that holds the relation. The rule is unchanged.
 
 
 ## Relation is reserved for assertions that carry semantic consequence…
