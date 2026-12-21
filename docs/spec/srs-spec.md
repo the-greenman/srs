@@ -315,7 +315,8 @@ A write is a separate act. It is applied to exactly one named repository, and no
 
 **[R5]** *(Core)* Resolving an Address, or any read an implementation scopes by repository id, has one of these outcomes besides success, each a result of that one resolution:
 - `not-in-boundary`: the repository id is not in the implementation's boundary ([R8]), including an id whose registry entries failed at load ([R15]);
-- `locator-unusable` (only with `ext:registry`): the entry's locator mode or URL scheme is not one the implementation can reach, or it does not lead to a repository;
+- `locator-unusable` (only with `ext:registry`): the entry's locator mode or URL scheme is not one the implementation can reach, or the entry is not `onDemand` and its locator does not lead to a repository;
+- `repository-absent` (only with `ext:registry`): the entry is `onDemand`, its locator's mode and URL scheme are ones the implementation can reach, and it does not lead to a repository, or leads to one that reports a different id ([R18]);
 - `id-mismatch` (only with `ext:registry`): see [R6];
 - `revision-unsupported`: the target repository's `dataModelRevision` is above what the implementation supports, or below it and not migrated;
 - `target-not-found`: the repository resolves but the container, record or field addressed is not in it, or the record is not a member of the given container (RFC-049 Change C);
@@ -3596,6 +3597,8 @@ One repository an implementation may resolve into and route writes to (RFC-049).
 
 `readOnly: true` is the operator's statement that this server never writes to that repository, for example a local copy of an external reference repository. It binds the implementation that loads the registry; absent, the server does not refuse on its own account, which grants nothing the target or its transport refuses, and an implementation MAY treat every `remote` entry as read-only. A clone keeps its source's id, so at most one copy of a repository can be in a boundary: two entries with one identity both fail.
 
+`onDemand: true` is the operator's statement that the repository at this locator is expected to be away some of the time, for example a personal repository served only while its owner has it open. When the locator can be reached but leads to no repository, or to one with a different id, such an entry resolves as `repository-absent`, where any other entry resolves as `locator-unusable` or `id-mismatch` ([R18]). A routed write to an absent repository is refused with `repository-absent` ([R19]). Like `readOnly` it is a fact about the operator's entry, never about the repository.
+
 Example: a registry of repositories.
 
 
@@ -3623,22 +3626,29 @@ One MCP server's own list: two working repositories and a read-only copy of an e
 
 **[R14]** *(`ext:registry`)* The kinds this RFC defines require these fields beyond `kind` and `locator`:
 - `package`: `packageId` (UUID), `packageName`, `packageVersion`, `publisher`, `publishedAt`, `fieldCount`, `typeCount`; it MAY carry `label`, `description`, `homepage`, `tags`, `viewCount`, `schemaCount`, `protocolCount`, `relationTypeCount` and `checksum`. `downloadUrl` is not a field of the kind; [R9]'s migration replaces it.
-- `repository`: `id` (UUID); it MAY carry `label` and `readOnly` (boolean; absent means `false`, [R16]).
+- `repository`: `id` (UUID); it MAY carry `label`, `readOnly` (boolean; absent means `false`, [R16]) and `onDemand` (boolean; absent means `false`, [R18]).
 
 Other fields on an entry are kept on rewrite ([R9]) and never used.
 
 
 ##### Conformance Rules (RFC-049): loading, resolving and writing through a registry
 
-**[R6]** *(`ext:registry`)* If the repository reached through a `repository` entry reports a different id from the entry's, the implementation MUST fail resolution or a write through that entry with `id-mismatch` and MUST NOT use either id as an override.
+**[R6]** *(`ext:registry`)* If the repository reached through a `repository` entry reports a different id from the entry's, the implementation MUST fail resolution or a write through that entry with `id-mismatch` and MUST NOT use either id as an override. Through an `onDemand` entry the outcome is `repository-absent` ([R18]); the rest of this rule holds.
 
 **[R7]** *(`ext:registry`)* Resolution MUST NOT write to or alter the target repository, and MUST NOT make the target's content part of the resolving repository. (This governs resolution only; declared mirroring is left to a later RFC.)
 
 **[R10]** *(`ext:registry`)* A read resolved through a `repository` entry MUST return the same result as the same request made directly against the target repository.
 
-**[R15]** *(`ext:registry`)* Loading a registry reports, per entry and affecting only the entries named: `entry-malformed` (an entry missing `kind`, a valid `locator` or a field [R14] requires, with a `bundled` locator, or with a `readOnly` that is not a boolean, which fails safe: the entry is outside the boundary and cannot be written), `duplicate-identity` (every entry in a [R4] conflict) and `kind-unsupported` (an entry whose kind the implementation does not support, which it keeps but does not use). It refuses the whole document, loading nothing, only when the document is not a JSON object with an `entries` array (`registry-malformed`), or its `registryRevision` is above the supported revision or below it with no transformer for a step (`registry-revision-unsupported`, [R9]).
+**[R15]** *(`ext:registry`)* Loading a registry reports, per entry and affecting only the entries named: `entry-malformed` (an entry missing `kind`, a valid `locator` or a field [R14] requires, with a `bundled` locator, or with a `readOnly` or an `onDemand` that is not a boolean, which fails safe: the entry is outside the boundary and cannot be written), `duplicate-identity` (every entry in a [R4] conflict) and `kind-unsupported` (an entry whose kind the implementation does not support, which it keeps but does not use). It refuses the whole document, loading nothing, only when the document is not a JSON object with an `entries` array (`registry-malformed`), or its `registryRevision` is above the supported revision or below it with no transformer for a step (`registry-revision-unsupported`, [R9]).
 
-**[R17]** *(`ext:registry`)* An implementation MAY route a write that carries a `repositoryId` to a member of its boundary, as a write to that one repository through that repository's own services and contracts. Before writing it MUST verify that the repository reached reports the entry's `id` ([R6]). It MUST refuse a write, writing nothing, with the first of these that holds, in this order: `not-in-boundary` (the id is not in its boundary); `read-only` ([R16]; decided from the entry, so a read-only target is never reached); `locator-unusable`; `id-mismatch`; `revision-unsupported` (as in [R5]); `write-refused` (the target or its transport refuses a write that is valid, for example a permission error, a lock, or a remote endpoint that does not accept writes); or the target repository's own validation diagnostics when the write itself is invalid there. Resolution outcomes in [R5] that can hold together are reported in the same order.
+**[R17]** *(`ext:registry`)* An implementation MAY route a write that carries a `repositoryId` to a member of its boundary, as a write to that one repository through that repository's own services and contracts. Before writing it MUST verify that the repository reached reports the entry's `id` ([R6]). It MUST refuse a write, writing nothing, with the first of these that holds, in this order: `not-in-boundary` (the id is not in its boundary); `read-only` ([R16]; decided from the entry, so a read-only target is never reached); `locator-unusable` or `repository-absent` ([R19]); `id-mismatch`; `revision-unsupported` (as in [R5]); `write-refused` (the target or its transport refuses a write that is valid, for example a permission error, a lock, or a remote endpoint that does not accept writes); or the target repository's own validation diagnostics when the write itself is invalid there. Resolution outcomes in [R5] that can hold together are reported in the same order.
+
+
+##### Conformance Rules (RFC-049): on-demand entries
+
+**[R18]** *(`ext:registry`; Revision 13)* A `repository` registry entry MAY carry `onDemand` (boolean; absent means `false`); an `onDemand` that is not a boolean makes the entry `entry-malformed` ([R15]). Resolution through an entry whose locator's mode and URL scheme the implementation can reach, and whose locator does not lead to a repository (nothing answers, or what answers is not a conforming repository reporting a `repositoryId`), has the outcome `repository-absent` when the entry's `onDemand` is `true` and `locator-unusable` otherwise. A locator whose mode or URL scheme the implementation cannot reach gives `locator-unusable` whatever `onDemand` says. `local` and `remote` locators are treated alike. `onDemand` is a fact about the operator's entry, as `readOnly` is: no property the specification or an extension defines on a manifest or a container states it, and content in a repository that says so is inert (in the spirit of [R2] and [R8]). Through an entry whose `onDemand` is `true`, a repository that reports a different id from the entry's has the outcome `repository-absent` in place of `id-mismatch`; the implementation MUST fail the resolution or write and MUST NOT read from, write to or use the id of the repository that answered.
+
+**[R19]** *(`ext:registry`; Revision 13)* An implementation that routes writes MUST refuse a write to a repository whose resolution is `repository-absent`, writing nothing, with `repository-absent`. In [R17]'s order of refusals, and in the order in which [R5] outcomes that hold together are reported, `repository-absent` takes the place of `locator-unusable`; the two never hold together.
 
 
 ##### Conformance Rules (RFC-049): the registry document
