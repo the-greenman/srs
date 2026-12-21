@@ -250,6 +250,8 @@ When an implementation accepts, imports, or validates a Relation:
 
 **E3 — Irreflexivity.** If `irreflexive: true`, a Relation where `sourceInstanceId == targetInstanceId` is invalid.
 
+> **Amended by RFC-062 (effective at `dataModelRevision` 14).** E3 reads: If `irreflexive: true`, a Relation whose two endpoint Addresses are equal (RFC-049 [R12]) is invalid. Within one repository this is `sourceInstanceId == targetInstanceId`; an endpoint in another repository is never equal to a local one (RFC-062 D3).
+
 **E4 — Semantic object type constraints.** If `allowedSourceTypes` is present, the source instance's `semanticObjectType` must be in that list. Same for `allowedTargetTypes`. If `requireSameSemanticObjectType: true`, both must match.
 
 All other constraint types (cardinality, transitivity, symmetry, lifecycle) are not required by this RFC.

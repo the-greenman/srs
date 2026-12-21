@@ -1,0 +1,18 @@
+{
+  "instanceId": "b9ec6150-8e0b-48b8-884f-cc5161df2858",
+  "typeId": "6655e3fb-6f4c-450e-a9c2-b2f5711fef92",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "mechanism",
+  "fieldValues": {
+    "title": "Conformance Rules (RFC-062): writing a cross-repository relation",
+    "content": "**[R6]** *(Core; revision 14)* A relation-creating request's target is the holder; RFC-049 [R16] and [R17] apply to the holder and never to an endpoint's repository. The operation MUST refuse, writing nothing, a relation with two foreign ends (`relation-not-local`). When the foreign end's repository is in its boundary, it MUST resolve the end before writing; it MUST refuse, writing nothing, on `target-not-found`; on `id-mismatch`, `revision-unsupported`, `locator-unusable` or `repository-absent` it MUST write and MUST return the outcome to the caller as a warning; on a resolved end whose Type fails `requireSameType` it MUST write and MUST return `foreign-endpoint-type-mismatch` as a warning. When the repository is outside its boundary, it MUST write and MUST return `not-in-boundary` as a warning. It writes only the holder. It checks in this order and returns the first refusal: `relation-not-local`; the holder's own checks as for any relation (the local endpoint, RFC-038 [R13]; the relation type and its `status`); then the foreign end's resolution.\n\nOutcomes of resolving the foreign end, for a validator ([R4]) and a creating operation ([R6]):\n\n| Outcome | Validator | Creating operation |\n|---|---|---|\n| resolves | nothing | writes |\n| `target-not-found` | warning `foreign-endpoint-unresolved` | **refuses**, writes nothing |\n| `id-mismatch`, `revision-unsupported`, `locator-unusable` | warning `foreign-endpoint-unresolved` | writes; returns the outcome as a warning |\n| `repository-absent` (RFC-049 [R18]), `not-in-boundary` | info at most | writes; returns the outcome as a warning |\n| resolves, fails `requireSameType` | warning `foreign-endpoint-type-mismatch` | writes; returns the warning |\n\nOnly `target-not-found` refuses a write: it is the one outcome that says the link names nothing in a repository the operator holds."
+  },
+  "createdAt": "2026-12-21T08:49:15.075540483+00:00",
+  "updatedAt": "2026-12-21T08:49:15.075545101+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

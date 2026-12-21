@@ -282,7 +282,7 @@ An RFC-026-aware validator MUST apply the following relaxations when the manifes
 
 The following remain errors regardless of slice status:
 
-- Any relation in the slice's relations collection whose `sourceInstanceId` or `targetInstanceId` is not in the slice's instance set *(amended by RFC-038 [R25] — not `instanceIndex`, which is retired per RFC-038 [R2]; I-153)*. (Dangling edges must go into `externalRelationRefs`, not the relations collection.)
+- Any relation in the slice's relations collection whose **local** endpoint (RFC-062 [R1]) is not in the slice's instance set *(amended by RFC-038 [R25] — not `instanceIndex`, which is retired per RFC-038 [R2]; I-153; and by RFC-062)*; a foreign endpoint is not tested (RFC-062 [R4]). (Dangling **local** edges must go into `externalRelationRefs`; a relation with a foreign endpoint is carried by RFC-062 [R11].)
 - Any `typeId` referenced by an included instance that does not resolve to a definition in the slice's carried packages (or, for a core definition, in the RFC-029 core package).
 - Any `fieldId` referenced by an included instance (directly or via a Type's FieldAssignment) that does not resolve to a definition in the slice's carried packages (or the RFC-029 core package).
 - Any other definition-to-definition reference in a carried package that does not resolve. The package was valid in the source, and the slice carries it unchanged together with every package its references reach.
@@ -313,6 +313,8 @@ The following remain errors regardless of slice status:
 > **[R6]** *(Amended by RFC-038 [R25] — the endpoint test resolves against the instance set, not `instanceIndex`, which is retired per RFC-038 [R2]; folded as invariant I-153.)* A conformant slice producer MUST NOT include in the slice archive's relations collection any relation with a `targetInstanceId` or `sourceInstanceId` that is not present in the slice archive's instance set. Such cross-boundary relations MUST be recorded in `slice.externalRelationRefs[]` instead.
 >
 > **[R7]** A conformant slice producer MUST populate `slice.externalRelationRefs[]` with every relation from the source repository that was excluded because exactly one endpoint fell outside the closure. This is a producer-side obligation: a consumer of the slice archive cannot verify completeness without access to the source repository. Relations where both endpoints fall outside the closure MUST NOT appear in `externalRelationRefs`.
+
+> **Amended by RFC-062 (effective at `dataModelRevision` 14).** **[R6]** gains, at its end: "A relation with an endpoint in another repository is decided by RFC-062 [R11] instead." **[R7]** gains: "Relations with an endpoint in another repository are never recorded in `externalRelationRefs` (RFC-062 [R11])."
 >
 > **[R8]** A conformant consumer MUST NOT treat a non-empty `slice.externalRelationRefs[]` as a validation error. The list is provenance data, not a defect.
 >
