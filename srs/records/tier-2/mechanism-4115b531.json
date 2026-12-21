@@ -1,0 +1,18 @@
+{
+  "instanceId": "4115b531-4411-4194-8b25-603ede7f6609",
+  "typeId": "6655e3fb-6f4c-450e-a9c2-b2f5711fef92",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "mechanism",
+  "fieldValues": {
+    "title": "Conformance Rules (RFC-049): on-demand entries",
+    "content": "**[R18]** *(`ext:registry`; Revision 13)* A `repository` registry entry MAY carry `onDemand` (boolean; absent means `false`); an `onDemand` that is not a boolean makes the entry `entry-malformed` ([R15]). Resolution through an entry whose locator's mode and URL scheme the implementation can reach, and whose locator does not lead to a repository (nothing answers, or what answers is not a conforming repository reporting a `repositoryId`), has the outcome `repository-absent` when the entry's `onDemand` is `true` and `locator-unusable` otherwise. A locator whose mode or URL scheme the implementation cannot reach gives `locator-unusable` whatever `onDemand` says. `local` and `remote` locators are treated alike. `onDemand` is a fact about the operator's entry, as `readOnly` is: no property the specification or an extension defines on a manifest or a container states it, and content in a repository that says so is inert (in the spirit of [R2] and [R8]). Through an entry whose `onDemand` is `true`, a repository that reports a different id from the entry's has the outcome `repository-absent` in place of `id-mismatch`; the implementation MUST fail the resolution or write and MUST NOT read from, write to or use the id of the repository that answered.\n\n**[R19]** *(`ext:registry`; Revision 13)* An implementation that routes writes MUST refuse a write to a repository whose resolution is `repository-absent`, writing nothing, with `repository-absent`. In [R17]'s order of refusals, and in the order in which [R5] outcomes that hold together are reported, `repository-absent` takes the place of `locator-unusable`; the two never hold together."
+  },
+  "createdAt": "2026-12-21T00:08:40.746927413+00:00",
+  "updatedAt": "2026-12-21T00:08:40.746931480+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}
