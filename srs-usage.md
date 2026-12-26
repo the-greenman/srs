@@ -942,7 +942,7 @@ The command returns an error (`"already a com.semanticops.core/purpose record; n
 
 ### Documents below the current revision
 
-Opening a `.srsj` or `.srs` whose `dataModelRevision` is below the current one migrates it in memory (srs-rust#1444). The stored file is not changed. Two things follow:
+Opening a `.srsj` whose `dataModelRevision` is below the current one migrates it in memory (srs-rust#1444). The stored file is not changed. Two things follow:
 
 | Code | Where | Meaning |
 |---|---|---|
@@ -950,6 +950,8 @@ Opening a `.srsj` or `.srs` whose `dataModelRevision` is below the current one m
 | `migration-required-before-write` | error code on every write | The document is only migrated in memory, so a write is refused rather than silently saving it at a newer revision. The stored file stays byte-unchanged. |
 
 To clear both, run `srs repo migrations --repo <path>` to see what is needed, then `srs repo apply-migration --id <id> --repo <path>`, and repeat until none is needed (an applied step can make a later one applicable), then retry the write.
+
+A `.srs` archive opened through the library or the WASM binding is migrated in memory in the same way. The CLI cannot open one with `--repo`, so these commands do not apply to it.
 
 ### Listing All Migrations
 
