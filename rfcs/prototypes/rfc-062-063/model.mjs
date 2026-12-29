@@ -119,13 +119,13 @@ class Repo {
 const steward = { actor: { kind: "human", id: "steward" } };
 const bind = (domain, rec, bound_id, issuer = "host", evidence = "steward's word") => {
   const b = domain.create(steward, { type: "binding", bound_id, issuer, evidence });
-  domain.relate(steward, { relationType: "binds", sourceInstanceId: b.instanceId, targetInstanceId: rec.instanceId }); return b;
+  domain.relate(steward, { relationType: "com.semanticops.identity/binds", sourceInstanceId: b.instanceId, targetInstanceId: rec.instanceId }); return b;
 };
 const identity = (domain, kind, actor_id, ids = [], state = "active") => {
   const rec = domain.create(steward, { type: "identity", actor_kind: kind, actor_id, state });
   ids.forEach((id) => bind(domain, rec, id)); return rec;
 };
-const bindingsOf = (domain, rec) => [...domain.relations.values()].filter((r) => r.relationType === "binds" && r.targetInstanceId === rec.instanceId).map((r) => domain.instances.get(r.sourceInstanceId));
+const bindingsOf = (domain, rec) => [...domain.relations.values()].filter((r) => r.relationType === "com.semanticops.identity/binds" && r.targetInstanceId === rec.instanceId).map((r) => domain.instances.get(r.sourceInstanceId));
 const binding = (domain, rec, id) => bindingsOf(domain, rec).find((b) => b.bound_id === id);
 const revoke = (domain, rec, id, at = now()) => { binding(domain, rec, id).revoked_at = at; };
 const keysOf = (domain, rec) => [rec.actor_id, ...bindingsOf(domain, rec).map((b) => b.bound_id)];
@@ -134,8 +134,8 @@ function affirm(domain, rec) {
   if (accepted(domain).some((o) => o !== rec && keysOf(domain, o).some((k) => keysOf(domain, rec).includes(k)))) refuse("binding-collision");
   rec.state = "active"; return rec;
 }
-const homedAt = (domain, rec, home, homeRec, boundary) => domain.relate(steward, { relationType: "homed-at", sourceInstanceId: rec.instanceId, targetRepositoryId: home.id, targetInstanceId: homeRec.instanceId }, { boundary });
-const actsFor = (domain, agent, person) => domain.relate(steward, { relationType: "acts-for", sourceInstanceId: agent.instanceId, targetInstanceId: person.instanceId });
+const homedAt = (domain, rec, home, homeRec, boundary) => domain.relate(steward, { relationType: "com.semanticops.identity/homed-at", sourceInstanceId: rec.instanceId, targetRepositoryId: home.id, targetInstanceId: homeRec.instanceId }, { boundary });
+const actsFor = (domain, agent, person) => domain.relate(steward, { relationType: "com.semanticops.identity/acts-for", sourceInstanceId: agent.instanceId, targetInstanceId: person.instanceId });
 // ID-2/ID-3: by id alone, from this domain's accepted records. `at` is the instance's own time (a claim).
 function resolve(domain, actor, at) {
   const hits = accepted(domain).filter((i) => keysOf(domain, i).includes(actor.id));
@@ -148,13 +148,13 @@ function read(domain, stamp) {
   const actor = resolve(domain, stamp).identity;
   if (!stamp.onBehalfOf) return { actor, delegation: "not-claimed" };
   const principal = resolve(domain, stamp.onBehalfOf).identity;
-  const backed = actor && principal && [...domain.relations.values()].some((r) => r.relationType === "acts-for" && r.sourceInstanceId === actor.instanceId && r.targetInstanceId === principal.instanceId);
+  const backed = actor && principal && [...domain.relations.values()].some((r) => r.relationType === "com.semanticops.identity/acts-for" && r.sourceInstanceId === actor.instanceId && r.targetInstanceId === principal.instanceId);
   return { actor, principal, delegation: backed ? "backed" : "unbacked" };
 }
 // What the home now says that this domain has not accepted: differences, never effects.
 function homeDiff(domain, boundary) {
   const out = [];
-  for (const r of domain.relations.values()) if (r.relationType === "homed-at" && boundary.has(r.targetRepositoryId)) {
+  for (const r of domain.relations.values()) if (r.relationType === "com.semanticops.identity/homed-at" && boundary.has(r.targetRepositoryId)) {
     const home = boundary.get(r.targetRepositoryId), mine = domain.instances.get(r.sourceInstanceId), theirs = home.instances.get(r.targetInstanceId);
     const hb = bindingsOf(home, theirs), mb = bindingsOf(domain, mine);
     const added = hb.filter((b) => b.revoked_at === undefined && !mb.some((m) => m.bound_id === b.bound_id)).map((b) => b.bound_id);
@@ -341,7 +341,7 @@ scenario("ID-3 a lost home, a rebuilt home, and a false home", () => {
   const m = identity(lth, "human", "id-ana", ["github:1001"], "proposed"); homedAt(lth, m, home, h, new Map([[home.id, home]])); affirm(lth, m);
   assert.equal(resolve(lth, { kind: "human", id: "id-ana" }).identity, m);              // home gone: nothing changes
   const home2 = new Repo(); const h2 = identity(home2, "human", "id-ana", ["github:1001"]);
-  for (const [id, r] of lth.relations) if (r.relationType === "homed-at") lth.relations.delete(id);
+  for (const [id, r] of lth.relations) if (r.relationType === "com.semanticops.identity/homed-at") lth.relations.delete(id);
   homedAt(lth, m, home2, h2, new Map([[home2.id, home2]]));
   assert.equal(lth.validate().length, 0);
   const fake = new Repo(); const f = identity(fake, "human", "id-ana", ["github:6666"]);
@@ -447,7 +447,7 @@ scenario("3P writing to a repository whose domain is someone else's", () => {
   const ours = new Repo(), theirs = new Repo(), repo = new Repo();           // our domain, their domain, their content repository
   const ana = identity(ours, "human", "id-ana"), claude = identity(ours, "ai", "id-claude", ["claude-code"]); actsFor(ours, claude, ana);
   const st = identity(theirs, "human", "id-their-steward", ["steward"]), stewardRole = theirs.create(steward, { type: "role", name: "steward" });
-  theirs.relate(steward, { relationType: "holds-role", sourceInstanceId: st.instanceId, targetInstanceId: stewardRole.instanceId });
+  theirs.relate(steward, { relationType: "com.semanticops.identity/holds-role", sourceInstanceId: st.instanceId, targetInstanceId: stewardRole.instanceId });
   // (b) We push from our own host: it stamps what we configured. SRS accepts it (ID-1); access is the git host's business.
   const session = { actor: { kind: "ai", id: "claude-code", onBehalfOf: { kind: "human", id: "id-ana" } } };
   const theirRec = repo.create({ actor: { kind: "human", id: "id-their-steward" } }, { title: "their record" });
@@ -467,7 +467,7 @@ scenario("3P writing to a repository whose domain is someone else's", () => {
   const self = identity(theirs, "ai", "id-claude", ["claude-code"], "proposed");
   theirs.update(session, self.instanceId, { state: "active" });               // not the steward, but the write succeeds
   assert.equal(read(theirs, ourRec.createdBy).actor, self);                   // ...and resolution now counts it
-  const acceptedBySteward = (rec) => { const who = resolve(theirs, rec.updatedBy ?? rec.createdBy).identity; return !!who && [...theirs.relations.values()].some((r) => r.relationType === "holds-role" && r.sourceInstanceId === who.instanceId && r.targetInstanceId === stewardRole.instanceId); };
+  const acceptedBySteward = (rec) => { const who = resolve(theirs, rec.updatedBy ?? rec.createdBy).identity; return !!who && [...theirs.relations.values()].some((r) => r.relationType === "com.semanticops.identity/holds-role" && r.sourceInstanceId === who.instanceId && r.targetInstanceId === stewardRole.instanceId); };
   assert.equal(acceptedBySteward(self), false); assert.equal(acceptedBySteward(m), true);
   finding("identity spec (Governance) — who may affirm", "The spec says the steward affirms, and that 'whoever controls the domain repository is its steward'. So anyone with write access to a domain repository can set a record active, their own included, and resolution counts it. `updatedBy` (RFC-063 Ruling 2) now makes the check possible: a record counts as accepted only if the change that accepted it was made by an identity holding the steward role, read from the record's own stamp. That is a claim until signed, but it turns 'has write access' into 'visibly not the steward'. The spec should state it as a rule and show a record accepted by anyone else as not accepted.");
 });
