@@ -1504,7 +1504,7 @@ cell:identity
 cell:conformance
 -->
 
-**Dependency Refs**: Builds on RFC-046 (Accepted), RFC-049 (Implemented), RFC-003 (Accepted, [C5] canonical JSON) and rfc-decision-16b20c56. Companions: RFC-062 (Accepted) and the SRS Identity Layer (identity/, srs#1108). Refines rfc-decision-d5524758. Consults rfc-decision-2a1e1590, rfc-decision-7caca3a1, rfc-decision-c20fcff8.
+**Dependency Refs**: Builds on RFC-046 (Accepted), RFC-049 (Implemented), RFC-003 (Accepted, [C5] canonical JSON) and rfc-decision-16b20c56. Companions: RFC-062 (Implemented) and the SRS Identity Layer (identity/, srs#1108). Refines rfc-decision-d5524758. Consults rfc-decision-2a1e1590, rfc-decision-7caca3a1, rfc-decision-c20fcff8.
 
 **Proposal Artifact Path**: rfcs/rfc-063-identity-anchors.md
 
