@@ -195,7 +195,7 @@ The bump follows the established revision choreography:
 
 > **[R1]** An `Actor` MUST have a `kind` of `human` or `ai` and a non-empty string `id`, MAY have a string `name`, and MUST NOT have any other property. The `$defs/Actor` entries in `record.json`, `note.json` and `relation.json` MUST be byte-identical.
 
-> **Amended by RFC-063 (effective at `dataModelRevision` 15).** **[R1]** reads: "An `Actor` MUST have a `kind` of `human` or `ai` and a non-empty string `id`, MAY have a string `name`, MAY have an `onBehalfOf`, and MUST NOT have any other property. An `onBehalfOf` MUST be an `Actor` that has no `onBehalfOf` of its own, and MUST NOT have the same `id` as the Actor that holds it. The `$defs/Actor` entries in `record.json`, `note.json` and `relation.json` MUST be byte-identical." A stored Actor that breaks the self-delegation rule is the error `actor-self-delegation` (RFC-063 [R7]).
+> **Amended by RFC-063 (effective at RFC-063's `dataModelRevision`, numbered when it lands).** **[R1]** reads: "An `Actor` MUST have a `kind` of `human` or `ai` and a non-empty string `id`, MAY have a string `name`, MAY have an `onBehalfOf`, and MUST NOT have any other property. An `onBehalfOf` MUST be an `Actor` that has no `onBehalfOf` of its own, and MUST NOT have the same `id` as the Actor that holds it. The `$defs/Actor` entries in `record.json`, `note.json` and `relation.json` MUST be byte-identical." A stored Actor that breaks the self-delegation rule is the error `actor-self-delegation` (RFC-063 [R7]).
 >
 > **[R2]** `createdBy` is OPTIONAL on Record, Note and Relation. Its absence MUST NOT make an instance invalid, and an implementation MUST NOT infer an actor for an instance that lacks it.
 >
@@ -209,11 +209,11 @@ The bump follows the established revision choreography:
 >
 > **[R7]** An application that compares Actors MUST compare by `id` alone, using exact string equality, and MUST NOT treat `name` as identity. This rule constrains applications; no rule of the standard compares Actors ([R8]).
 
-> **Amended by RFC-063 (effective at `dataModelRevision` 15).** **[R7]** reads: "An application that compares Actors MUST compare by `id` alone, using exact string equality, and MUST NOT treat `name` as identity. This rule constrains applications; no rule of the standard compares Actors ([R8]), except RFC-063 [R7]'s test that an `onBehalfOf` does not repeat its holder's `id`."
+> **Amended by RFC-063 (effective at RFC-063's `dataModelRevision`, numbered when it lands).** **[R7]** reads: "An application that compares Actors MUST compare by `id` alone, using exact string equality, and MUST NOT treat `name` as identity. This rule constrains applications; no rule of the standard compares Actors ([R8]), except RFC-063 [R7]'s test that an `onBehalfOf` does not repeat its holder's `id`."
 >
 > **[R8]** No validation or conformance outcome defined by this standard MAY depend on the presence or value of `createdBy`, other than the rules of this RFC that govern `createdBy` itself: [R1], [R3]–[R6], [R10] and [R13]. *(A design constraint, checked by inspection of the rules, not by a fixture.)*
 
-> **Amended by RFC-063 (effective at `dataModelRevision` 15).** **[R8]** reads: "No validation or conformance outcome defined by this standard MAY depend on the presence or value of `createdBy`, other than the rules of this RFC that govern `createdBy` itself: [R1], [R3]–[R6], [R10] and [R13], and the rules of RFC-063 that govern the Actor shape: [R7] and [R10]."
+> **Amended by RFC-063 (effective at RFC-063's `dataModelRevision`, numbered when it lands).** **[R8]** reads: "No validation or conformance outcome defined by this standard MAY depend on the presence or value of `createdBy`, other than the rules of this RFC that govern `createdBy` itself: [R1], [R3]–[R6], [R10] and [R13], and the rules of RFC-063 that govern the Actor shape: [R7] and [R10]."
 >
 > **[R9]** The Actor `kind` values and the actor values of `FieldMeta.source` are one vocabulary. A change to either MUST change both.
 >

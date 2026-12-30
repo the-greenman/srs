@@ -314,7 +314,7 @@ The following remain errors regardless of slice status:
 >
 > **[R7]** A conformant slice producer MUST populate `slice.externalRelationRefs[]` with every relation from the source repository that was excluded because exactly one endpoint fell outside the closure. This is a producer-side obligation: a consumer of the slice archive cannot verify completeness without access to the source repository. Relations where both endpoints fall outside the closure MUST NOT appear in `externalRelationRefs`.
 
-> **Amended by RFC-062 (effective at `dataModelRevision` 14).** **[R6]** gains, at its end: "A relation with an endpoint in another repository is decided by RFC-062 [R11] instead." **[R7]** gains: "Relations with an endpoint in another repository are never recorded in `externalRelationRefs` (RFC-062 [R11])."
+> **Amended by RFC-062 (effective at `dataModelRevision` 13).** **[R6]** gains, at its end: "A relation with an endpoint in another repository is decided by RFC-062 [R11] instead." **[R7]** gains: "Relations with an endpoint in another repository are never recorded in `externalRelationRefs` (RFC-062 [R11])."
 >
 > **[R8]** A conformant consumer MUST NOT treat a non-empty `slice.externalRelationRefs[]` as a validation error. The list is provenance data, not a defect.
 >

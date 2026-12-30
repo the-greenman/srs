@@ -45,7 +45,7 @@ An identity has a display `name`, an `actor_kind` (human or ai) and a `descripti
 
 The stamp is the identity's own testimony about what it made. The host writes `createdBy` at creation, and nobody changes it afterwards (RFC-046); it writes `updatedBy` at every update, naming the last change's writer (RFC-063). When an agent acts for someone, the stamp's Actor names that person too, in `onBehalfOf` (RFC-063). Everything this specification says about who made or changed something starts from the stamp, and treats it as a claim until a signing profile verifies it.
 
-**Notes**: `updatedBy` and `onBehalfOf` are in RFC-063 (Rulings 1 and 2, option (b), 2026-12-20; accepted 2026-12-21) and land with its revision step, 15; until a corpus reaches it, stamps carry `createdBy` alone.
+**Notes**: `updatedBy` and `onBehalfOf` are in RFC-063 (Rulings 1 and 2, option (b), 2026-12-20; accepted 2026-12-21) and land with its revision step, numbered when it lands; until a corpus reaches it, stamps carry `createdBy` alone.
 
 ##### Writes without a stamp
 
@@ -180,7 +180,7 @@ An agent that acts because a person told it to acts **under instruction**, and t
 
 `createdBy` is set only at creation and never changed (RFC-046), so a write that went unstamped, or was stamped with the wrong id, cannot be repaired in place. The identity layer can instead let the domain's steward **state** who made it: a relation held by the domain repository from the instance (in its own repository, a cross-repository end, RFC-062) to the identity record. It is a claim, like a resolved stamp (ID-2), never an edit to `createdBy`, and where it disagrees with a stamp both stay visible. muSrs did this by hand on 2026-11-24 with `authored-by` relations to a stand-in role; this would make it one standard construct.
 
-**Notes**: Proposed, not yet in the package: it needs a relation type (for example `attributed-to`) and depends on RFC-062 (accepted 2026-12-21, revision 14). A stamp travels with its instance into every copy; an attribution after the fact does not. It names the instance by its Address, and a slice or re-identified copy of the content repository holds a different Address, so the copy's instance is unattributed again unless a reader follows the copy back to its origin. Owner, 2026-11-24: where we do not always catch these, we should be able to retrospectively fix them (srs-programme vignette b6aaba09).
+**Notes**: Proposed, not yet in the package: it needs a relation type (for example `attributed-to`) and depends on RFC-062 (accepted 2026-12-21, revision 13). A stamp travels with its instance into every copy; an attribution after the fact does not. It names the instance by its Address, and a slice or re-identified copy of the content repository holds a different Address, so the copy's instance is unattributed again unless a reader follows the copy back to its origin. Owner, 2026-11-24: where we do not always catch these, we should be able to retrospectively fix them (srs-programme vignette b6aaba09).
 
 
 
