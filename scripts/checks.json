@@ -585,8 +585,8 @@
       "args": [],
       "tier": "pinned-cli",
       "cell": "conformance",
-      "governing": "srs#180; I-20, I-88, I-98, I-100, mechanism-eec1e40c (Resolution invariants)",
-      "description": "Every scenario in conformance/relations/scenarios.json holds against the pinned srs CLI on a fresh copy of conformance/relations/fixture-repo: dangling endpoints and unresolvable relation types refused on write, a containerId as a relation endpoint refused (I-20), a hard requiresRelation transition refused until satisfied and allowed after (I-98), an advisory one allowed with a warning at rest (I-100), a sourceRole outside the closed set refused (I-88). Pending cases must name an srs-rust issue. The runner also alters two expectations in memory and requires the run to fail, so the check cannot pass vacuously."
+      "governing": "srs#180; I-20, I-88, I-98, I-100, mechanism-eec1e40c (Resolution invariants); RFC-062 (srs#1112)",
+      "description": "Every scenario in conformance/relations/scenarios.json holds against the pinned srs CLI on a fresh copy of conformance/relations/fixture-repo: dangling endpoints and unresolvable relation types refused on write, a containerId as a relation endpoint refused (I-20), a hard requiresRelation transition refused until satisfied and allowed after (I-98), an advisory one allowed with a warning at rest (I-100), a sourceRole outside the closed set refused (I-88). Every scenario in conformance/relations/cross-repository-scenarios.json holds too (RFC-062 [R1]-[R6], [R8]-[R11]: links into another repository, some against a server that holds a second copy of the fixture under another id). Pending cases must name an srs-rust issue. release-drift.yml runs this check. The runner also alters expectations of both files in memory and requires the run to fail, so the check cannot pass vacuously."
     },
     {
       "id": "governance-seed-root-container",
