@@ -252,7 +252,7 @@ Each rule names its conformance class: **Core** (Foundation group), **`ext:repos
 >
 > **[R11]** *(Core)* An Address whose `repositoryId` is outside the boundary, whose resolution fails, or whose space the implementation does not support is still a valid Address. Failure to resolve it is a resolution result and MUST NOT make the record, relation or other construct that holds it invalid, and an implementation that rewrites a construct holding an Address MUST write the Address unchanged.
 
-> **Amended by RFC-062 (effective at `dataModelRevision` 14).** **[R11]** gains: "A stored `repositoryId` equal to the holding repository's own id is a local reference; a copy that gives the repository a new id rebinds it by writing it absent (RFC-062 [R8])."
+> **Amended by RFC-062 (effective at `dataModelRevision` 13).** **[R11]** gains: "A stored `repositoryId` equal to the holding repository's own id is a local reference; a copy that gives the repository a new id rebinds it by writing it absent (RFC-062 [R8])."
 >
 > **[R12]** *(Core)* Two Addresses are equal when they have the same space, the same `repositoryId` (an absent one standing for the repository that holds the Address, [R13]) and the same identity components; in the `document` space, when `recordId` is present, `containerId` is context and does not take part. A context is still checked when the Address is resolved, so of two equal Addresses the one whose container does not hold the record resolves to `target-not-found` ([R5]): equality says what is named, resolution says whether the context given is right. Address equality says which repository's copy is meant; it does not define record identity, which is the `instanceId` wherever a record is held.
 >

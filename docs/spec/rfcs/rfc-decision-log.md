@@ -3107,3 +3107,36 @@ SETTLED BY EXISTING RFCs, no change needed. Upgrade is in place in the same pack
 1. A corpus that cannot be migrated promptly needs attributed writers, such as another group's repository we may write to but do not migrate. *Checked at:* the revision 15 rollout.
 
 
+**Title**: A data revision takes its number when its work is ready; cross-repository relations take revision 13
+
+**Status**: Accepted
+
+**Decision Date**: 2026-12-30
+
+**Decision Rationale**: A number reserved for a draft makes every accepted change behind it wait for that draft. RFC-062 is accepted and its migration only re-stamps, so nothing in it depends on the container redesign.
+
+**Decision**: A `dataModelRevision` number is given to a change when its work is ready to land, so finished work never waits behind unfinished work. Cross-repository relations (RFC-062) take revision 13, directly after 12. The container redesign (RFC-058 to RFC-061, Draft) takes a later number, not fixed until its work is ready.
+
+**Scope**: The numbering and order of `dataModelRevision` steps. Replaces the owner's answer of 2026-12-20 that put RFC-062 at 14 and kept 13 for RFC-058 to RFC-061 (RFC-062 Revision 9). No rule of RFC-062 changes. The number 15 in the decision records on RFC-063 that this record refines was fixed in the same sequence and no longer holds; their positions stand. The owner did not rule on RFC-063 by name.
+
+**Governing Values**:
+- evolution
+- practical-expression
+
+**Project Phase**: formation
+
+**Alternatives Considered**: Keep 13 reserved for RFC-058 to RFC-061 and RFC-062 at 14 (the ruling of 2026-12-20): a corpus could then reach 14 only through 13, so links would wait for the container redesign.
+
+**Accepted Costs**: One more switch-over of every repository when the container redesign lands. Texts that named a number for work not yet ready have to be corrected.
+
+**Evidence**:
+- srs-programme vignette f0cad122 (owner ruling, 2026-12-30)
+- srs-programme vignette ddd4133e (the ruling of 2026-12-20 it replaces, answer 3)
+- the-greenman/srs#1106 (RFC-062)
+- rfcs/rfc-062-cross-repository-relations.md, Revision 11
+- rfcs/rfc-063-identity-anchors.md, Revision 14
+
+**Review Trigger**:
+1. The container redesign has to undo something the cross-repository relations put in place. *Checked at:* the freeze of RFC-058 to RFC-061.
+
+
