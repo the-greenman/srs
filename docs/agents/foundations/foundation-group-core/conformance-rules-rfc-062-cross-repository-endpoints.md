@@ -2,11 +2,11 @@
 
 > A Relation may name an endpoint in another repository (RFC-062, dataModelRevision 13).
 
-Specification: SRS 2.0-draft, data model revision 12. Part of the [SRS specification index](/llms.txt). Up: [Foundation Group (Core)](/agents/foundations/foundation-group-core.md).
+Specification: SRS 2.0-draft, data model revision 13. Part of the [SRS specification index](/llms.txt). Up: [Foundation Group (Core)](/agents/foundations/foundation-group-core.md).
 
 A Relation may name an endpoint in another repository (RFC-062, `dataModelRevision` 13). Every installed relation type may cross, `contains` and `precedes` included, and no actor is required (owner rulings, 2026-12-20).
 
-**[R1]** *(Core; revision 13)* A Relation MAY carry `sourceRepositoryId` and `targetRepositoryId`, each a UUID naming the `manifest.repositoryId` of the repository holding that endpoint's instance, compared without regard to case. An absent property, or one equal to the holder's id, makes that endpoint **local**; otherwise it is **foreign**. The holder is the repository whose `relations/` tree contains the relation. Each endpoint is the `document`-space Address `{repositoryId, recordId}`, with `recordId` its instance id.
+**[R1]** *(Core; revision 13)* A Relation MAY carry `sourceRepositoryId` and `targetRepositoryId`, each a UUID naming the `manifest.repositoryId` of the repository holding that endpoint's instance, compared without regard to case. An absent property, or one equal to the holder's id, makes that endpoint **local**; otherwise it is **foreign**. The holder is the repository whose `relations/` tree contains the relation. Each endpoint is the `document`-space Address `{repositoryId, recordId}`, with `recordId` its instance id. A foreign endpoint whose repository id or instance id is not a UUID is invalid: an error, `relation-foreign-id-malformed`.
 
 **[R2]** *(Core; revision 13)* At most one endpoint of a Relation MAY be foreign. A relation with two foreign endpoints is invalid: an error, `relation-not-local`.
 

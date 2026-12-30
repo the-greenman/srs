@@ -2,7 +2,7 @@
 
 > Record and Note carry an optional updatedBy Actor beside updatedAt (RFC-063 Change G, from its dataModelRevision).
 
-Specification: SRS 2.0-draft, data model revision 12. Part of the [SRS specification index](/llms.txt). Up: [Foundation Group (Core)](/agents/foundations/foundation-group-core.md).
+Specification: SRS 2.0-draft, data model revision 13. Part of the [SRS specification index](/llms.txt). Up: [Foundation Group (Core)](/agents/foundations/foundation-group-core.md).
 
 Record and Note carry an optional `updatedBy` Actor beside `updatedAt` (RFC-063 Change G, from its `dataModelRevision`). Relation carries none: its claim cannot change, and edits to its annotations stay unattributed.
 

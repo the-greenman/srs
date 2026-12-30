@@ -2,7 +2,7 @@
 
 > An Actor may carry onBehalfOf, the actor it acted for, supplied by the host with the session actor and never by a request (RFC-063 Change F, from its dataModelRevision).
 
-Specification: SRS 2.0-draft, data model revision 12. Part of the [SRS specification index](/llms.txt). Up: [Foundation Group (Core)](/agents/foundations/foundation-group-core.md).
+Specification: SRS 2.0-draft, data model revision 13. Part of the [SRS specification index](/llms.txt). Up: [Foundation Group (Core)](/agents/foundations/foundation-group-core.md).
 
 An Actor may carry `onBehalfOf`, the actor it acted for, supplied by the host with the session actor and never by a request (RFC-063 Change F, from its `dataModelRevision`). It is testimony of whom the act was for, never of entitlement.
 

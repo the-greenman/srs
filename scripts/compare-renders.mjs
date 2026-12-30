@@ -114,7 +114,7 @@ export function compareRenders(base, cand) {
   return out;
 }
 
-function checkout(c, work) {
+function checkout(c, work, cli) {
   if (!c.repository) return resolve(REPO, c.path);
   const dir = join(work, c.id.replace(/[^a-z0-9-]/gi, "_"));
   mkdirSync(dir, { recursive: true });
@@ -124,7 +124,16 @@ function checkout(c, work) {
   const f = git("fetch", "--depth", "1", "origin", c.commit);
   if (f.status !== 0) throw new Error(`cannot fetch ${c.repository}@${c.commit}: ${f.stderr.trim()}`);
   git("checkout", "-q", "FETCH_HEAD");
-  return resolve(dir, c.path);
+  // A fixed commit keeps the dataModelRevision it was made at, and the pin refuses an older one, so
+  // the throwaway clone is moved with the pin's own migrations before anything is rendered.
+  const repo = resolve(dir, c.path);
+  let pending = [];
+  try { pending = JSON.parse(run(cli, repo, ["composition", "list"]).stdout).errors?.[0]?.details?.pending ?? []; } catch { /* renderAll reports it */ }
+  for (const id of pending) {
+    const r = run(cli, repo, ["repo", "apply-migration", "--id", id]);
+    if (!/^\{"ok":true/.test(r.stdout)) throw new Error(`cannot migrate ${c.id} (${id}): ${r.stdout.slice(0, 300) || r.stderr}`);
+  }
+  return repo;
 }
 
 function main() {
@@ -147,7 +156,7 @@ function main() {
     if (c.repository && argv.includes("--no-external")) { rows.push(`${c.id}: skipped (--no-external)`); continue; }
     const problems = [];
     let repo;
-    try { repo = checkout(c, work); } catch (e) { rows.push(`${c.id}: FAIL ${e.message}`); failed = true; continue; }
+    try { repo = checkout(c, work, baseCli); } catch (e) { rows.push(`${c.id}: FAIL ${e.message}`); failed = true; continue; }
     if (!existsSync(join(repo, "manifest.json"))) { rows.push(`${c.id}: FAIL no manifest.json at ${c.path}`); failed = true; continue; }
     const first = renderAll(baseCli, repo), second = renderAll(baseCli, repo);
     const unstable = Object.keys(first).filter((k) => first[k] !== second[k]);

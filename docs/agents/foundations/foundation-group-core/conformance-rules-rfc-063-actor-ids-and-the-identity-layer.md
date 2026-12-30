@@ -2,7 +2,7 @@
 
 > What SRS core guarantees an identity layer (RFC-063).
 
-Specification: SRS 2.0-draft, data model revision 12. Part of the [SRS specification index](/llms.txt). Up: [Foundation Group (Core)](/agents/foundations/foundation-group-core.md).
+Specification: SRS 2.0-draft, data model revision 13. Part of the [SRS specification index](/llms.txt). Up: [Foundation Group (Core)](/agents/foundations/foundation-group-core.md).
 
 What SRS core guarantees an identity layer (RFC-063). `Actor.id` is opaque to SRS; an identity layer, such as the SRS Identity Layer (`identity/`), says what an id stands for.
 

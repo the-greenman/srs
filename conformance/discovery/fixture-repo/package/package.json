@@ -45,7 +45,7 @@
     "types/byline.json"
   ],
   "createdAt": "2026-06-27T00:00:00Z",
-  "dataModelRevision": 12,
+  "dataModelRevision": 13,
   "vocabularies": [
     "vocabularies/article-sections.json",
     "vocabularies/fixture-tags.json"

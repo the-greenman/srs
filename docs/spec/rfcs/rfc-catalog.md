@@ -1449,11 +1449,11 @@ cell:portability
 
 **RFC Number**: 062
 
-**Status**: Accepted
+**Status**: Implemented
 
 **Author**: Owner direction (decision 31e9fd27, 2026-10-16; srs-programme vignettes 3e7befaf, 53534220 and ddd4133e, 2026-12-20); drafted by Claude Code
 
-**Affected Components**: Relation (two new optional properties, sourceRepositoryId and targetRepositoryId, the repository components of its endpoint Addresses), relation validation (the dangling-endpoint rule reads local endpoints only; irreflexive tests Address equality; requireSameType on a foreign end is a warning), relation write and read operations, copies, archives and slices (RFC-026 [R6], [R7], Change E and I-153 amended), RFC-038 [R13] and [R22], RFC-005 E3, RFC-049 [R11] and its Relationship sentence, Invariant 16, and the dataModelRevision generation (12 to 13). Folded into docs/schema/2.0/relation.json, relation-type.json and the dataModelRevision description in manifest.json and srsj-envelope.json; the rules as three mechanism records in Part: Foundations; decisions D1 to D4. Revision choreography: the 12 to 13 migration lands after srs-rust support and waits for no other RFC; the pins advance afterwards.
+**Affected Components**: Relation (two new optional properties, sourceRepositoryId and targetRepositoryId, the repository components of its endpoint Addresses), relation validation (the dangling-endpoint rule reads local endpoints only; irreflexive tests Address equality; requireSameType on a foreign end is a warning), relation write and read operations, copies, archives and slices (RFC-026 [R6], [R7], Change E and I-153 amended), RFC-038 [R13] and [R22], RFC-005 E3, RFC-049 [R11] and its Relationship sentence, Invariant 16, and the dataModelRevision generation (12 to 13). Folded into docs/schema/2.0/relation.json, relation-type.json and the dataModelRevision description in manifest.json and srsj-envelope.json; the rules as three mechanism records in Part: Foundations; decisions D1 to D4. The 12 to 13 migration is registry entry rfc062-cross-repository-relations (srs-rust#1791, #1793).
 
 <!-- srs-integration:v1
 schema:relation.json
@@ -1476,7 +1476,7 @@ cell:identity
 
 **Proposal Artifact Path**: rfcs/rfc-062-cross-repository-relations.md
 
-**Content**: A Relation may name an endpoint in another repository: two optional properties, sourceRepositoryId and targetRepositoryId, give each endpoint's repository; absent means the repository that holds the relation. At most one end may be foreign. A foreign end is valid whether or not it resolves, no traversal steps through it, and a write refuses only when the foreign repository is held and the instance is not in it (target-not-found). Every relation type may cross and no actor is required. Slices carry a cross-repository relation whole when its local end is included. The data model moves to revision 13. Accepted by the owner 2026-12-21 (srs#1106) as Revision 10; Revision 11 (2026-12-30, rfc-decision-0b1a9660) moves its step from 14 to 13. Charter Check: cell:reference, cell:assertion, cell:repository, cell:portability, cell:identity; decision mode complicated.
+**Content**: A Relation may name an endpoint in another repository: two optional properties, sourceRepositoryId and targetRepositoryId, give each endpoint's repository; absent means the repository that holds the relation. At most one end may be foreign. A foreign end is valid whether or not it resolves, no traversal steps through it, and a write refuses only when the foreign repository is held and the instance is not in it (target-not-found). Every relation type may cross and no actor is required. Slices carry a cross-repository relation whole when its local end is included. The data model moves to revision 13. Accepted by the owner 2026-12-21 (srs#1106) as Revision 10; Revision 11 (2026-12-30, rfc-decision-0b1a9660) moves its step from 14 to 13; Revision 12 (2026-12-30, srs#1112) marks it Implemented and names the refusal relation-foreign-id-malformed. Charter Check: cell:reference, cell:assertion, cell:repository, cell:portability, cell:identity; decision mode complicated.
 
 
 **Title**: RFC-063: Identity anchors — what SRS core guarantees an identity layer
