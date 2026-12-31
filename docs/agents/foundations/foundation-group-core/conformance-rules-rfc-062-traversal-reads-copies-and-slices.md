@@ -2,7 +2,7 @@
 
 > [R7] (Core; revision 13) No traversal the specification defines (the contains tree, precedes chains, depends-on closure, the walk of RFC-058, Discovery, container membership) takes a step through a f…
 
-Specification: SRS 2.0-draft, data model revision 12. Part of the [SRS specification index](/llms.txt). Up: [Foundation Group (Core)](/agents/foundations/foundation-group-core.md).
+Specification: SRS 2.0-draft, data model revision 13. Part of the [SRS specification index](/llms.txt). Up: [Foundation Group (Core)](/agents/foundations/foundation-group-core.md).
 
 **[R7]** *(Core; revision 13)* No traversal the specification defines (the `contains` tree, `precedes` chains, `depends-on` closure, the walk of RFC-058, Discovery, container membership) takes a step through a foreign endpoint.
 
