@@ -2,7 +2,7 @@
 
 > [R10] (Core; RFC-063's dataModelRevision) A corpus containing any updatedBy or any onBehalfOf MUST declare RFC-063's dataModelRevision (the next free number when it lands) or later.
 
-Specification: SRS 2.0-draft, data model revision 12. Part of the [SRS specification index](/llms.txt). Up: [Foundation Group (Core)](/agents/foundations/foundation-group-core.md).
+Specification: SRS 2.0-draft, data model revision 13. Part of the [SRS specification index](/llms.txt). Up: [Foundation Group (Core)](/agents/foundations/foundation-group-core.md).
 
 **[R10]** *(Core; RFC-063's `dataModelRevision`)* A corpus containing any `updatedBy` or any `onBehalfOf` MUST declare RFC-063's `dataModelRevision` (the next free number when it lands) or later. An implementation that does not support that revision MUST refuse such a corpus and MUST NOT read it. A copy, archive unpack, `.srsj` load or bringing instances in from another copy that would place an instance carrying either into an existing corpus below that revision MUST be refused with `revision-too-old`, nothing written. A migration to that revision MUST refuse a corpus that already carries either, and MUST NOT re-stamp it.
 
