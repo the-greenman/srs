@@ -9,10 +9,10 @@
  *   node tests/render-comparison/run.mjs
  */
 import { spawnSync } from "child_process";
-import { readFileSync } from "fs";
+import { readFileSync, writeFileSync } from "fs";
 import { dirname, join, resolve } from "path";
 import { fileURLToPath } from "url";
-import { classify, compareRenders, diffJson, reachOf } from "../../scripts/compare-renders.mjs";
+import { classify, compareRenders, diffJson, failedRun, reachOf } from "../../scripts/compare-renders.mjs";
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const g4 = JSON.parse(readFileSync(join(REPO, "tests/render-comparison/differences.json"), "utf8")).lines;
@@ -44,9 +44,19 @@ expect(reachOf(nav).join() === "a,b,c", "reach must collect every instance and c
 expect(reachOf(nav).filter((id) => !new Set(reachOf(dropped)).has(id)).join() === "b", "a dropped navigation entry must lose reach");
 expect(diffJson({ a: 1 }, { a: 1 }).length === 0, "equal JSON has no differences");
 
+expect(failedRun({ status: 1, stdout: "{}" }, true) !== null, "a non-zero exit must be a failed command");
+expect(failedRun({ status: 0, stdout: '{"ok":false}' }, true) !== null, "an ok:false envelope must be a failed command");
+expect(failedRun({ status: 0, stdout: '{"ok":true}' }, true) === null, "an ok:true envelope must not be a failed command");
+expect(failedRun({ status: 0, stdout: "text" }, false) === null, "a text render that exits 0 must not be a failed command");
+
 if (process.env.SRS_CLI_PATH) {
   const r = spawnSync("node", [join(REPO, "scripts/compare-renders.mjs"), "--only", "conformance-arrangement", "--report-dir", join(process.env.TMPDIR ?? "/tmp", "render-comparison-test")], { encoding: "utf8" });
   expect(r.status === 0 && /conformance-arrangement: ok .*unexplained 0, unsigned 0/.test(r.stdout), `the pinned build compared with itself must report zero:\n${r.stdout}${r.stderr}`);
+  // An engine whose renders all fail the same way must not pass: the baseline is compared with itself.
+  const stub = join(process.env.TMPDIR ?? "/tmp", "render-comparison-broken-engine.sh");
+  writeFileSync(stub, `#!/bin/sh\nif [ "$1" = render ]; then\n  echo '{"ok":false,"command":"render composition","diagnostics":["render broken"],"errors":[{"code":"render-failed","message":"render broken"}]}'\n  exit 1\nfi\nexec "${process.env.SRS_CLI_PATH}" "$@"\n`, { mode: 0o755 });
+  const b = spawnSync("node", [join(REPO, "scripts/compare-renders.mjs"), "--only", "conformance-arrangement", "--report-dir", join(process.env.TMPDIR ?? "/tmp", "render-comparison-test-broken")], { encoding: "utf8", env: { ...process.env, SRS_CLI_PATH: stub } });
+  expect(b.status === 1 && /conformance-arrangement: FAIL .*baseline command\(s\) failed/.test(b.stdout), `an engine whose renders all fail must fail the comparison:\n${b.stdout}${b.stderr}`);
 } else problems.push("SRS_CLI_PATH is unset: export $(node scripts/fetch-pinned-srs.mjs)");
 
 if (problems.length) { console.error(problems.map((p) => `FAIL ${p}`).join("\n")); process.exit(1); }
