@@ -10,7 +10,7 @@
  *   export $(node scripts/fetch-pinned-srs.mjs)
  *   node scripts/compare-renders.mjs [--only <id>] [--no-external] [--report-dir <dir>] [--update-reach]
  *
- * Exit 0 only when every corpus read has: a deterministic baseline (two runs agree), 0 unexplained,
+ * Exit 0 only when every corpus read has: no failed render, list or navigation command, a deterministic baseline (two runs agree), 0 unexplained,
  * 0 unsigned, and reach that holds. A corpus marked `reach: "not read"` is listed, never failed.
  * Output is never filtered: a field that varies between runs fails the determinism check.
  */
@@ -85,18 +85,31 @@ function run(cli, repo, args) {
   return { status: r.status, stdout: r.stdout, stderr: r.stderr };
 }
 
-/** Every document and the navigation, as raw strings keyed by `<document>:<form>`. */
+/** True when a command answered with a failure: a non-zero exit, or a JSON envelope with `ok: false`. */
+export function failedRun(r, json) {
+  if (r.status !== 0) return `exit ${r.status}`;
+  if (!json) return null;
+  try { return JSON.parse(r.stdout).ok === false ? "ok: false" : null; } catch { return "output is not JSON"; }
+}
+
+/**
+ * Every document and the navigation, as raw strings keyed by `<document>:<form>`, plus `failures`:
+ * each command that failed (a failed render is not a document, so equal failures are not equal documents).
+ */
 function renderAll(cli, repo) {
-  const out = {};
+  const out = {}, failures = [];
+  const take = (key, r, json) => { out[key] = r.stdout; const f = failedRun(r, json); if (f) failures.push(`${key} (${f})`); };
   const list = run(cli, repo, ["composition", "list"]);
   let comps = [];
   try { comps = JSON.parse(list.stdout).payload?.compositions ?? []; } catch { throw new Error(`composition list failed: ${list.stderr || list.stdout.slice(0, 200)}`); }
+  const listFailed = failedRun(list, true);
+  if (listFailed) failures.push(`composition list (${listFailed})`);
   for (const c of comps) {
-    out[`${c.id}:json`] = run(cli, repo, ["render", "composition", "--view", c.id]).stdout;
-    out[`${c.id}:text`] = run(cli, repo, ["render", "composition", "--view", c.id, "--view-format", "text"]).stdout;
+    take(`${c.id}:json`, run(cli, repo, ["render", "composition", "--view", c.id]), true);
+    take(`${c.id}:text`, run(cli, repo, ["render", "composition", "--view", c.id, "--view-format", "text"]), false);
   }
-  out["navigation:json"] = run(cli, repo, ["repo", "navigation"]).stdout;
-  return out;
+  take("navigation:json", run(cli, repo, ["repo", "navigation"]), true);
+  return { out, failures };
 }
 
 /** Compares two render sets (document -> raw output) and returns the differences. */
@@ -158,10 +171,12 @@ function main() {
     let repo;
     try { repo = checkout(c, work, baseCli); } catch (e) { rows.push(`${c.id}: FAIL ${e.message}`); failed = true; continue; }
     if (!existsSync(join(repo, "manifest.json"))) { rows.push(`${c.id}: FAIL no manifest.json at ${c.path}`); failed = true; continue; }
-    const first = renderAll(baseCli, repo), second = renderAll(baseCli, repo);
+    const { out: first, failures: baseFailures } = renderAll(baseCli, repo), { out: second } = renderAll(baseCli, repo);
+    if (baseFailures.length) problems.push(`${baseFailures.length} baseline command(s) failed: ${baseFailures.slice(0, 3).join(", ")}`);
     const unstable = Object.keys(first).filter((k) => first[k] !== second[k]);
     if (unstable.length) problems.push(`baseline is not deterministic: ${unstable.join(", ")}`);
-    const cand = candCli === baseCli ? second : renderAll(candCli, repo);
+    const { out: cand, failures: candFailures } = candCli === baseCli ? { out: second, failures: [] } : renderAll(candCli, repo);
+    if (candFailures.length) problems.push(`${candFailures.length} candidate command(s) failed: ${candFailures.slice(0, 3).join(", ")}`);
     const { report, unexplained, unsigned } = classify(compareRenders(first, cand), existsSync(join(DIR, "signed", `${c.id}.json`)) ? JSON.parse(readFileSync(join(DIR, "signed", `${c.id}.json`), "utf8")) : null, g4);
     const nav = (s) => { try { return JSON.parse(s).payload?.navigation ?? null; } catch { return null; } };
     const baseNav = nav(first["navigation:json"]), candNav = nav(cand["navigation:json"]);
