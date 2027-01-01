@@ -310,7 +310,7 @@ A write is a separate act. It is applied to exactly one named repository, and no
 
 **[R0]** *(Core)* The `Address` is a core construct: a union of exactly three spaces, `document`, `process` and `conversation`. Every Address MAY carry one optional `repositoryId`, a repository's `manifest.repositoryId` written as a lower-case canonical UUID. A `document`-space Address MUST carry at least one of `containerId` and `recordId`, and MUST NOT carry `fieldId` without `recordId`.
 
-**[R11]** *(Core)* An Address whose `repositoryId` is outside the boundary, whose resolution fails, or whose space the implementation does not support is still a valid Address. Failure to resolve it is a resolution result and MUST NOT make the record, relation or other construct that holds it invalid, and an implementation that rewrites a construct holding an Address MUST write the Address unchanged.
+**[R11]** *(Core)* An Address whose `repositoryId` is outside the boundary, whose resolution fails, or whose space the implementation does not support is still a valid Address. Failure to resolve it is a resolution result and MUST NOT make the record, relation or other construct that holds it invalid, and an implementation that rewrites a construct holding an Address MUST write the Address unchanged. *(Amended by RFC-062.)* A stored `repositoryId` equal to the holding repository's own id is a local reference; a copy that gives the repository a new id rebinds it by writing it absent (RFC-062 [R8]).
 
 **[R12]** *(Core)* Two Addresses are equal when they have the same space, the same `repositoryId` (an absent one standing for the repository that holds the Address, [R13]) and the same identity components; in the `document` space, when `recordId` is present, `containerId` is context and does not take part. A context is still checked when the Address is resolved, so of two equal Addresses the one whose container does not hold the record resolves to `target-not-found` ([R5]): equality says what is named, resolution says whether the context given is right. Address equality says which repository's copy is meant; it does not define record identity, which is the `instanceId` wherever a record is held.
 
@@ -319,7 +319,8 @@ A write is a separate act. It is applied to exactly one named repository, and no
 
 **[R5]** *(Core)* Resolving an Address, or any read an implementation scopes by repository id, has one of these outcomes besides success, each a result of that one resolution:
 - `not-in-boundary`: the repository id is not in the implementation's boundary ([R8]), including an id whose registry entries failed at load ([R15]);
-- `locator-unusable` (only with `ext:registry`): the entry's locator mode or URL scheme is not one the implementation can reach, or it does not lead to a repository;
+- `locator-unusable` (only with `ext:registry`): the entry's locator mode or URL scheme is not one the implementation can reach, or the entry is not `onDemand` and its locator does not lead to a repository;
+- `repository-absent` (only with `ext:registry`): the entry is `onDemand`, its locator's mode and URL scheme are ones the implementation can reach, and it does not lead to a repository, or leads to one that reports a different id ([R18]);
 - `id-mismatch` (only with `ext:registry`): see [R6];
 - `revision-unsupported`: the target repository's `dataModelRevision` is above what the implementation supports, or below it and not migrated;
 - `target-not-found`: the repository resolves but the container, record or field addressed is not in it, or the record is not a member of the given container (RFC-049 Change C);
@@ -1523,6 +1524,63 @@ record {
 ```
 
 
+##### Actor
+
+Who performed an act: a `kind` (`human` or `ai`), a stable opaque `id`, an optional display `name`, and optionally `onBehalfOf`, the actor it acted for, one level only. Record, Note and Relation carry it as `createdBy`; Record and Note also as `updatedBy`, the writer of the latest change (RFC-046, RFC-063). The implementation stamps it from the session actor its host supplies, never from a request. It is testimony, never authority: it affects no validity.
+
+**Notes**: SRS never reads meaning into `id`; an identity layer, such as the SRS Identity Layer (`identity/`), says what an id stands for (RFC-063 [R1], [R2]). A host should issue ids it never reuses (RFC-063 [R5]).
+
+
+##### Conformance Rules (RFC-063): Actor ids and the identity layer
+
+What SRS core guarantees an identity layer (RFC-063). `Actor.id` is opaque to SRS; an identity layer, such as the SRS Identity Layer (`identity/`), says what an id stands for.
+
+**[R1]** *(Core)* An SRS implementation MUST NOT interpret `Actor.id` beyond RFC-046's shape, RFC-046 [R7]'s exact-string comparison and [R7]'s self-delegation test: no SRS rule resolves it, checks it against a list, or reads meaning from its form.
+
+**[R2]** *(Core)* No SRS validation or conformance outcome, and no refusal of an SRS read or write, MAY depend on an identity layer or on any outcome it defines. *(A design constraint, checked by inspection, as RFC-046 [R8].)*
+
+**[R3]** *(Core)* A repository used as a domain by an identity layer is an ordinary SRS repository: an SRS implementation MUST treat it by the same rules as any other.
+
+**[R4]** *(Core)* A change to SRS that would alter the canonical form of an unchanged instance, an instance id on copy, or a `createdBy` or `updatedBy` that the operations of RFC-046 [R6] preserve, SHOULD state that it changes what an identity layer's signatures cover. A copy that gives a repository a new `repositoryId` already changes, under RFC-062 [R8], the canonical bytes of relations that stored the old id.
+
+**[R5]** *(Core)* A host SHOULD NOT issue, as an Actor `id`, an id it has issued for a different actor. Where the host derives ids from account names that its own provider can reassign, it SHOULD derive them from the account's permanent identifier instead. *(Advice to hosts; no conformance outcome; checked by inspection.)*
+
+
+##### Conformance Rules (RFC-063): who last changed an instance
+
+Record and Note carry an optional `updatedBy` Actor beside `updatedAt` (RFC-063 Change G, from its `dataModelRevision`). Relation carries none: its claim cannot change, and edits to its annotations stay unattributed.
+
+Which writes count, by RFC-046 Change C's operations table:
+
+| RFC-046 row | Effect on `updatedBy` |
+|---|---|
+| Create a record, note or relation; any operation's new relation | Leave it **absent** on the new instance. |
+| Create a successor; graduate a note | Absent on everything the operation creates; the predecessor and the note keep theirs. A change an implementation makes to the predecessor is an update. |
+| Update a record or note (whole-object or partial), including field values, tags, `meta`, `fieldMeta`, lifecycle transitions and type-version migration | **Stamp** the session actor, or **remove** it if the session has no actor. |
+| Repository and data-model migrations and repairs; copy, pack, unpack, `.srsj` load and export, bringing instances in from another copy | **Preserve**, even where the operation rewrites `updatedAt`. |
+| Delete; container, composition, package, definition and protocol-run operations | **N/a.** |
+
+**[R6]** *(Core; RFC-063's `dataModelRevision`)* An operation in the *Update* row of the table above MUST set the changed Record's or Note's `updatedBy` to the session actor, or remove it if the session has no actor, and MUST set its `updatedAt` in the same write. An operation that creates a Record or Note MUST leave its `updatedBy` absent, and a creation request that contains `updatedBy` MUST be rejected with `actor-supplied`, nothing written. An implementation MUST ignore any `updatedBy` in an update request. The operations of RFC-046 [R6] and the migrations and repairs of the table above MUST preserve `updatedBy` exactly, including its absence, even where they rewrite `updatedAt`. Absence of `updatedBy` MUST NOT make an instance invalid, and an implementation MUST NOT infer one, including from `createdBy`. A request to one of the operations of RFC-046 [R6] MUST NOT supply or override a carried instance's `updatedBy`; one that does MUST be rejected as RFC-046 [R4] requires. Relation MUST NOT carry `updatedBy`: one in a Relation update request MUST be ignored and never written.
+
+
+##### Conformance Rules (RFC-063): the Actor shape and onBehalfOf
+
+An Actor may carry `onBehalfOf`, the actor it acted for, supplied by the host with the session actor and never by a request (RFC-063 Change F, from its `dataModelRevision`). It is testimony of whom the act was for, never of entitlement.
+
+**[R7]** *(Core; RFC-063's `dataModelRevision`)* RFC-046 [R1] is amended to read: "An `Actor` MUST have a `kind` of `human` or `ai` and a non-empty string `id`, MAY have a string `name`, MAY have an `onBehalfOf`, and MUST NOT have any other property. An `onBehalfOf` MUST be an `Actor` that has no `onBehalfOf` of its own, and MUST NOT have the same `id` as the Actor that holds it. The `$defs/Actor` entries in `record.json`, `note.json` and `relation.json` MUST be byte-identical." A validator MUST report a stored Actor that breaks the self-delegation rule as an error, `actor-self-delegation`. RFC-046 [R7] is amended to read: "An application that compares Actors MUST compare by `id` alone, using exact string equality, and MUST NOT treat `name` as identity. This rule constrains applications; no rule of the standard compares Actors ([R8]), except RFC-063 [R7]'s test that an `onBehalfOf` does not repeat its holder's `id`."
+
+**[R8]** *(Core; RFC-063's `dataModelRevision`)* RFC-046 [R8] is amended to read: "No validation or conformance outcome defined by this standard MAY depend on the presence or value of `createdBy`, other than the rules of this RFC that govern `createdBy` itself: [R1], [R3]–[R6], [R10] and [R13], and the rules of RFC-063 that govern the Actor shape: [R7] and [R10]." *(A design constraint, checked by inspection of the rules, not by a fixture.)*
+
+**[R9]** *(Core; RFC-063's `dataModelRevision`)* No validation or conformance outcome defined by this standard MAY depend on the presence or value of `updatedBy` or of any `onBehalfOf`, other than [R6], [R7], [R10] and [R11]. *(A design constraint, checked by inspection.)*
+
+
+##### Conformance Rules (RFC-063): the revision step
+
+**[R10]** *(Core; RFC-063's `dataModelRevision`)* A corpus containing any `updatedBy` or any `onBehalfOf` MUST declare RFC-063's `dataModelRevision` (the next free number when it lands) or later. An implementation that does not support that revision MUST refuse such a corpus and MUST NOT read it. A copy, archive unpack, `.srsj` load or bringing instances in from another copy that would place an instance carrying either into an existing corpus below that revision MUST be refused with `revision-too-old`, nothing written. A migration to that revision MUST refuse a corpus that already carries either, and MUST NOT re-stamp it.
+
+**[R11]** *(Core; RFC-063's `dataModelRevision`)* If the session has an actor and the corpus declares a `dataModelRevision` below RFC-063's: every operation in the *Update* row of the table in *Conformance Rules (RFC-063): who last changed an instance* MUST be refused with `revision-too-old`, nothing written; and, if the session actor carries `onBehalfOf`, every operation that would originate a new Record, Note or Relation MUST be refused with `revision-too-old`, nothing written. A session actor that does not satisfy RFC-046 [R1] as amended MUST NOT be treated as "no actor" for updates either: every update in that session MUST be refused with `actor-invalid`, nothing written. When more than one diagnostic applies to one operation, exactly one is reported: for a creation, in RFC-046 [R12]'s order (`actor-invalid`, `actor-supplied`, `revision-too-old`); for an update, `actor-invalid`, then `actor-changed`, then `revision-too-old`.
+
+
 ##### Relation
 
 A first-class typed link between instances. Relations allow implementations to construct semantic graphs for navigation, analysis, projection, and reasoning.
@@ -1540,6 +1598,8 @@ Custom types not covered by these should use `namespace/name` format (e.g. `com.
 **Relations do not change lifecycle state.** A `supersedes` Relation does not mutate the prior Record's `lifecycleState`. Lifecycle state changes are explicit acts by an implementation's transition mechanism.
 
 `precedes` is a claim about the records that a different order would be wrong; it is never read for navigation or document presentation ([R12], [R13]). Navigation follows the root container's entries, and a document's order is declared on its Container. Rule [N+12] remains the order of a rule section only.
+
+**An endpoint may be in another repository** (RFC-062, `dataModelRevision` 13). A Relation may carry `sourceRepositoryId` or `targetRepositoryId`, naming the repository that holds that endpoint's instance; absent, or equal to the holder's own id, means the endpoint is local. At most one end may be foreign (`relation-not-local`). A foreign end is valid whether or not it resolves; no traversal steps through it; only `target-not-found` refuses a write; every installed relation type may cross. See *Conformance Rules (RFC-062)*.
 
 **Intro**: **Directionality convention:**
 `sourceInstanceId` is the asserting instance; `targetInstanceId` is the related instance. The Relation reads: "source [relationType] target."
@@ -1571,6 +1631,51 @@ Custom types not covered by these should use `namespace/name` format (e.g. `com.
 | `evidences` | `evidenced-by` | Evidence |
 | `precedes` | `follows` | Sequence |
 
+
+
+##### Conformance Rules (RFC-062): cross-repository endpoints
+
+A Relation may name an endpoint in another repository (RFC-062, `dataModelRevision` 13). Every installed relation type may cross, `contains` and `precedes` included, and no actor is required (owner rulings, 2026-12-20).
+
+**[R1]** *(Core; revision 13)* A Relation MAY carry `sourceRepositoryId` and `targetRepositoryId`, each a UUID naming the `manifest.repositoryId` of the repository holding that endpoint's instance, compared without regard to case. An absent property, or one equal to the holder's id, makes that endpoint **local**; otherwise it is **foreign**. The holder is the repository whose `relations/` tree contains the relation. Each endpoint is the `document`-space Address `{repositoryId, recordId}`, with `recordId` its instance id. A foreign endpoint whose repository id or instance id is not a UUID is invalid: an error, `relation-foreign-id-malformed`.
+
+**[R2]** *(Core; revision 13)* At most one endpoint of a Relation MAY be foreign. A relation with two foreign endpoints is invalid: an error, `relation-not-local`.
+
+**[R3]** *(Core; revision 13)* An operation that creates a relation MUST write a repository id that equals the holder's id as absent, and SHOULD write repository ids in lower-case canonical form.
+
+**[R4]** *(Core; revision 13)* RFC-038's dangling-endpoint rule applies to local endpoints only. A foreign endpoint MUST NOT be checked against the holder's instance set, and failure to resolve it MUST NOT make the relation invalid. A validator MAY resolve a foreign endpoint within its boundary; if it does, it MUST report `target-not-found`, `id-mismatch`, `revision-unsupported` and `locator-unusable` as a warning, `foreign-endpoint-unresolved`, carrying the RFC-049 outcome; MUST NOT report `not-in-boundary` or `repository-absent` above info; and MUST NOT report any of them as an error.
+
+**[R5]** *(Core; revision 13)* A relation type's `irreflexive` constraint MUST be tested by Address equality (RFC-049 [R12]); a foreign endpoint is never equal to a local one. (RFC-005 E3 is amended to this.) `requireSameType` is tested on two local ends as today; on a foreign end it MUST be tested only when the validator resolves it, by comparing the two instances' `typeId`s (a Note at either end, or at both, fails); two local ends are tested as today, and a difference MUST be reported as the warning `foreign-endpoint-type-mismatch`, never as an error; a validator that does not resolve the end MUST NOT report the constraint as violated, and MAY report `constraint-unchecked` at info. A relation type's `status` applies as for any relation, resolved in the holder's installed relation types.
+
+
+##### Conformance Rules (RFC-062): writing a cross-repository relation
+
+**[R6]** *(Core; revision 13)* A relation-creating request's target is the holder; RFC-049 [R16] and [R17] apply to the holder and never to an endpoint's repository. The operation MUST refuse, writing nothing, a relation with two foreign ends (`relation-not-local`) or with a foreign end one of whose ids is not a UUID (`relation-foreign-id-malformed`). When the foreign end's repository is in its boundary, it MUST resolve the end before writing; it MUST refuse, writing nothing, on `target-not-found`; on `id-mismatch`, `revision-unsupported`, `locator-unusable` or `repository-absent` it MUST write and MUST return the outcome to the caller as a warning; on a resolved end whose Type fails `requireSameType` it MUST write and MUST return `foreign-endpoint-type-mismatch` as a warning. When the repository is outside its boundary, it MUST write and MUST return `not-in-boundary` as a warning. It writes only the holder. It checks in this order and returns the first refusal: `relation-not-local`; `relation-foreign-id-malformed`; the holder's own checks as for any relation (the local endpoint, RFC-038 [R13]; the relation type and its `status`); then the foreign end's resolution.
+
+Outcomes of resolving the foreign end, for a validator ([R4]) and a creating operation ([R6]):
+
+| Outcome | Validator | Creating operation |
+|---|---|---|
+| resolves | nothing | writes |
+| `target-not-found` | warning `foreign-endpoint-unresolved` | **refuses**, writes nothing |
+| `id-mismatch`, `revision-unsupported`, `locator-unusable` | warning `foreign-endpoint-unresolved` | writes; returns the outcome as a warning |
+| `repository-absent` (RFC-049 [R18]), `not-in-boundary` | info at most | writes; returns the outcome as a warning |
+| resolves, fails `requireSameType` | warning `foreign-endpoint-type-mismatch` | writes; returns the warning |
+
+Only `target-not-found` refuses a write: it is the one outcome that says the link names nothing in a repository the operator holds.
+
+
+##### Conformance Rules (RFC-062): traversal, reads, copies and slices
+
+**[R7]** *(Core; revision 13)* No traversal the specification defines (the `contains` tree, `precedes` chains, `depends-on` closure, the walk of RFC-058, Discovery, container membership) takes a step through a foreign endpoint.
+
+**[R8]** *(Core; revision 13)* Copying, archiving, exporting, importing, merging and migrating a repository MUST carry `sourceRepositoryId` and `targetRepositoryId` unchanged, except that an operation that gives the copy a new `repositoryId` MUST rewrite every repository id equal to the origin's id as absent. A copy, unpack or bundle load that would place a relation carrying either property into an existing corpus below `dataModelRevision` 13 MUST be refused with `revision-too-old`, writing nothing. A validator SHOULD report a stored repository id equal to the holder's at info (`relation-self-repository-id`).
+
+**[R9]** *(Core; revision 13)* Every test of whether a relation is incident to an instance (the scoped delete cascade of RFC-038 [R22], the dangling-endpoint check, traversal, reads that list an instance's relations, slice closure) MUST compare the relation's endpoint Addresses with the instance's Address in the holder, never the bare `instanceId`. A foreign endpoint is never incident to a local instance.
+
+**[R10]** *(Core; revision 13)* A read that lists an instance's relations MUST include its cross-repository relations and MUST give each foreign endpoint's repository id and instance id.
+
+**[R11]** *(Core; revision 13)* *(amends RFC-026 [R6], [R7] and I-153)* A slice producer decides a relation with a foreign endpoint by its local endpoint alone: it MUST carry the relation whole, its repository ids written as [R8] requires for a re-identifying copy, when the local endpoint is in the slice's instance set, and MUST omit it otherwise; it MUST NOT record such a relation in `slice.externalRelationRefs`. Relations with two local endpoints are decided as RFC-026 [R6] and [R7] say.
 
 
 ##### Generated reference: `Relation`
@@ -2080,7 +2185,7 @@ How instances connect and order themselves: the Relation model, the contains tre
 
 A first-class, typed, independently identified assertion between two instances. It is always binary, a source and a target and never a set, and it always reads in one direction: source, relation type, target. Only the forward form is stored; the inverse is derived for display and never written. A Relation is a semantic claim carrying its own provenance, not a container, not ownership, and not a lifecycle act: asserting one never changes a state.
 
-**Notes**: Relations are reserved for assertions with semantic consequence. A lightweight prose mention or citation must not be modelled as one (Invariant 17). Relations span tiers, so a Note may be the target of edges from the Records it became.
+**Notes**: Relations are reserved for assertions with semantic consequence. A lightweight prose mention or citation must not be modelled as one (Invariant 17). Relations span tiers, so a Note may be the target of edges from the Records it became. An endpoint may be an instance in another repository, named by `sourceRepositoryId` or `targetRepositoryId` (RFC-062); the repository that holds the relation makes the claim.
 
 **Examples**: The canonical seven: `contains`, `depends-on`, `supersedes`, `refines`, `derived-from`, `evidences`, `precedes`.
 
@@ -2088,7 +2193,7 @@ A first-class, typed, independently identified assertion between two instances. 
 
 **Number**: 16
 
-In a `Relation`, `sourceInstanceId` is the asserting instance and `targetInstanceId` is the related instance. The Relation reads: "source [relationType] target." This convention must not be reversed.
+In a `Relation`, `sourceInstanceId` is the asserting instance and `targetInstanceId` is the related instance. The Relation reads: "source [relationType] target." This convention must not be reversed. With a source in another repository (RFC-062), 'asserting' names the grammatical subject; the claim is made by the repository that holds the relation. The rule is unchanged.
 
 
 ##### Relation is reserved for assertions that carry semantic consequence…
@@ -3497,7 +3602,7 @@ A used `remote` package reference is carried as the same reference. The core pac
 
 ###### Dangling-edge policy
 
-Cross-boundary relations MUST NOT appear in the slice's relations collection. They MUST be recorded in `slice.externalRelationRefs[]` with `relationId`, `sourceInstanceId`, `targetInstanceId`, and `relationType`. A non-empty list is provenance data, not a validation error. The `relationType` value in `externalRelationRefs` entries is NOT subject to RFC-005 definition-lookup in the slice archive.
+Cross-boundary relations between two local endpoints MUST NOT appear in the slice's relations collection. They MUST be recorded in `slice.externalRelationRefs[]` with `relationId`, `sourceInstanceId`, `targetInstanceId`, and `relationType`. A non-empty list is provenance data, not a validation error. The `relationType` value in `externalRelationRefs` entries is NOT subject to RFC-005 definition-lookup in the slice archive. A relation with an endpoint in another repository (RFC-062) is never recorded in `externalRelationRefs`: it is carried whole when its local endpoint is in the slice, and omitted otherwise (RFC-062 [R11]).
 
 
 ###### Validation relaxations
@@ -3516,7 +3621,7 @@ An RFC-026-aware validator MUST NOT treat the following as errors when a `slice`
 
 **Number**: I-153
 
-A conformant slice producer MUST NOT place a relation in the archive's relations collection when its `sourceInstanceId` or `targetInstanceId` is absent from the repository's tree-authoritative instance enumeration (RFC-038 [R1]), not a manifest `instanceIndex`, which is retired (RFC-038 [R2]); such relations belong in `slice.externalRelationRefs[]` instead. A validator applying the RFC-026 Change E relaxations MUST NOT treat an `externalRelationRefs` UUID absent from that enumeration as an error. (RFC-026 [R6], Change E item 1, amended by RFC-038 [R25].)
+A conformant slice producer MUST NOT place a relation in the archive's relations collection when its `sourceInstanceId` or `targetInstanceId` is absent from the repository's tree-authoritative instance enumeration (RFC-038 [R1]), not a manifest `instanceIndex`, which is retired (RFC-038 [R2]); such relations belong in `slice.externalRelationRefs[]` instead. A validator applying the RFC-026 Change E relaxations MUST NOT treat an `externalRelationRefs` UUID absent from that enumeration as an error. (RFC-026 [R6], Change E item 1, amended by RFC-038 [R25].) A relation with an endpoint in another repository is decided by RFC-062 [R11] instead: carried whole when its local endpoint is in the instance set, omitted otherwise, never recorded in `externalRelationRefs`.
 
 
 
@@ -3941,6 +4046,8 @@ One repository an implementation may resolve into and route writes to (RFC-049).
 
 `readOnly: true` is the operator's statement that this server never writes to that repository, for example a local copy of an external reference repository. It binds the implementation that loads the registry; absent, the server does not refuse on its own account, which grants nothing the target or its transport refuses, and an implementation MAY treat every `remote` entry as read-only. A clone keeps its source's id, so at most one copy of a repository can be in a boundary: two entries with one identity both fail.
 
+`onDemand: true` is the operator's statement that the repository at this locator is expected to be away some of the time, for example a personal repository served only while its owner has it open. When the locator can be reached but leads to no repository, or to one with a different id, such an entry resolves as `repository-absent`, where any other entry resolves as `locator-unusable` or `id-mismatch` ([R18]). A routed write to an absent repository is refused with `repository-absent` ([R19]). Like `readOnly` it is a fact about the operator's entry, never about the repository.
+
 Example: a registry of repositories.
 
 
@@ -3968,22 +4075,29 @@ One MCP server's own list: two working repositories and a read-only copy of an e
 
 **[R14]** *(`ext:registry`)* The kinds this RFC defines require these fields beyond `kind` and `locator`:
 - `package`: `packageId` (UUID), `packageName`, `packageVersion`, `publisher`, `publishedAt`, `fieldCount`, `typeCount`; it MAY carry `label`, `description`, `homepage`, `tags`, `viewCount`, `schemaCount`, `protocolCount`, `relationTypeCount` and `checksum`. `downloadUrl` is not a field of the kind; [R9]'s migration replaces it.
-- `repository`: `id` (UUID); it MAY carry `label` and `readOnly` (boolean; absent means `false`, [R16]).
+- `repository`: `id` (UUID); it MAY carry `label`, `readOnly` (boolean; absent means `false`, [R16]) and `onDemand` (boolean; absent means `false`, [R18]).
 
 Other fields on an entry are kept on rewrite ([R9]) and never used.
 
 
 ##### Conformance Rules (RFC-049): loading, resolving and writing through a registry
 
-**[R6]** *(`ext:registry`)* If the repository reached through a `repository` entry reports a different id from the entry's, the implementation MUST fail resolution or a write through that entry with `id-mismatch` and MUST NOT use either id as an override.
+**[R6]** *(`ext:registry`)* If the repository reached through a `repository` entry reports a different id from the entry's, the implementation MUST fail resolution or a write through that entry with `id-mismatch` and MUST NOT use either id as an override. Through an `onDemand` entry the outcome is `repository-absent` ([R18]); the rest of this rule holds.
 
 **[R7]** *(`ext:registry`)* Resolution MUST NOT write to or alter the target repository, and MUST NOT make the target's content part of the resolving repository. (This governs resolution only; declared mirroring is left to a later RFC.)
 
 **[R10]** *(`ext:registry`)* A read resolved through a `repository` entry MUST return the same result as the same request made directly against the target repository.
 
-**[R15]** *(`ext:registry`)* Loading a registry reports, per entry and affecting only the entries named: `entry-malformed` (an entry missing `kind`, a valid `locator` or a field [R14] requires, with a `bundled` locator, or with a `readOnly` that is not a boolean, which fails safe: the entry is outside the boundary and cannot be written), `duplicate-identity` (every entry in a [R4] conflict) and `kind-unsupported` (an entry whose kind the implementation does not support, which it keeps but does not use). It refuses the whole document, loading nothing, only when the document is not a JSON object with an `entries` array (`registry-malformed`), or its `registryRevision` is above the supported revision or below it with no transformer for a step (`registry-revision-unsupported`, [R9]).
+**[R15]** *(`ext:registry`)* Loading a registry reports, per entry and affecting only the entries named: `entry-malformed` (an entry missing `kind`, a valid `locator` or a field [R14] requires, with a `bundled` locator, or with a `readOnly` or an `onDemand` that is not a boolean, which fails safe: the entry is outside the boundary and cannot be written), `duplicate-identity` (every entry in a [R4] conflict) and `kind-unsupported` (an entry whose kind the implementation does not support, which it keeps but does not use). It refuses the whole document, loading nothing, only when the document is not a JSON object with an `entries` array (`registry-malformed`), or its `registryRevision` is above the supported revision or below it with no transformer for a step (`registry-revision-unsupported`, [R9]).
 
-**[R17]** *(`ext:registry`)* An implementation MAY route a write that carries a `repositoryId` to a member of its boundary, as a write to that one repository through that repository's own services and contracts. Before writing it MUST verify that the repository reached reports the entry's `id` ([R6]). It MUST refuse a write, writing nothing, with the first of these that holds, in this order: `not-in-boundary` (the id is not in its boundary); `read-only` ([R16]; decided from the entry, so a read-only target is never reached); `locator-unusable`; `id-mismatch`; `revision-unsupported` (as in [R5]); `write-refused` (the target or its transport refuses a write that is valid, for example a permission error, a lock, or a remote endpoint that does not accept writes); or the target repository's own validation diagnostics when the write itself is invalid there. Resolution outcomes in [R5] that can hold together are reported in the same order.
+**[R17]** *(`ext:registry`)* An implementation MAY route a write that carries a `repositoryId` to a member of its boundary, as a write to that one repository through that repository's own services and contracts. Before writing it MUST verify that the repository reached reports the entry's `id` ([R6]). It MUST refuse a write, writing nothing, with the first of these that holds, in this order: `not-in-boundary` (the id is not in its boundary); `read-only` ([R16]; decided from the entry, so a read-only target is never reached); `locator-unusable` or `repository-absent` ([R19]); `id-mismatch`; `revision-unsupported` (as in [R5]); `write-refused` (the target or its transport refuses a write that is valid, for example a permission error, a lock, or a remote endpoint that does not accept writes); or the target repository's own validation diagnostics when the write itself is invalid there. Resolution outcomes in [R5] that can hold together are reported in the same order.
+
+
+##### Conformance Rules (RFC-049): on-demand entries
+
+**[R18]** *(`ext:registry`; Revision 13)* A `repository` registry entry MAY carry `onDemand` (boolean; absent means `false`); an `onDemand` that is not a boolean makes the entry `entry-malformed` ([R15]). Resolution through an entry whose locator's mode and URL scheme the implementation can reach, and whose locator does not lead to a repository (nothing answers, or what answers is not a conforming repository reporting a `repositoryId`), has the outcome `repository-absent` when the entry's `onDemand` is `true` and `locator-unusable` otherwise. A locator whose mode or URL scheme the implementation cannot reach gives `locator-unusable` whatever `onDemand` says. `local` and `remote` locators are treated alike. `onDemand` is a fact about the operator's entry, as `readOnly` is: no property the specification or an extension defines on a manifest or a container states it, and content in a repository that says so is inert (in the spirit of [R2] and [R8]). Through an entry whose `onDemand` is `true`, a repository that reports a different id from the entry's has the outcome `repository-absent` in place of `id-mismatch`; the implementation MUST fail the resolution or write and MUST NOT read from, write to or use the id of the repository that answered.
+
+**[R19]** *(`ext:registry`; Revision 13)* An implementation that routes writes MUST refuse a write to a repository whose resolution is `repository-absent`, writing nothing, with `repository-absent`. In [R17]'s order of refusals, and in the order in which [R5] outcomes that hold together are reported, `repository-absent` takes the place of `locator-unusable`; the two never hold together.
 
 
 ##### Conformance Rules (RFC-049): the registry document

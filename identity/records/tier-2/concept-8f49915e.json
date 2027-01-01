@@ -1,0 +1,19 @@
+{
+  "instanceId": "8f49915e-4b9d-4f35-9939-50bb05bae2ab",
+  "typeId": "2a000004-0000-4000-a000-000000000004",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "concept",
+  "fieldValues": {
+    "canonical_key": "cell:description",
+    "title": "Description: name and kind",
+    "description": "An identity has a display `name`, an `actor_kind` (human or ai) and a `description`. The name is a label, never a key: nothing resolves by name, and when a stamp carries its own `name` that differs, the stamp's name stays visible (ID-2)."
+  },
+  "createdAt": "2026-12-20T16:28:12.695884151+00:00",
+  "updatedAt": "2026-12-20T16:28:12.695886781+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

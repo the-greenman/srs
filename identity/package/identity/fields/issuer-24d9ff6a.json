@@ -1,0 +1,15 @@
+{
+  "id": "24d9ff6a-59a8-41d4-8a4b-f3988ff7f740",
+  "namespace": "com.semanticops.identity",
+  "name": "issuer",
+  "version": 1,
+  "description": "Who issued the bound id: the host or provider that authenticated the actor.",
+  "aiGuidance": {
+    "purpose": "Name the issuer so the same id from two issuers is never confused, for example srs-web via GitHub, an agent host's chat channel, git, or another domain."
+  },
+  "fieldType": {
+    "datatype": "string",
+    "format": "plain"
+  },
+  "createdAt": "2026-12-20T18:31:48.138060885+00:00"
+}

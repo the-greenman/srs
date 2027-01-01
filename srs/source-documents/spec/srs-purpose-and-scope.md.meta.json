@@ -1,7 +1,7 @@
 {
   "$schema": "https://srs.semanticops.com/schema/2.0/source-document-meta.json",
   "documentId": "73487a59-6314-4c45-8041-d78987f2cbb0",
-  "contentPath": "srs-purpose-and-scope.md",
+  "contentPath": "spec/srs-purpose-and-scope.md",
   "contentType": "text/markdown",
   "encoding": "utf-8",
   "language": "en-GB",

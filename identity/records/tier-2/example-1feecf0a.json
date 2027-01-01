@@ -1,0 +1,18 @@
+{
+  "instanceId": "1feecf0a-e365-439c-af53-39c05b816181",
+  "typeId": "2a000009-0000-4000-a000-000000000009",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "example",
+  "fieldValues": {
+    "title": "The muSrs relay working unattended",
+    "content": "The relay acts on its own, not on anyone's instruction. The steward creates an identity for it, which `holds-role` the relay role; the relay's credential is its deployment secret, which the domain never stores. Configured to stamp that identity's id, its writes resolve. Unconfigured, they are unstamped, as 25 muSrs records were in November 2026."
+  },
+  "createdAt": "2026-12-20T16:28:13.585066375+00:00",
+  "updatedAt": "2026-12-20T16:28:13.585069641+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

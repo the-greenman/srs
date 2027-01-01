@@ -1,0 +1,18 @@
+{
+  "instanceId": "87081365-4343-412e-bf5e-f613411f1f1a",
+  "typeId": "2a000009-0000-4000-a000-000000000009",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "example",
+  "fieldValues": {
+    "title": "Someone claims to be the owner",
+    "content": "Someone configures `github:the-greenman` in a command-line host. Resolution says the write claims to be the owner and cannot tell otherwise (ID-2). A signing profile can: their commit is not signed by a key bound to the owner's identity."
+  },
+  "createdAt": "2026-12-20T16:28:13.652397437+00:00",
+  "updatedAt": "2026-12-20T16:28:13.652400899+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

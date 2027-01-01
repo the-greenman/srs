@@ -1,0 +1,34 @@
+{
+  "id": "3ed3fb95-bbef-4c45-b37e-c1d645779e4c",
+  "namespace": "com.semanticops.identity",
+  "name": "binding",
+  "version": 1,
+  "description": "One id a host issued for an actor, bound to that actor's identity in this domain, with who issued it and on what evidence. Revoked, never deleted.",
+  "fields": [
+    {
+      "fieldId": "9480b766-da44-4320-a9ce-65a3a6c966a8",
+      "order": 0,
+      "required": true
+    },
+    {
+      "fieldId": "24d9ff6a-59a8-41d4-8a4b-f3988ff7f740",
+      "order": 1,
+      "required": true
+    },
+    {
+      "fieldId": "2f1e1db8-fe1a-4ef0-905e-2fbdec77a790",
+      "order": 2,
+      "required": false
+    },
+    {
+      "fieldId": "1a046e09-e2bb-44c5-ad62-0694eebceb67",
+      "order": 3,
+      "required": false
+    }
+  ],
+  "aiGuidance": {
+    "purpose": "One record per bound id. Link it to its identity with a binds relation. To revoke, set revoked_at; never delete the record."
+  },
+  "createdAt": "2026-12-20T18:31:48.308617420+00:00",
+  "$schema": "https://srs.semanticops.com/schema/2.0/type.json"
+}

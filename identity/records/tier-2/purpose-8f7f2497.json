@@ -1,0 +1,14 @@
+{
+  "instanceId": "8f7f2497-7068-42a9-ae0c-f00050d5a48f",
+  "typeId": "3c000001-0000-4000-a000-000000000001",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.core",
+  "typeName": "purpose",
+  "fieldValues": {
+    "statement": "The identity layer for SRS: who acts in a set of repositories that belong together. A domain is itself an SRS repository with the com.semanticops.identity package installed, listing its member repositories, the people and agents that act in it, the roles they hold and whom agents act for. SRS core provides only the anchors (the createdBy stamp, stable ids and Addresses, a canonical form to sign); this layer gives them meaning and can change at its own pace. Resolving a stamp is always a claim, never verification, and never affects the validity of anything SRS stores.",
+    "title": "SRS Identity Layer"
+  },
+  "createdAt": "2026-12-20T14:43:36.855028889+00:00",
+  "updatedAt": "2026-12-20T14:46:39.123031175+00:00",
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}
