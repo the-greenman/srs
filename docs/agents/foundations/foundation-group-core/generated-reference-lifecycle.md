@@ -2,9 +2,11 @@
 
 > Raw JSON Schema: <https://srs.semanticops.com/schema/2.0/lifecycle.json>
 
-Specification: SRS 2.0-draft, data model revision 12. Part of the [SRS specification index](/llms.txt). Up: [Foundation Group (Core)](/agents/foundations/foundation-group-core.md).
+Specification: SRS 2.0-draft, data model revision 13. Part of the [SRS specification index](/llms.txt). Up: [Foundation Group (Core)](/agents/foundations/foundation-group-core.md).
 
 **Referenced Type Id**: 4c00001f-0000-4000-a000-00000000001f
+
+**Referenced Type Version**: 1
 
 **Presentation Profile**: property-table-and-pseudo-idl
 

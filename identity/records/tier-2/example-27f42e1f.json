@@ -1,0 +1,18 @@
+{
+  "instanceId": "27f42e1f-ddff-448f-9190-0ea0fc2a3c19",
+  "typeId": "2a000009-0000-4000-a000-000000000009",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "example",
+  "fieldValues": {
+    "title": "A stolen key and a backdated change",
+    "content": "A member's signing key is stolen and they revoke it. The thief writes a record with the key and dates it a week before the revocation. By its own date the record claims to predate the revocation, and its signature is good. What tells it from the member's real work of that week is a witness: the member's real changes were pushed to the shared remote before the revocation, and the thief's appeared only after. Without a witness, the two cannot be told apart, so a stamp or signature made with a revoked key is shown as claiming to predate the revocation, never as verified."
+  },
+  "createdAt": "2026-12-20T18:34:33.909483430+00:00",
+  "updatedAt": "2026-12-20T18:34:33.909487797+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

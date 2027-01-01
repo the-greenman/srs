@@ -1,0 +1,13 @@
+{
+  "instanceId": "0873e0a3-afb9-470a-b735-f6762d6d2506",
+  "typeId": "10000014-0000-4000-8000-000000000014",
+  "typeVersion": 1,
+  "typeNamespace": "com.example.lineage",
+  "typeName": "dispatched",
+  "fieldValues": {
+    "title": "row for typeDispatch"
+  },
+  "createdAt": "2026-12-09T08:25:07.805239947+00:00",
+  "updatedAt": "2026-12-09T08:25:07.805253668+00:00",
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

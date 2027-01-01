@@ -1,0 +1,19 @@
+{
+  "$schema": "https://srs.semanticops.com/schema/2.0/package-manifest.json",
+  "id": "cc505e62-6862-4220-a78d-8d6055824ccc",
+  "namespace": "com.semanticops.srs.identity",
+  "name": "primary",
+  "version": "1.0.0",
+  "title": "primary",
+  "description": "",
+  "status": "active",
+  "createdAt": "2026-01-01T00:00:00Z",
+  "fields": [],
+  "types": [],
+  "relationTypes": [],
+  "views": [],
+  "compositions": [
+    "compositions/identity-spec-f6ad19ed.json"
+  ],
+  "blueprints": []
+}

@@ -1,0 +1,13 @@
+{
+  "instanceId": "7ea74500-a2b3-4f52-95fa-4b5898f9c207",
+  "typeId": "10000011-0000-4000-8000-000000000011",
+  "typeVersion": 1,
+  "typeNamespace": "com.example.lineage",
+  "typeName": "contract_holder",
+  "fieldValues": {
+    "f_contract": "x"
+  },
+  "createdAt": "2026-12-09T08:25:07.583431520+00:00",
+  "updatedAt": "2026-12-09T08:25:07.583441200+00:00",
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

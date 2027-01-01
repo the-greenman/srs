@@ -1,0 +1,14 @@
+{
+  "id": "10000001-0000-4000-8000-000000000001",
+  "namespace": "com.example.lineage",
+  "name": "f_contract",
+  "version": 1,
+  "description": "f_contract",
+  "aiGuidance": {
+    "purpose": "Fixture field f_contract."
+  },
+  "fieldType": {
+    "datatype": "string"
+  },
+  "createdAt": "2026-11-13T00:00:00Z"
+}

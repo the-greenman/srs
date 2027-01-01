@@ -1,0 +1,18 @@
+{
+  "instanceId": "ceee7502-ba83-44a0-81a1-c6a1f95f3f33",
+  "typeId": "2a000009-0000-4000-a000-000000000009",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "example",
+  "fieldValues": {
+    "title": "Two people ask the agent to work on one record",
+    "content": "Two members of the building each message its agent in their own session. The first asks it to write up a meeting: `createdBy` names the agent, acting for the first member. The second asks it to correct a decision in that record: `updatedBy` now names the agent, acting for the second member, while `createdBy` keeps the first. If a third change follows, the second member's part is replaced in `updatedBy` and remains only in the repository's history: the stamp records who created a record and who changed it last, not every change. Had either asked in the building's group chat, where one session is shared, the host could not tell who asked and would stamp the agent alone. In no case may the agent stamp a member as the actor: the record would then claim the member wrote it, and nothing would show that an agent did. This example is why RFC-063 adds `updatedBy`; before it, the second member's part was recorded nowhere in the repository."
+  },
+  "createdAt": "2026-12-20T17:29:20.085296595+00:00",
+  "updatedAt": "2026-12-20T18:01:12.678158089+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

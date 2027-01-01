@@ -1,0 +1,18 @@
+{
+  "instanceId": "457003de-33c2-44b9-80ac-1b4211f012e9",
+  "typeId": "2a000009-0000-4000-a000-000000000009",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "example",
+  "fieldValues": {
+    "title": "A collaborator joins muDemocracy",
+    "content": "They sign in to srs-web with GitHub and ask to join the domain. srs-web proposes their identity to the domain repository; the steward accepts it, which is the sign-up, and records any roles they hold."
+  },
+  "createdAt": "2026-12-20T16:28:13.528329824+00:00",
+  "updatedAt": "2026-12-20T16:28:13.528334617+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

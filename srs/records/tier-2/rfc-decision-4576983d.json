@@ -1,0 +1,42 @@
+{
+  "instanceId": "4576983d-b46e-4952-8051-48f3a18118b8",
+  "typeId": "6a000004-0000-4000-a000-000000000004",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "rfc-decision",
+  "fieldValues": {
+    "title": "SRS core provides identity anchors only; identity is a separate specification",
+    "decision_date": "2026-12-20",
+    "decision_rationale": "Identity moves at a different pace from records and has several reasonable implementations (signed commits, DIDs, OIDC subjects). Putting a domain document in core (RFC-063 Revision 6) needed amendments to RFC-046 and RFC-049 for a fast-moving concern. An explicit boundary stops the next identity feature from being proposed into core.",
+    "decision_statement": "SRS core says only what it guarantees an identity layer: `Actor.id` is opaque to SRS and is never resolved, checked against a list or read for meaning; no SRS outcome depends on an identity layer; a domain repository is an ordinary repository; and what a signing scheme signs is already fixed (canonical form, stable instance ids, preserved stamps). Identities, bindings, roles, recognition between domains and signing profiles belong to the SRS Identity Layer (`identity/`), its own specification.",
+    "decision_scope": "RFC-063 Changes A to E, [R1] to [R5]; the compass OPERATION row for the identity layer.",
+    "governing_values": [
+      "local-autonomy",
+      "evolution"
+    ],
+    "project_phase": "formation",
+    "alternatives_considered": "A `domain.json`, `ext:domain` and a registry `domain` kind in core (RFC-063 Revision 6). No RFC at all, leaving the boundary implicit.",
+    "accepted_costs": "SRS can never warn that an actor id is unknown; that warning lives in the identity layer. Two specifications to keep in step.",
+    "evidence_refs": [
+      "the-greenman/srs#1107 (RFC-063, accepted 2026-12-21)",
+      "rfcs/rfc-063-identity-anchors.md, Revision 13",
+      "docs/schema/2.0/record.json, note.json, relation.json ($defs/Actor)",
+      "identity/ (the SRS Identity Layer, srs#1108)",
+      "srs-programme vignettes a50390cf and 662ed69e (owner direction, 2026-12-20)"
+    ],
+    "review_trigger": "1. An identity feature needs a change to an SRS outcome, not only to the identity layer. *Checked at:* each identity-layer revision that proposes an SRS change."
+  },
+  "lifecycleState": "accepted",
+  "tags": [
+    "topic:rfc",
+    "cell:identity",
+    "cell:attribution"
+  ],
+  "createdAt": "2026-12-21T08:51:29.602045135+00:00",
+  "updatedAt": "2026-12-21T08:51:29.867902613+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

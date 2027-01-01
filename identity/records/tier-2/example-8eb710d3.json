@@ -1,0 +1,18 @@
+{
+  "instanceId": "8eb710d3-ef80-41b0-ae28-4af938bf91c4",
+  "typeId": "2a000009-0000-4000-a000-000000000009",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "example",
+  "fieldValues": {
+    "title": "Edits made through a file share",
+    "content": "Members without git edit the building's files through a file share, and a nightly job commits the changes. Those edits carry no stamp. The commit must be recorded as unattributed, not stamped as the agent or the job that swept them up; where the share's account is known, a steward can attribute the edits after the fact."
+  },
+  "createdAt": "2026-12-20T17:08:43.022055769+00:00",
+  "updatedAt": "2026-12-20T17:08:43.022063424+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

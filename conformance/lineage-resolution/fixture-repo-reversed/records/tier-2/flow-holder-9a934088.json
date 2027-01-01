@@ -1,0 +1,14 @@
+{
+  "instanceId": "9a934088-b7af-4058-99ab-c26668091911",
+  "typeId": "10000013-0000-4000-8000-000000000013",
+  "typeVersion": 1,
+  "typeNamespace": "com.example.lineage",
+  "typeName": "flow_holder",
+  "fieldValues": {
+    "title": "row for renderViewId"
+  },
+  "lifecycleState": "draft",
+  "createdAt": "2026-12-09T08:25:07.681477345+00:00",
+  "updatedAt": "2026-12-09T08:25:07.681483487+00:00",
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

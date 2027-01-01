@@ -1,0 +1,29 @@
+{
+  "id": "80fe12c6-55b5-498b-9383-c1c1f856c2fb",
+  "namespace": "com.semanticops.identity",
+  "name": "member-repository",
+  "version": 1,
+  "description": "A repository that belongs to the domain.",
+  "fields": [
+    {
+      "fieldId": "7feef12e-d4a4-4f87-b99e-35583d7dab9a",
+      "order": 0,
+      "required": true
+    },
+    {
+      "fieldId": "1b333fe2-616c-440d-822e-4136a113cd06",
+      "order": 1,
+      "required": true
+    },
+    {
+      "fieldId": "039eab06-51da-45b8-a694-a6a5447a2797",
+      "order": 2,
+      "required": false
+    }
+  ],
+  "aiGuidance": {
+    "purpose": "One record per member repository. The registry still says where it is; this says it belongs."
+  },
+  "createdAt": "2026-12-20T00:00:00Z",
+  "$schema": "https://srs.semanticops.com/schema/2.0/type.json"
+}

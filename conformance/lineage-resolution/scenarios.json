@@ -1,0 +1,67 @@
+{
+  "rfc": "RFC-055",
+  "governing": "I-155; RFC-055 [R1]-[R3], Change B (srs#1031)",
+  "repos": ["fixture-repo", "fixture-repo-reversed"],
+  "composition": "10000020-0000-4000-8000-000000000020",
+  "cases": [
+    {
+      "id": "1-view",
+      "kind": "render",
+      "rule": "[R1], [R2]",
+      "summary": "View V (id 10000007) is installed at version 1 (row label v1) and version 2 (row label v2). One section reaches it by renderViewId, another by typeDispatch. Both sections render v2 and never v1.",
+      "expectRenderedContains": ["**v2**: row for renderViewId", "**v2**: row for typeDispatch"],
+      "expectRenderedNotContains": ["**v1**"]
+    },
+    {
+      "id": "2-vocabulary",
+      "kind": "record-validates",
+      "rule": "[R1], [R2]",
+      "summary": "Closed Vocabulary C (id 10000005) has term a at version 1 and terms a and b at version 2. A select Field references C by vocabularyRef and a record holds b. The record validates.",
+      "recordPath": "records/tier-2/pick-holder-7dbe3575.json",
+      "expectError": false
+    },
+    {
+      "id": "3-field-valid",
+      "kind": "record-validates",
+      "rule": "[R1], [R2]",
+      "summary": "Field F (id 10000001) is a string at version 1 and a number at version 2. Type T@1 assigns F by bare id. A record holding the number 3 validates against version 2.",
+      "recordPath": "records/tier-2/contract-holder-630537d0.json",
+      "expectError": false
+    },
+    {
+      "id": "3-field-invalid",
+      "kind": "record-validates",
+      "rule": "[R1], [R2]",
+      "summary": "The same Type, a record holding the string x. It has a value-shape error against version 2.",
+      "recordPath": "records/tier-2/contract-holder-7ea74500.json",
+      "expectError": true
+    },
+    {
+      "id": "4-lifecycle",
+      "kind": "record-validates",
+      "rule": "[R1], [R2]",
+      "summary": "Lifecycle L (id 10000006) has states draft and done at version 1 and adds review at version 2. A Type uses L by lifecycleRef and a record is in state review. The record validates.",
+      "recordPath": "records/tier-2/flow-holder-ce05201b.json",
+      "expectError": false
+    },
+    {
+      "id": "5-unresolved",
+      "kind": "package-validates",
+      "rule": "[R3]",
+      "summary": "A Field's vocabularyRef names an id that no installed Vocabulary has. Validation reports an unresolved-reference error.",
+      "diagnosticPath": "package/package.json",
+      "expectMessageContains": "does not resolve to an installed Vocabulary"
+    }
+  ],
+  "exactErrors": {
+    "summary": "Besides the two cases that expect an error (3-field-invalid and 5-unresolved), validation reports nothing, in both repositories.",
+    "paths": ["records/tier-2/contract-holder-7ea74500.json", "package/package.json"]
+  },
+  "owed": [
+    {
+      "id": "6-identity-conflict",
+      "rule": "[R3]",
+      "summary": "Two different definitions with the same id and version are an identity conflict, reported as an error. It belongs in a fixture-repo-conflict/ variant. Owed: the pinned CLI refuses to write the second definition (duplicate-id, RFC-038 [R12]), so the variant cannot be built through the CLI, and it is not hand-written."
+    }
+  ]
+}

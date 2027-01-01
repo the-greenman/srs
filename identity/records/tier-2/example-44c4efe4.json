@@ -1,0 +1,18 @@
+{
+  "instanceId": "44c4efe4-29fe-4739-a9a8-b7fe1831d3a1",
+  "typeId": "2a000009-0000-4000-a000-000000000009",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "example",
+  "fieldValues": {
+    "title": "Pairing claude.ai through the relay",
+    "content": "While the owner is signed in, srs-web pairs a claude.ai connection and issues `agent:<uuid>`. The pairing is the agent's sign-up: srs-web proposes an `ai` identity for the connection, bound on the evidence of the pairing, and an `acts-for` relation to the owner. Disconnecting revokes the binding: later stamps stop resolving, earlier ones stay as claims."
+  },
+  "createdAt": "2026-12-20T16:28:13.414523193+00:00",
+  "updatedAt": "2026-12-20T16:28:13.414527163+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

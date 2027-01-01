@@ -1,0 +1,34 @@
+{
+  "id": "10000006-0000-4000-8000-000000000006",
+  "version": 1,
+  "namespace": "com.example.lineage",
+  "name": "flow",
+  "states": [
+    {
+      "id": "10000060-0000-4000-8000-000000000060",
+      "version": 1,
+      "namespace": "com.example.lineage",
+      "key": "draft",
+      "label": "draft",
+      "isInitial": true
+    },
+    {
+      "id": "10000061-0000-4000-8000-000000000061",
+      "version": 1,
+      "namespace": "com.example.lineage",
+      "key": "done",
+      "label": "done",
+      "isFinal": true
+    }
+  ],
+  "transitions": [
+    {
+      "id": "fedbea47-4ef3-44bf-af61-ad4739db201c",
+      "name": "draft-done",
+      "from": "draft",
+      "to": "done"
+    }
+  ],
+  "initialState": "draft",
+  "createdAt": "2026-11-13T00:00:00Z"
+}

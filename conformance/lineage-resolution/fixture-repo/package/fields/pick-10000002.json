@@ -1,0 +1,16 @@
+{
+  "id": "10000002-0000-4000-8000-000000000002",
+  "namespace": "com.example.lineage",
+  "name": "pick",
+  "version": 1,
+  "description": "pick",
+  "aiGuidance": {
+    "purpose": "Fixture field pick."
+  },
+  "fieldType": {
+    "datatype": "string",
+    "valueDomain": "closed",
+    "vocabularyRef": "10000005-0000-4000-8000-000000000005"
+  },
+  "createdAt": "2026-11-13T00:00:00Z"
+}

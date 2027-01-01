@@ -6,10 +6,10 @@
   "typeName": "mechanism",
   "fieldValues": {
     "title": "Dangling-edge policy",
-    "content": "Cross-boundary relations MUST NOT appear in the slice's relations collection. They MUST be recorded in `slice.externalRelationRefs[]` with `relationId`, `sourceInstanceId`, `targetInstanceId`, and `relationType`. A non-empty list is provenance data, not a validation error. The `relationType` value in `externalRelationRefs` entries is NOT subject to RFC-005 definition-lookup in the slice archive."
+    "content": "Cross-boundary relations between two local endpoints MUST NOT appear in the slice's relations collection. They MUST be recorded in `slice.externalRelationRefs[]` with `relationId`, `sourceInstanceId`, `targetInstanceId`, and `relationType`. A non-empty list is provenance data, not a validation error. The `relationType` value in `externalRelationRefs` entries is NOT subject to RFC-005 definition-lookup in the slice archive. A relation with an endpoint in another repository (RFC-062) is never recorded in `externalRelationRefs`: it is carried whole when its local endpoint is in the slice, and omitted otherwise (RFC-062 [R11])."
   },
   "createdAt": "2026-09-08T20:24:02.126782442+00:00",
-  "updatedAt": "2026-09-08T20:24:02.126789772+00:00",
+  "updatedAt": "2026-12-21T08:50:38.176388229+00:00",
   "$schema": "https://srs.semanticops.com/schema/2.0/record.json",
   "meta": {
     "derivedFrom": "136187cc-8317-4705-91c0-7aaeadaf5998"

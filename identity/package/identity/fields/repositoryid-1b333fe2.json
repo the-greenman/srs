@@ -1,0 +1,15 @@
+{
+  "id": "1b333fe2-616c-440d-822e-4136a113cd06",
+  "namespace": "com.semanticops.identity",
+  "name": "repository_id",
+  "version": 1,
+  "description": "The repositoryId of a repository that belongs to the domain.",
+  "aiGuidance": {
+    "purpose": "Copy it from the repository manifest. Compared without regard to case."
+  },
+  "fieldType": {
+    "datatype": "string",
+    "format": "plain"
+  },
+  "createdAt": "2026-12-20T00:00:00Z"
+}
