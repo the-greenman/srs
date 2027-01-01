@@ -1,0 +1,42 @@
+{
+  "instanceId": "21db13ca-51cb-4409-a606-8871333b4321",
+  "typeId": "6a000004-0000-4000-a000-000000000004",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "rfc-decision",
+  "fieldValues": {
+    "title": "An actor session's updates to a corpus below revision 15 are refused",
+    "decision_date": "2026-12-20",
+    "decision_rationale": "Letting the update proceed unstamped would make attribution silently depend on a corpus's revision. Refusal matches RFC-046 [R11] for creation.",
+    "decision_statement": "If the session has an actor and the corpus declares a `dataModelRevision` below 15, every update is refused with `revision-too-old`, nothing written, and every corpus is migrated when the release lands.",
+    "decision_scope": "RFC-063 [R11] (Ruling 3).",
+    "governing_values": [
+      "semantic-integrity",
+      "integrity-of-provenance"
+    ],
+    "project_phase": "formation",
+    "alternatives_considered": "Let an update below the revision proceed without stamping `updatedBy`, since absent already means not stated.",
+    "accepted_costs": "Until a corpus is migrated, srs-web and every MCP server with an actor cannot update it; the cheapest way past the refusal is to drop the actor.",
+    "evidence_refs": [
+      "the-greenman/srs#1107 (RFC-063, accepted 2026-12-21)",
+      "rfcs/rfc-063-identity-anchors.md, Revision 13",
+      "docs/schema/2.0/record.json, note.json, relation.json ($defs/Actor)",
+      "identity/ (the SRS Identity Layer, srs#1108)",
+      "srs-programme vignette ea69f86e (owner ruling, 2026-12-20)"
+    ],
+    "review_trigger": "1. A corpus that cannot be migrated promptly needs attributed writers, such as another group's repository we may write to but do not migrate. *Checked at:* the revision 15 rollout."
+  },
+  "lifecycleState": "accepted",
+  "tags": [
+    "topic:rfc",
+    "cell:attribution",
+    "cell:conformance"
+  ],
+  "createdAt": "2026-12-21T08:51:30.635766617+00:00",
+  "updatedAt": "2026-12-21T08:51:30.894492170+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

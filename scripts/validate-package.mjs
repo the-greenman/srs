@@ -49,7 +49,7 @@ const packageDir = process.argv[2] ?? 'package/spec-authoring-core';
 // history: never rewritten, and filled by the loader's in-memory migration when opened. Pinned to the
 // exact seven published files by path AND sha256, the rule check-srsj-envelope-conformance.mjs follows
 // for the seeds (srs#957 review N3): any other file, or one of these paths with different bytes, is
-// validated like everything else. Never the current version, which is published at revision 12.
+// validated like everything else. Never the current version, which is published at the current revision.
 const FROZEN_LIFECYCLE_SHA256 = '06ed98555a772464f73681cc5812cfa509bcac350395243978bfd0164a33b693';
 const FROZEN_BELOW_REVISION_12 = new Map(
   ['1.0.0', '1.1.0', '1.2.0', '1.2.1', '1.2.2', '1.2.3', '1.2.4'].map((version) => [

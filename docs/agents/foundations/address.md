@@ -2,7 +2,7 @@
 
 > A stable identifier for anything that can be referred to, across document, process and conversation space and across repositories.
 
-Specification: SRS 2.0-draft, data model revision 12. Part of the [SRS specification index](/llms.txt). Up: [Foundations](/agents/foundations.md).
+Specification: SRS 2.0-draft, data model revision 13. Part of the [SRS specification index](/llms.txt). Up: [Foundations](/agents/foundations.md).
 
 A stable identifier for anything that can be referred to, across document, process and conversation space and across repositories. The Address is core (RFC-049): an implementation resolves an Address only within its boundary, the set of repositories the implementation declares; an Address it cannot resolve stays valid.
 
@@ -61,7 +61,7 @@ A write is a separate act. It is applied to exactly one named repository, and no
 
 **[R0]** *(Core)* The `Address` is a core construct: a union of exactly three spaces, `document`, `process` and `conversation`. Every Address MAY carry one optional `repositoryId`, a repository's `manifest.repositoryId` written as a lower-case canonical UUID. A `document`-space Address MUST carry at least one of `containerId` and `recordId`, and MUST NOT carry `fieldId` without `recordId`.
 
-**[R11]** *(Core)* An Address whose `repositoryId` is outside the boundary, whose resolution fails, or whose space the implementation does not support is still a valid Address. Failure to resolve it is a resolution result and MUST NOT make the record, relation or other construct that holds it invalid, and an implementation that rewrites a construct holding an Address MUST write the Address unchanged.
+**[R11]** *(Core)* An Address whose `repositoryId` is outside the boundary, whose resolution fails, or whose space the implementation does not support is still a valid Address. Failure to resolve it is a resolution result and MUST NOT make the record, relation or other construct that holds it invalid, and an implementation that rewrites a construct holding an Address MUST write the Address unchanged. *(Amended by RFC-062.)* A stored `repositoryId` equal to the holding repository's own id is a local reference; a copy that gives the repository a new id rebinds it by writing it absent (RFC-062 [R8]).
 
 **[R12]** *(Core)* Two Addresses are equal when they have the same space, the same `repositoryId` (an absent one standing for the repository that holds the Address, [R13]) and the same identity components; in the `document` space, when `recordId` is present, `containerId` is context and does not take part. A context is still checked when the Address is resolved, so of two equal Addresses the one whose container does not hold the record resolves to `target-not-found` ([R5]): equality says what is named, resolution says whether the context given is right. Address equality says which repository's copy is meant; it does not define record identity, which is the `instanceId` wherever a record is held.
 
@@ -70,7 +70,8 @@ A write is a separate act. It is applied to exactly one named repository, and no
 
 **[R5]** *(Core)* Resolving an Address, or any read an implementation scopes by repository id, has one of these outcomes besides success, each a result of that one resolution:
 - `not-in-boundary`: the repository id is not in the implementation's boundary ([R8]), including an id whose registry entries failed at load ([R15]);
-- `locator-unusable` (only with `ext:registry`): the entry's locator mode or URL scheme is not one the implementation can reach, or it does not lead to a repository;
+- `locator-unusable` (only with `ext:registry`): the entry's locator mode or URL scheme is not one the implementation can reach, or the entry is not `onDemand` and its locator does not lead to a repository;
+- `repository-absent` (only with `ext:registry`): the entry is `onDemand`, its locator's mode and URL scheme are ones the implementation can reach, and it does not lead to a repository, or leads to one that reports a different id ([R18]);
 - `id-mismatch` (only with `ext:registry`): see [R6];
 - `revision-unsupported`: the target repository's `dataModelRevision` is above what the implementation supports, or below it and not migrated;
 - `target-not-found`: the repository resolves but the container, record or field addressed is not in it, or the record is not a member of the given container (RFC-049 Change C);

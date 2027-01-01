@@ -1,0 +1,11 @@
+{
+  "id": "70659ac7-fb8a-4677-a63a-39bfd52a4449",
+  "version": 1,
+  "key": "binds",
+  "namespace": "com.semanticops.identity",
+  "label": "Binds",
+  "description": "Source binding belongs to the target identity: a stamp whose id equals the binding's bound_id resolves to that identity.",
+  "category": "governance",
+  "createdAt": "2026-12-20T18:31:57.947465060+00:00",
+  "$schema": "https://srs.semanticops.com/schema/2.0/relation-type.json"
+}

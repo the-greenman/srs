@@ -34,8 +34,8 @@ version accepts could be written only into the repository where that version res
 the string `"x"` was written in the forward order and brought the other way.
 
 - **Gated from build.729.** A build before srs-rust#1660 (such as `v0.1.0-build.705`) resolves a Field,
-  Vocabulary and Lifecycle by load order, so `fixture-repo/` fails cases 2, 3 and 4 against it. The pinned
-  build (`v0.1.0-build.729`) holds all 14 checks, and `release-drift.yml` runs this check.
+  Vocabulary and Lifecycle by load order, so `fixture-repo/` fails cases 2, 3 and 4 against it. Build 729
+  and later hold all 14 checks, and `release-drift.yml` runs this check against the pinned build.
 - **Case 3 is re-based** if srs#1030 rules that a Field version may not change its contract: use a
   change that rule allows.
 - **Case 6 is owed.** The CLI refuses to write a second definition with the same `id` and `version`

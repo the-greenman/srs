@@ -1,0 +1,42 @@
+{
+  "instanceId": "2b72a821-1db0-4206-a5ab-4b9503ed67b9",
+  "typeId": "6a000004-0000-4000-a000-000000000004",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "rfc-decision",
+  "fieldValues": {
+    "title": "The principal of a write is stated on the stamp, as Actor.onBehalfOf",
+    "decision_date": "2026-12-20",
+    "decision_rationale": "The identity examples (an agent on a chat host acting for several people) showed delegation must be visible to every reader, not only to readers holding the domain. The shape follows OAuth Token Exchange's `act` (RFC 8693). Per-principal ids multiplied bindings and left the stamp silent about delegation.",
+    "decision_statement": "An Actor may carry `onBehalfOf`, the actor it acted for: itself an Actor, one level only, never with the holder's own id. The host that knows the principal supplies it with the session actor, outside any request, and it is stamped wherever the session actor is (`createdBy`, `updatedBy`). It is testimony of whom the act was for, never of entitlement.",
+    "decision_scope": "RFC-063 Change F, [R7] to [R9]; RFC-046 [R1], [R7] and [R8] amended; `dataModelRevision` 15.",
+    "governing_values": [
+      "integrity-of-provenance",
+      "shared-coherence"
+    ],
+    "project_phase": "formation",
+    "alternatives_considered": "Per-principal ids in the identity layer (no SRS change; delegation visible only with the domain). `createdFor`/`updatedFor` beside the stamps (two more properties that could drift from the actor). A delegation chain (no host passes on more than one principal).",
+    "accepted_costs": "An amendment to accepted RFC-046 and a revision step. Third parties' principal ids travel with content that may be public, mitigated by pseudonymous ids. Delegation depth needs a further amendment.",
+    "evidence_refs": [
+      "the-greenman/srs#1107 (RFC-063, accepted 2026-12-21)",
+      "rfcs/rfc-063-identity-anchors.md, Revision 13",
+      "docs/schema/2.0/record.json, note.json, relation.json ($defs/Actor)",
+      "identity/ (the SRS Identity Layer, srs#1108)",
+      "srs-programme vignette a407193e (owner ruling, 2026-12-20)"
+    ],
+    "review_trigger": "1. A host must act for a principal whose identity may not be disclosed to the repository's readers even pseudonymously. *Checked at:* each new agent host integration."
+  },
+  "lifecycleState": "accepted",
+  "tags": [
+    "topic:rfc",
+    "cell:attribution",
+    "cell:identity"
+  ],
+  "createdAt": "2026-12-21T08:51:29.881113271+00:00",
+  "updatedAt": "2026-12-21T08:51:30.141504309+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

@@ -531,6 +531,10 @@ Relations are semantic claims, not ownership. Asserting a relation does not chan
 
 **Attribution (`createdBy`, RFC-046, `dataModelRevision` 9).** Record, Note and Relation may carry an optional `createdBy` Actor: `kind` (`human` or `ai`), a stable opaque `id`, and an optional display `name`. The implementation stamps it when it persists a new instance, from the *session actor* its host supplies outside the request, and never from the request. Do not put `createdBy` in a create payload (above or in `record create`, `note create`): the implementation refuses it with `actor-supplied`. A whole-object update may carry it back only unchanged; any other value is refused with `actor-changed`. Every other operation (update, transition, copy, pack, migrate) preserves it. The remaining diagnostics are `actor-invalid` (the session actor is malformed) and `revision-too-old` (a session with an actor tried to create in a corpus below revision 9, or a copy/unpack/`.srsj` load would put a stamped instance into one). A session with no actor writes unattributed instances; an absent `createdBy` is valid and never inferred. It is testimony, not authority, and affects no validation or discovery result. Each implementation documents how its host supplies the session actor.
 
+**Accepted, not shipped yet: `updatedBy` and `Actor.onBehalfOf` (RFC-063, `dataModelRevision` numbered when it lands).** Record and Note gain `updatedBy`, the writer of the latest change, stamped from the session actor by every update and removed by an update from a session with no actor; an update request's `updatedBy` is ignored, and a create request carrying one is refused with `actor-supplied`. The session actor may carry `onBehalfOf`, the person or agent it acted for, supplied by the host and never by a request; one whose `id` equals the actor's own is `actor-self-delegation`. Until a corpus is migrated to RFC-063's revision, a session with an actor cannot update it (`revision-too-old`). No pinned build implements these yet (srs-rust issue filed on acceptance).
+
+**Linking to a record in another repository (RFC-062, `dataModelRevision` 13).** A relation may carry `sourceRepositoryId` or `targetRepositoryId`, the repository that holds that end; leave out the holder's own id. At most one end may be foreign (`relation-not-local`), and both ids at that end are UUIDs (`relation-foreign-id-malformed`). A foreign end is valid whether or not it resolves. Creating one refuses only on `target-not-found`; other outcomes of resolving the far end (`not-in-boundary`, `locator-unusable`, …) come back as warnings and the relation is written. Only a server started with `--registry` can check the far end; the plain CLI writes the link unchecked and returns `not-in-boundary`. A malformed far id is refused, but build 737 gives that refusal the general code `relation-validation` in `errors[0].code`, as it does for every failed check of a relation (`relation-endpoint-unknown`, `relation-type-unknown`, …); the specific code is only in the message (srs-rust#1794), so branch on `relation-validation` for now. `relation-not-local` and `target-not-found` come back as their own codes, and `repo validate` reports `relation-foreign-id-malformed` under its own. If the far record is deleted later, `repo validate` with both repositories served gives the warning `foreign-endpoint-unresolved`. No traversal steps through a foreign end. A client that matches relations by instance id alone can mistake a foreign end for a local record with the same id: compare the repository id too.
+
 ### Superseding a Record (use `record successor`, not a hand-assembled edge)
 
 Superseding is a compound act: create the replacement, link it, retire the old one. Do **not** hand-assert a `supersedes` relation and edit the ratified record — edit-in-place destroys the audit trail. Use the atomic operation:
@@ -792,7 +796,16 @@ A healthy repo should report empty `declaredButUnsupported` and empty `usedButUn
 
 ### Seeding a New Repository from a Governance Package
 
-Some governance packages ship as a pre-configured `.srsj` seed bundle that carries upstream provenance (the top-level `upstreamPackage` in the manifest, RFC-014 [R7]; older seeds may instead carry the deprecated `meta.upstreamPackage` — read-only fallback, never written, RFC-014 [R9]). After receiving the seed, re-stamp it with the new organization's identity before doing any further work:
+Some governance packages ship as a pre-configured `.srsj` seed bundle that carries upstream provenance (the top-level `upstreamPackage` in the manifest, RFC-014 [R7]; older seeds may instead carry the deprecated `meta.upstreamPackage` — read-only fallback, never written, RFC-014 [R9]). After receiving the seed, re-stamp it with the new organization's identity before doing any further work.
+
+A seed stored below the current `dataModelRevision` opens migrated in memory, and every write on it, `init-new` included, is refused with `migration-required-before-write` (see [Documents below the current revision](#documents-below-the-current-revision)). Migrate it first: run `repo migrations`, apply one needed migration with `repo apply-migration --id <id>`, and repeat until none is needed, because an applied step can make a later one applicable:
+
+```bash
+srs repo migrations --repo <path-to-seed.srsj>
+srs repo apply-migration --id <migration-id> --repo <path-to-seed.srsj>   # repeat until none is needed
+```
+
+Then re-stamp:
 
 ```bash
 srs repo init-new --repo <path-to-seed.srsj> \
@@ -926,6 +939,19 @@ Payload (`oldIdentityId` and `oldIdentityTier` are absent when there was no prio
 `oldIdentityTier` is `0` for a Tier-0 note. A Tier-2 record that is not already a `purpose` type returns an error — manual migration is required in that case.
 
 The command returns an error (`"already a com.semanticops.core/purpose record; no migration needed"`) if the existing `identityInstanceId` already points to a `purpose` record — it does not silently no-op. After migration, run `srs repo validate --repo <path>` to confirm zero diagnostics.
+
+### Documents below the current revision
+
+Opening a `.srsj` whose `dataModelRevision` is below the current one migrates it in memory (srs-rust#1444). The stored file is not changed. Two things follow:
+
+| Code | Where | Meaning |
+|---|---|---|
+| `migrated-in-memory` | Info diagnostic from `repo validate` (on `manifest.json`) | The document is stored at an older revision and was migrated in memory. The message names the stored revision, the current revision and the migrations applied. It is advice, not a failure. |
+| `migration-required-before-write` | error code on every write | The document is only migrated in memory, so a write is refused rather than silently saving it at a newer revision. The stored file stays byte-unchanged. |
+
+To clear both, run `srs repo migrations --repo <path>` to see what is needed, then `srs repo apply-migration --id <id> --repo <path>`, and repeat until none is needed (an applied step can make a later one applicable), then retry the write.
+
+A `.srs` archive opened through the library or the WASM binding is migrated in memory in the same way. The CLI cannot open one with `--repo`, so these commands do not apply to it.
 
 ### Listing All Migrations
 
@@ -1104,7 +1130,7 @@ This is more reliable than `repo diff` for large repos because `changelog list` 
 A registry is a **standalone JSON file**, held outside every repository it lists (`docs/schema/2.0/registry.json`). It is one list of entries by `kind`, and each entry maps an identity to a `locator` in the LOCATOR shape `{mode: local|remote|bundled, path|url|id}`. There are two kinds:
 
 - **`package`.** Identity `packageId` + `packageVersion`. The shipped reader also requires the catalog fields `packageName`, `publisher`, `publishedAt`, `fieldCount` and `typeCount`. It accepts `description`, `tags`, `viewCount`, `schemaCount`, `protocolCount`, `relationTypeCount` and `checksum`.
-- **`repository`.** Identity `id` (the repository's `repositoryId`), plus an optional `readOnly: true`. It is what `srs mcp serve --registry` serves (see **5i**).
+- **`repository`.** Identity `id` (the repository's `repositoryId`), plus an optional `readOnly: true`. It is what `srs mcp serve --registry` serves (see **5i**). RFC-049 Revision 13 adds an optional `onDemand: true` for a repository expected to be away some of the time; the shipped build does not read it yet (srs-rust#1781) and treats such an entry as an ordinary one.
 
 `registryRevision` counts registry shapes: this one is `1`. An absent stamp reads as `0`, a pre-RFC-049 catalog, which the reader brings forward. A stamp above `1` is refused (`registry-revision-unsupported`). A published catalog may also carry `registryId`, `registryName`, `catalogVersion`, `updatedAt` and `homepage`. An operator's own list of repositories carries `entries` only.
 
@@ -1393,7 +1419,8 @@ srs attachment link <instance_id> <document_id> --repo <path> [--pretty]
   "payload": {
     "instanceId": "aaaabbbb-0000-4000-8000-000000000001",
     "documentId": "4c2d9057-3ef5-40ad-a7d0-0a791b1cc782",
-    "sourceRefsCount": 1
+    "sourceRefsCount": 1,
+    "alreadyLinked": false
   }
 }
 ```
@@ -1401,9 +1428,17 @@ srs attachment link <instance_id> <document_id> --repo <path> [--pretty]
 **Validation rules:**
 - `<document_id>` must resolve in `manifest.sourceDocumentIndex` — the command returns `ok: false` if the document has not been indexed yet.
 - `<instance_id>` must be a tier-2 Record in the `instanceIndex` — Notes and TypedRecords are not supported.
-- Linking the same `(record, document)` pair twice returns `ok: false` (idempotent guard).
+- Linking the same `(record, document)` pair twice is a no-op, not an error: it returns `ok: true` with `alreadyLinked: true`, writes nothing and leaves `sourceRefsCount` unchanged, so retrying after a lost response is safe.
 
 The link is stored as a `sourceRef` on the record's `sourceRefs[]` array (not as a Relation edge — see "Relations vs sourceRefs" note above). `sourceRefsCount` in the payload reflects the total number of `sourceRefs` on the record after the operation.
+
+### Unlinking an attachment from a record
+
+```bash
+srs attachment unlink <instance_id> <document_id> --repo <path> [--pretty]
+```
+
+Removes the `attaches` `sourceRef` between the record and the document (the inverse of `attachment link`); the file stays in the repository. The payload is `{instanceId, documentId, refsRemoved, alreadyUnlinked}`. Unlinking a pair that is not linked is a no-op, not an error: it returns `ok: true` with `refsRemoved: 0` and `alreadyUnlinked: true` and writes nothing, so retrying after a lost response is safe. An unknown document or record is still an error.
 
 ### Resolving attachments for a document view
 
@@ -1879,6 +1914,7 @@ Refusals are tool errors carrying a stable `code`, checked in this order:
 | `not-in-boundary` | The named id is not a served repository (also: a read of another repository from a `--repo` server) |
 | `read-only` | A write to a `readOnly` entry |
 | `locator-unusable` | The entry's locator doesn't lead to a repository (no `.srs/`, unreadable manifest, or a `remote` locator) |
+| `repository-absent` | Not shipped yet (srs-rust#1781; RFC-049 Revision 13): an `onDemand` entry whose locator leads to no repository, or to one with a different id. Until then such an entry reports `locator-unusable` or `id-mismatch` |
 | `id-mismatch` | The located repository reports a different `repositoryId` |
 | `revision-unsupported` | The located repository's `dataModelRevision` isn't the one this build reads |
 | `write-not-routed` | A `--repo` server is asked to write to a repository other than its own |
@@ -1945,7 +1981,8 @@ The tool set mirrors the discovery ladder and write workflows in this document. 
 - **`find`** — the deterministic discovery query (ext:discovery): all axes optional and AND-combined (`typeId`, `typeNamespace`, `typeName`, `containerId`, `tag`, `lifecycleState`, `excludeLifecycleStates`, `tier`, `contentMatch`). Serves Tier 2 and Tier 0 (type and lifecycle filters exclude notes). Hits are BM25-ranked with a `score` by default (`rank: false` orders by `instanceId`); `contentMatch` matches every word in any order; `limit` defaults to 25. Hits carry `uri`, `typeId` (absent for notes) and `containerIds`; the reply carries `facets` over the whole match set, so `find {limit:0}` with no filters is the cheap repository map. An unknown type, `typeId` or `containerId` returns zero hits with a `warning:` diagnostic. `fieldFilters` (RFC-056) tests a Tier 2 Record's own field values: each filter names a Field by `fieldId` and carries exactly one of `in`, `notIn`, `range` (`{from?, to?}`, inclusive) or `missing`, and all filters must hold. On the CLI pass one filter per repeatable `--field-filter '<json>'`; MCP `find` and `similar` take a `fieldFilters` array. A filter with a bad shape refuses the query with `query-filter-malformed`, a filter its Field's datatype does not allow with `query-filter-misfit`; a `fieldId` that names no Field returns zero hits with a warning.
 - **`similar`** — `{instanceId, limit? (default 25), ...find filters}`: more-like-this. Find-shaped hits (instanceId, uri, label, type, score) ranked by BM25 overlap with the source's characteristic terms, never the source itself; `typeId`, `typeNamespace`, `typeName`, `containerId`, `tag`, `lifecycleState`, `tier` narrow candidates; no `contentMatch`. Lexical, no embeddings. Same as `srs find --similar`.
 - **`attachment_add`** — `{fileName, content | contentBase64, title?, subdir?, contentType?}`: store a file as a source document (content + `.meta.json` sidecar) and return its `documentId`. Exactly one of `content` (UTF-8 text) or `contentBase64`. Enforces the repository's `attachment_policy` (size / MIME / total): a violating file is a tool error and nothing is written. `full` profile only.
-- **`attachment_link`** — `{instanceId, documentId}`: attach a stored document to a Tier-2 record (`sourceRole: "attaches"`). Unknown document or duplicate link is a tool error. Blocked by the session write guard on a protected record.
+- **`attachment_link`** — `{instanceId, documentId}`: attach a stored document to a Tier-2 record (`sourceRole: "attaches"`). Unknown document is a tool error; linking an already-linked pair is a no-op that writes nothing and returns `alreadyLinked: true`. Blocked by the session write guard on a protected record.
+- **`attachment_unlink`** — `{instanceId, documentId}`: remove the `attaches` sourceRef between a record and a document (the inverse of `attachment_link`); the file stays. Unlinking a pair that is not linked is a no-op that writes nothing and returns `alreadyUnlinked: true`; an unknown document or record is a tool error.
 - **`neighbours`** — `{instanceId, relationType?, direction? (out|in; default both), limit? (default 25, max 100), offset?}`: bounded read of one Record's or Note's relation edges. Returns `total` and a page of `{direction, relationId, relationType, neighbour: {instanceId, uri, label, type}}`, never the neighbour record. Prefer it to the `context` resource for hub records.
 - **`read`** — `{uri}`: any `srs://<repoId>/…` resource (map, navigation, agent-index, tree, record, context, container, view, attachment, type, protocol, relation-types) returned exactly as `resources/read` would, for clients that call tools but not resources (claude.ai relay). Text capped at 96000 bytes: a longer resource is cut with a trailing `[truncated: …]` notice and `structuredContent.truncated: true` (use `find` limit/offset, `tree/{id}`, `container_outline` or `record/{id}` instead). Errors are the resource errors (`-32602`, `-32002`).
 - **`record_create`** — create a typed Tier-2 Record (`type` = `namespace/name`, `fieldValues` keyed by `Field.name` verbatim — read `type_schema` first; its property keys are exactly the carrier keys). Validation is enforced: missing required or unknown fields are rejected with diagnostics and **nothing is written**. Optional `containerId` adds to a container atomically.

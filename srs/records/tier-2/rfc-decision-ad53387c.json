@@ -1,0 +1,41 @@
+{
+  "instanceId": "ad53387c-16f5-4466-8105-f189b124590a",
+  "typeId": "6a000004-0000-4000-a000-000000000004",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "rfc-decision",
+  "fieldValues": {
+    "title": "A foreign relation endpoint is open-world: valid whether or not it resolves",
+    "decision_date": "2026-12-21",
+    "decision_rationale": "RFC-049 [R11] and Portability: a repository must not become invalid on a machine that lacks its neighbours. The strict check moves to write time, where a mistake is cheap to catch, and only the outcome that says the link names nothing in a repository the operator holds refuses.",
+    "decision_statement": "A relation endpoint in another repository is valid whether or not it resolves; the holder's closed-world checks (the dangling-endpoint rule, the instance set) stop at it. A validator that resolves it reports failure as a warning or info, never an error; a write refuses only on `target-not-found`.",
+    "decision_scope": "Validation and writing of a relation's foreign end (RFC-062 Change B, [R4], [R6]). Not traversal, which never steps through a foreign end ([R7]).",
+    "governing_values": [
+      "portability",
+      "local-autonomy"
+    ],
+    "project_phase": "formation",
+    "alternatives_considered": "Require the foreign end to resolve (a repository's validity would depend on which machine checks it). Refuse every write the writer cannot check (a link into an offline or on-demand repository could never be made).",
+    "accepted_costs": "Links into records that no longer exist can accumulate, visible only to a validator that resolves them.",
+    "evidence_refs": [
+      "the-greenman/srs#1106 (RFC-062, accepted 2026-12-21)",
+      "rfcs/rfc-062-cross-repository-relations.md, Revision 10, Decisions",
+      "docs/schema/2.0/relation.json (sourceRepositoryId, targetRepositoryId)",
+      "rfcs/prototypes/rfc-062-063/model.mjs (executable model, 23 scenarios)"
+    ],
+    "review_trigger": "1. Unresolvable cross-repository links accumulate unnoticed: a census of `foreign-endpoint-unresolved` warnings shows growth. *Checked at:* the first multi-repository srs-web, and each dream-cycle census after cross-repository relations ship."
+  },
+  "lifecycleState": "accepted",
+  "tags": [
+    "topic:rfc",
+    "cell:reference",
+    "cell:portability"
+  ],
+  "createdAt": "2026-12-21T08:51:28.756056149+00:00",
+  "updatedAt": "2026-12-21T08:51:29.028853019+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

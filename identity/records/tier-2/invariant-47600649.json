@@ -1,0 +1,20 @@
+{
+  "instanceId": "47600649-b1be-4da3-80cd-be387a7d5715",
+  "typeId": "2a000006-0000-4000-a000-000000000006",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "invariant",
+  "fieldValues": {
+    "invariant_number": "ID-1",
+    "title": "The identity layer never decides validity",
+    "normative_statement": "Resolving a stamp, a domain's membership, and every outcome this specification defines MUST NOT change any stored `createdBy`, MUST NOT make any instance, repository or registry invalid or non-conforming, and MUST NOT be the reason an implementation refuses a read or a write.",
+    "rationale": "A stamp is testimony (RFC-046, rfc-decision-16b20c56). If identity could invalidate records, the same record would be valid on one machine and invalid on another, depending on which domain it could see."
+  },
+  "createdAt": "2026-12-20T14:45:25.746606050+00:00",
+  "updatedAt": "2026-12-20T14:45:25.746611516+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

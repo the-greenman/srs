@@ -1,0 +1,19 @@
+{
+  "instanceId": "ed7c64b1-0b19-462c-a9b6-e9035a907462",
+  "typeId": "2a000004-0000-4000-a000-000000000004",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "concept",
+  "fieldValues": {
+    "canonical_key": "cell:conformance",
+    "title": "Conformance: the rules, and verification",
+    "description": "What every implementation of the identity layer must do is the invariants ID-1 to ID-4. Verifying that a stamp is genuine is not one of them: it is left to signing profiles, each of which can turn a claim into a verified fact for the stamps it covers."
+  },
+  "createdAt": "2026-12-20T16:28:13.175036990+00:00",
+  "updatedAt": "2026-12-20T16:28:13.175043997+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

@@ -1,0 +1,18 @@
+{
+  "instanceId": "ea8bdbd1-7fde-41e0-96ef-72e212d2f0dc",
+  "typeId": "2a000009-0000-4000-a000-000000000009",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "example",
+  "fieldValues": {
+    "title": "A personal domain is lost",
+    "content": "A person's personal domain is the home of their identity and lived only on their laptop, which is lost. In every domain where they are a member, nothing changes: each resolves their stamps from its own record. If the person can restore the repository from any clone, the home is back as it was. If no copy survives, they start a new personal domain and give their identity there the same id. Each domain's steward then points its record at the new home, on evidence the person can still show there: a sign-in or a signing key already bound to that record. No new identity and no succession is needed. What is lost for good is only what the home alone held: bindings no other domain had copied."
+  },
+  "createdAt": "2026-12-20T17:29:19.667351896+00:00",
+  "updatedAt": "2026-12-20T18:15:51.079911154+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

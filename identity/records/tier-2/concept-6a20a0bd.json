@@ -1,0 +1,20 @@
+{
+  "instanceId": "6a20a0bd-a612-4fd6-aed3-c75688cdf926",
+  "typeId": "2a000004-0000-4000-a000-000000000004",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "concept",
+  "fieldValues": {
+    "canonical_key": "id:session-principal",
+    "title": "Sessions bound to a person: the principal of each write",
+    "description": "An agent host that keeps a separate session for each person it talks to already knows, for every write, on whose behalf it is acting: the session's person. The identity layer adopts that. Such a host stamps the agent as the actor and the session's person as its `onBehalfOf` (RFC-063 Change F), so the stamp itself says the agent acted for that person, for any reader. The principal's id is the person's identity id in the domain, never their chat handle or phone number, since the stamp travels with the record: the host reads the domain to turn a sender into that id, and for a sender the domain does not yet know it stamps no principal. A host whose sessions are shared between people cannot know the principal, and leaves `onBehalfOf` absent. A reader resolves the principal as it resolves the actor, and then looks for an `acts-for` in its own domain from the one to the other (ID-4). If there is one, the delegation is **backed**; if not, it is shown as claimed and **unbacked**, never hidden and never refused (ID-1). A host's own approval of a new sender (a pairing code the owner approves, as OpenClaw does) is evidence for the binding of that sender's channel id, and its approver is the affirming steward.",
+    "notes": "Proposed, not yet a rule. Per-principal ids (a separate agent id per agent–person pair) were proposed first and withdrawn when RFC-063 Ruling 1 put the principal on the stamp (owner, 2026-12-20, vignette a407193e). This follows OAuth Token Exchange (RFC 8693): the agent always names itself, never only the person. The host needs read access to the domain repository; a sender bound after their session began gets a principal from their next session."
+  },
+  "createdAt": "2026-12-20T17:08:42.149782930+00:00",
+  "updatedAt": "2026-12-20T18:15:51.197566530+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

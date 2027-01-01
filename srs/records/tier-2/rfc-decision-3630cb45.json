@@ -1,0 +1,39 @@
+{
+  "instanceId": "3630cb45-07e5-445d-bdb5-1863ca0e3cc1",
+  "typeId": "6a000004-0000-4000-a000-000000000004",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "rfc-decision",
+  "fieldValues": {
+    "title": "`irreflexive` tests Address equality, not record identity",
+    "decision_date": "2026-12-21",
+    "decision_rationale": "The Address is what names which copy is meant. A relation between a slice's copy of a record and the origin's copy, such as `derived-from`, is a meaningful claim about two copies, which record identity would forbid on every irreflexive type. Within one repository the two readings coincide, so nothing existing changes.",
+    "decision_statement": "A relation type's `irreflexive` constraint forbids a relation whose two endpoint Addresses are equal (RFC-049 [R12]); a relation between two copies of one record in different repositories is not reflexive.",
+    "decision_scope": "RFC-005 E3 as amended by RFC-062 ([R5]); the `irreflexive` description in `relation-type.json`.",
+    "governing_values": [
+      "semantic-integrity"
+    ],
+    "project_phase": "formation",
+    "alternatives_considered": "Record identity, the `instanceId` alone, as RFC-005 E3 read: forbids meaningful claims between copies.",
+    "accepted_costs": "A slice merged back into its origin can turn a valid cross-repository relation into a reflexive local one; the merge must validate and report it (RFC-062 Change E).",
+    "evidence_refs": [
+      "the-greenman/srs#1106 (RFC-062, accepted 2026-12-21)",
+      "rfcs/rfc-062-cross-repository-relations.md, Revision 10, Decisions",
+      "docs/schema/2.0/relation.json (sourceRepositoryId, targetRepositoryId)",
+      "rfcs/prototypes/rfc-062-063/model.mjs (executable model, 23 scenarios)"
+    ],
+    "review_trigger": "1. A relation type needs to forbid links between copies of one record; then a separate constraint is added, not a change to `irreflexive`. *Checked at:* any proposal for a new relation-type constraint."
+  },
+  "lifecycleState": "accepted",
+  "tags": [
+    "topic:rfc",
+    "cell:assertion"
+  ],
+  "createdAt": "2026-12-21T08:51:29.041113864+00:00",
+  "updatedAt": "2026-12-21T08:51:29.309223173+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}
