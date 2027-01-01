@@ -23,10 +23,10 @@
     "types/binding-3ed3fb95.json"
   ],
   "relationTypes": [
-    "relation-types/acts-for-a7e0f65c.json",
-    "relation-types/holds-role-a10bbfd7.json",
-    "relation-types/binds-70659ac7.json",
-    "relation-types/homed-at-d0632e0a.json"
+    "relation-types/comsemanticopsidentityacts-for-b4c0bf88.json",
+    "relation-types/comsemanticopsidentitybinds-3fbdb27b.json",
+    "relation-types/comsemanticopsidentityholds-role-8df443ff.json",
+    "relation-types/comsemanticopsidentityhomed-at-e7d9473c.json"
   ],
   "views": [],
   "compositions": [],

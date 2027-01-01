@@ -1,7 +1,7 @@
 {
-  "id": "a10bbfd7-ecee-4fa0-a527-f40d47ea1422",
+  "id": "8df443ff-fc99-43bf-a0f5-9862c34d9991",
   "version": 1,
-  "key": "holds-role",
+  "key": "com.semanticops.identity/holds-role",
   "namespace": "com.semanticops.identity",
   "label": "Holds role",
   "description": "Source identity holds the target role. Acting in a role is office: its authority comes from the role, not from any one instruction.",
