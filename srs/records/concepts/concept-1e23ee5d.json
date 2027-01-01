@@ -8,10 +8,10 @@
     "canonical_key": "type:com.semanticops.srs/relation",
     "title": "Relation",
     "description": "A first-class, typed, independently identified assertion between two instances. It is always binary, a source and a target and never a set, and it always reads in one direction: source, relation type, target. Only the forward form is stored; the inverse is derived for display and never written. A Relation is a semantic claim carrying its own provenance, not a container, not ownership, and not a lifecycle act: asserting one never changes a state.",
-    "notes": "Relations are reserved for assertions with semantic consequence. A lightweight prose mention or citation must not be modelled as one (Invariant 17). Relations span tiers, so a Note may be the target of edges from the Records it became.",
+    "notes": "Relations are reserved for assertions with semantic consequence. A lightweight prose mention or citation must not be modelled as one (Invariant 17). Relations span tiers, so a Note may be the target of edges from the Records it became. An endpoint may be an instance in another repository, named by `sourceRepositoryId` or `targetRepositoryId` (RFC-062); the repository that holds the relation makes the claim.",
     "examples": "The canonical seven: `contains`, `depends-on`, `supersedes`, `refines`, `derived-from`, `evidences`, `precedes`."
   },
   "createdAt": "2026-09-05T23:42:08.660012863+00:00",
-  "updatedAt": "2026-09-05T23:45:43.754111697+00:00",
+  "updatedAt": "2026-12-21T08:50:37.794804357+00:00",
   "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
 }

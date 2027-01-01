@@ -1,0 +1,41 @@
+{
+  "instanceId": "8a4e9103-a93e-475b-adfa-b36c8c7bce5d",
+  "typeId": "6a000004-0000-4000-a000-000000000004",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "rfc-decision",
+  "fieldValues": {
+    "title": "Who last changed a Record or Note is stamped, as updatedBy",
+    "decision_date": "2026-12-20",
+    "decision_rationale": "RFC-046 Alt B's trigger, \"no consumer has asked for it\", is met by the identity layer's example of two people asking one agent to work on one record. Repository history holds the writer only when a host commits each actor's changes separately, which the save pass does not, and archives and `.srsj` copies lose it. A Relation's claim cannot change, so it has nothing to stamp.",
+    "decision_statement": "Record and Note carry an optional `updatedBy` Actor beside `updatedAt`, set from the session actor by every update (removed when the session has no actor), left absent at creation, preserved by copies and migrations, and never taken from a request. Relation carries none.",
+    "decision_scope": "RFC-063 Change G, [R6]; RFC-046 Alt B taken up; `dataModelRevision` 15.",
+    "governing_values": [
+      "integrity-of-provenance",
+      "practical-expression"
+    ],
+    "project_phase": "formation",
+    "alternatives_considered": "Leave edits to repository history. A list of every modifier (a revision history under another name, which `rfc-decision-2a1e1590` removed). Reject a mismatched `updatedBy` in an update request (stops no forgery, refuses stale clients).",
+    "accepted_costs": "A session with no actor clears the last writer on every edit. Edits to a relation's annotations stay unattributed. Earlier modifiers are only in history.",
+    "evidence_refs": [
+      "the-greenman/srs#1107 (RFC-063, accepted 2026-12-21)",
+      "rfcs/rfc-063-identity-anchors.md, Revision 13",
+      "docs/schema/2.0/record.json, note.json, relation.json ($defs/Actor)",
+      "identity/ (the SRS Identity Layer, srs#1108)",
+      "srs-programme vignette a407193e (owner ruling, 2026-12-20)"
+    ],
+    "review_trigger": "1. A consumer needs transition history or field-level audit (`rfc-decision-2a1e1590`'s return trigger): that calls for a redesigned history, not a longer `updatedBy`. 2. A consumer needs to know who annotated a relation. *Checked at:* each request for audit or history features."
+  },
+  "lifecycleState": "accepted",
+  "tags": [
+    "topic:rfc",
+    "cell:attribution"
+  ],
+  "createdAt": "2026-12-21T08:51:30.262526724+00:00",
+  "updatedAt": "2026-12-21T08:51:30.522376357+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

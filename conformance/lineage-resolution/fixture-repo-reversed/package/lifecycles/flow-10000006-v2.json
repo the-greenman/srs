@@ -1,0 +1,47 @@
+{
+  "id": "10000006-0000-4000-8000-000000000006",
+  "version": 2,
+  "namespace": "com.example.lineage",
+  "name": "flow",
+  "states": [
+    {
+      "id": "10000060-0000-4000-8000-000000000060",
+      "version": 1,
+      "namespace": "com.example.lineage",
+      "key": "draft",
+      "label": "draft",
+      "isInitial": true
+    },
+    {
+      "id": "10000062-0000-4000-8000-000000000062",
+      "version": 1,
+      "namespace": "com.example.lineage",
+      "key": "review",
+      "label": "review"
+    },
+    {
+      "id": "10000061-0000-4000-8000-000000000061",
+      "version": 1,
+      "namespace": "com.example.lineage",
+      "key": "done",
+      "label": "done",
+      "isFinal": true
+    }
+  ],
+  "transitions": [
+    {
+      "id": "89118317-d07f-4253-b429-2714b0b19915",
+      "name": "draft-review",
+      "from": "draft",
+      "to": "review"
+    },
+    {
+      "id": "07a1f2b5-831d-471e-a654-f8e5d2bdd777",
+      "name": "review-done",
+      "from": "review",
+      "to": "done"
+    }
+  ],
+  "initialState": "draft",
+  "createdAt": "2026-11-13T00:00:00Z"
+}

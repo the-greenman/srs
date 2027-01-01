@@ -8,14 +8,16 @@
  * and each expected warning as a message substring). `$NAME` is substituted from the `ids` table.
  * A scenario with `pending` is not run; it must name its srs-rust issue.
  *
- * Bite pass: the runner then alters one expected error code and one expected warning in memory and
- * requires the run to fail, so the check cannot pass vacuously (guards-bite discipline).
+ * It then runs cross-repository-scenarios.json (RFC-062, srs#1112) the same way. An `mcp` step goes
+ * to `srs mcp serve` with a registry of two repositories, because only a server has a boundary.
+ *
+ * Bite pass: the runner then alters expectations of both files in memory and requires the run to fail, so the check cannot pass vacuously (guards-bite discipline).
  *
  *   export $(node scripts/fetch-pinned-srs.mjs)
  *   node tests/relation-conformance/run.mjs
  */
 import { spawnSync } from "child_process";
-import { cpSync, mkdtempSync, readFileSync, rmSync } from "fs";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "fs";
 import { tmpdir } from "os";
 import { dirname, join, resolve } from "path";
 import { fileURLToPath } from "url";
@@ -25,6 +27,7 @@ const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const DIR = join(REPO, "conformance/relations");
 const SRS = await resolveSrsCli();
 const loaded = JSON.parse(readFileSync(join(DIR, "scenarios.json"), "utf8"));
+const crossing = JSON.parse(readFileSync(join(DIR, "cross-repository-scenarios.json"), "utf8"));
 
 const sub = (doc, v) =>
   typeof v === "string"
@@ -43,6 +46,40 @@ function srs(repo, args, stdin) {
     return { ok: false, parseFailure: `${r.status} ${r.stderr || r.stdout}` };
   }
 }
+
+/** One tool call to a server holding `repo` (the default) and the fixture again as $ELSEWHERE. */
+function served(doc, repo, tmp, { tool, arguments: args }) {
+  const other = join(tmp, "elsewhere");
+  cpSync(join(DIR, "fixture-repo"), other, { recursive: true });
+  const manifest = JSON.parse(readFileSync(join(other, "manifest.json"), "utf8"));
+  writeFileSync(join(other, "manifest.json"), JSON.stringify({ ...manifest, repositoryId: doc.ids.ELSEWHERE }, null, 2));
+  const entry = (id, path) => ({ kind: "repository", id, locator: { mode: "local", path } });
+  const registry = join(tmp, "registry.json");
+  writeFileSync(registry, JSON.stringify({ registryRevision: 1, entries: [entry(doc.ids.HERE, repo), entry(doc.ids.ELSEWHERE, other)] }));
+  const input = [
+    { id: 0, method: "initialize", params: { protocolVersion: "2024-11-05", capabilities: {}, clientInfo: { name: "relation-conformance", version: "1" } } },
+    { method: "notifications/initialized" },
+    { id: 1, method: "tools/call", params: { name: tool, arguments: args } },
+  ].map((m) => JSON.stringify({ jsonrpc: "2.0", ...m }) + "\n").join("");
+  const r = spawnSync(SRS, ["mcp", "serve", "--registry", registry, "--default", doc.ids.HERE], { encoding: "utf8", input, timeout: 30000 });
+  try {
+    const { result } = r.stdout.trim().split("\n").map((l) => JSON.parse(l)).find((m) => m.id === 1);
+    const body = result.structuredContent;
+    return result.isError ? { ok: false, errors: [body], diagnostics: [body.message] } : { ok: true, payload: body };
+  } catch {
+    return { ok: false, parseFailure: `${r.status} ${r.stderr || r.stdout}` };
+  }
+}
+
+/** Partial match: the keys given, null = absent, arrays of the same length. */
+const matches = (got, want) =>
+  want === null
+    ? got === undefined || got === null
+    : Array.isArray(want)
+      ? Array.isArray(got) && got.length === want.length && want.every((w, i) => matches(got[i], w))
+      : typeof want === "object"
+        ? Boolean(got) && typeof got === "object" && Object.entries(want).every(([k, w]) => matches(got[k], w))
+        : got === want;
 
 function validate(repo) {
   const env = srs(repo, ["repo", "validate"]);
@@ -78,17 +115,20 @@ function run(doc) {
         } else console.log(`  - ${sc.id}: pending ${sc.pending.issue}`);
         continue;
       }
-      const repo = join(tmp, sc.id);
+      const own = join(tmp, sc.id);
+      const repo = join(own, "repo");
+      mkdirSync(own);
       cpSync(join(DIR, "fixture-repo"), repo, { recursive: true });
       const bad = [];
       sc.steps.forEach((step, i) => {
-        const s = sub(doc, step);
-        const env = srs(repo, s.cli, s.stdin);
+        const s = sub({ ids: { ...doc.ids, TMP: own } }, step);
+        const env = s.mcp ? served(doc, repo, own, s.mcp) : srs(s.repo ?? repo, s.cli, s.stdin);
         const want = s.expect ?? {};
         if (env.parseFailure) return bad.push(`step ${i + 1}: no JSON (${env.parseFailure.slice(0, 120)})`);
         if (want.ok !== undefined && env.ok !== want.ok) bad.push(`step ${i + 1}: ok=${env.ok}, expected ${want.ok}`);
         if (want.errorCode !== undefined && env.errors?.[0]?.code !== want.errorCode) bad.push(`step ${i + 1}: error code ${env.errors?.[0]?.code}, expected ${want.errorCode}`);
         if (want.diagnosticIncludes !== undefined && !(env.diagnostics ?? []).some((m) => String(m).includes(want.diagnosticIncludes))) bad.push(`step ${i + 1}: no diagnostic contains ${JSON.stringify(want.diagnosticIncludes)}`);
+        if (want.payload !== undefined && !matches(env.payload, want.payload)) bad.push(`step ${i + 1}: payload ${JSON.stringify(env.payload)?.slice(0, 400)}, expected ${JSON.stringify(want.payload)}`);
       });
       if (sc.afterValidate) checkValidate(repo, sub(doc, sc.afterValidate), bad, "after");
       if (bad.length) {
@@ -103,22 +143,28 @@ function run(doc) {
 }
 
 console.log("srs#180 — relation-layer conformance");
-const failures = run(loaded);
+let failures = run(loaded);
+console.log("srs#1112 — cross-repository relations (RFC-062)");
+failures += run(crossing);
 
 console.log("bite: altered expectations must fail");
 const altered = structuredClone(loaded);
 altered.scenarios.find((s) => s.id === "dangling-target-refused").steps[0].expect.errorCode = "altered-code";
 altered.baseline.warnings = ["lifecycle-advisory-relation-unsatisfied: altered"];
+const alteredCrossing = structuredClone(crossing);
+const stepsOf = (id) => alteredCrossing.scenarios.find((s) => s.id === id).steps;
+stepsOf("inside-the-boundary-missing-target-refused")[1].expect.errorCode = "altered-code";
+stepsOf("deleting-a-local-record-keeps-the-link-to-its-namesake")[3].expect.payload.relations = [];
 const origErr = console.error;
 const origLog = console.log;
 console.error = () => {};
 console.log = () => {};
-const biteFailures = run(altered);
+const biteFailures = [run(altered), run(alteredCrossing)];
 console.error = origErr;
 console.log = origLog;
 let exit = failures ? 1 : 0;
-if (biteFailures < 2) {
-  console.error(`  ✗ bite: only ${biteFailures} of 2 altered expectations failed the run`);
+if (biteFailures.some((n) => n < 2)) {
+  console.error(`  ✗ bite: only ${biteFailures.join(" and ")} of 2 altered expectations in each file failed the run`);
   exit = 1;
-} else console.log("  ✓ bite: both altered expectations failed the run");
+} else console.log("  ✓ bite: the altered expectations of both files failed the run");
 process.exit(exit);

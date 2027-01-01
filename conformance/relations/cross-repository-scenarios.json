@@ -1,0 +1,155 @@
+{
+  "$comment": "Cross-repository relation scenarios (RFC-062, dataModelRevision 13; srs#1112), run by the same runner as scenarios.json. `steps` and `afterValidate` read as there, with three additions. `expect.payload` is a partial match on what the operation returned: an object is matched on the keys given, null means absent, and an array must have the same length. An `mcp` step (`tool`, `arguments`) is made against a server whose registry holds the fixture (the default) and a second copy of it under the id $ELSEWHERE, so both hold records with the same instance ids; a `cli` step has no registry, so $ELSEWHERE is outside its boundary. `repo` names another repository for the step; $TMP is the scenario's own directory.",
+  "ids": {
+    "ALPHA": "493949aa-de32-4863-8ce7-c8d9b3021b71",
+    "BETA": "632d2992-42db-4a82-9fc6-d5028326810e",
+    "GAMMA": "691f5e64-b30f-42c5-a8c8-aed44559550c",
+    "HERE": "0b000000-0000-4000-8000-000000000001",
+    "ROOT_CONTAINER": "0b000000-0000-4000-8000-000000000001",
+    "ELSEWHERE": "0b0000aa-0000-4000-8000-0000000000aa",
+    "ELSEWHERE_UPPER": "0B0000AA-0000-4000-8000-0000000000AA",
+    "NOWHERE": "0b0000ff-0000-4000-8000-0000000000ff"
+  },
+  "baseline": {
+    "errors": 0,
+    "warnings": ["lifecycle-advisory-relation-unsatisfied: record '$BETA'"]
+  },
+  "scenarios": [
+    {
+      "id": "foreign-id-not-a-uuid-refused",
+      "rule": "RFC-062 [R1], [R6]",
+      "description": "A foreign end whose repository id or instance id is not a UUID is refused (relation-foreign-id-malformed).",
+      "steps": [
+        {
+          "cli": ["relation", "create"],
+          "stdin": { "relationType": "evidences", "sourceInstanceId": "$ALPHA", "targetInstanceId": "$BETA", "targetRepositoryId": "not-a-uuid" },
+          "expect": { "ok": false, "errorCode": "relation-validation", "diagnosticIncludes": "relation-foreign-id-malformed" }
+        },
+        {
+          "cli": ["relation", "create"],
+          "stdin": { "relationType": "evidences", "sourceInstanceId": "$ALPHA", "targetInstanceId": "not-a-uuid", "targetRepositoryId": "$ELSEWHERE" },
+          "expect": { "ok": false, "errorCode": "relation-validation", "diagnosticIncludes": "relation-foreign-id-malformed" }
+        },
+        { "cli": ["relation", "list"], "expect": { "ok": true, "payload": { "relations": [] } } }
+      ]
+    },
+    {
+      "id": "two-foreign-ends-refused",
+      "rule": "RFC-062 [R2], [R6]",
+      "description": "A relation with both ends in another repository is refused (relation-not-local).",
+      "steps": [
+        {
+          "cli": ["relation", "create"],
+          "stdin": { "relationType": "evidences", "sourceInstanceId": "$ALPHA", "sourceRepositoryId": "$ELSEWHERE", "targetInstanceId": "$BETA", "targetRepositoryId": "$ELSEWHERE" },
+          "expect": { "ok": false, "errorCode": "relation-not-local" }
+        }
+      ]
+    },
+    {
+      "id": "own-id-written-absent-other-id-lower-case",
+      "rule": "RFC-062 [R1], [R3]",
+      "description": "The holder's own id is written as absent, and another repository's in lower case.",
+      "steps": [
+        {
+          "cli": ["relation", "create"],
+          "stdin": { "relationType": "evidences", "sourceInstanceId": "$ALPHA", "sourceRepositoryId": "$HERE", "targetInstanceId": "$BETA", "targetRepositoryId": "$ELSEWHERE_UPPER" },
+          "expect": { "ok": true, "payload": { "relation": { "sourceRepositoryId": null, "targetRepositoryId": "$ELSEWHERE" } } }
+        }
+      ]
+    },
+    {
+      "id": "outside-the-boundary-written-with-warning-and-valid",
+      "rule": "RFC-062 [R4], [R5], [R6], [R10]",
+      "description": "A link to a repository outside the boundary is written with the warning not-in-boundary, whichever end is foreign; validation then reports no error and no new warning. The second link joins two copies of one record under an irreflexive type, which is no self-reference. A read gives the foreign end's repository id.",
+      "steps": [
+        {
+          "cli": ["relation", "create"],
+          "stdin": { "relationType": "evidences", "sourceInstanceId": "$NOWHERE", "sourceRepositoryId": "$ELSEWHERE", "targetInstanceId": "$BETA" },
+          "expect": { "ok": true, "payload": { "diagnosticsStructured": [{ "severity": "warning", "code": "not-in-boundary" }] } }
+        },
+        {
+          "cli": ["relation", "list"],
+          "expect": { "ok": true, "payload": { "relations": [{ "sourceInstanceId": "$NOWHERE", "sourceRepositoryId": "$ELSEWHERE", "targetInstanceId": "$BETA", "targetRepositoryId": null }] } }
+        },
+        {
+          "cli": ["relation", "create"],
+          "stdin": { "relationType": "supersedes", "sourceInstanceId": "$ALPHA", "targetInstanceId": "$ALPHA", "targetRepositoryId": "$ELSEWHERE" },
+          "expect": { "ok": true }
+        }
+      ],
+      "afterValidate": {
+        "errors": 0,
+        "warnings": ["lifecycle-advisory-relation-unsatisfied: record '$BETA'"]
+      }
+    },
+    {
+      "id": "inside-the-boundary-missing-target-refused",
+      "rule": "RFC-062 [R6]",
+      "description": "With the other repository served, a link to a record it holds is written with no warning, and a link to a record it does not hold is refused with target-not-found and writes nothing.",
+      "steps": [
+        {
+          "mcp": { "tool": "relation_create", "arguments": { "relationType": "evidences", "sourceInstanceId": "$BETA", "sourceRepositoryId": "$ELSEWHERE", "targetInstanceId": "$GAMMA" } },
+          "expect": { "ok": true, "payload": { "sourceRepositoryId": "$ELSEWHERE", "diagnostics": null } }
+        },
+        {
+          "mcp": { "tool": "relation_create", "arguments": { "relationType": "evidences", "sourceInstanceId": "$NOWHERE", "sourceRepositoryId": "$ELSEWHERE", "targetInstanceId": "$GAMMA" } },
+          "expect": { "ok": false, "errorCode": "target-not-found" }
+        },
+        { "cli": ["relation", "list"], "expect": { "ok": true, "payload": { "relations": [{ "sourceInstanceId": "$BETA" }] } } }
+      ]
+    },
+    {
+      "id": "deleting-a-local-record-keeps-the-link-to-its-namesake",
+      "rule": "RFC-062 [R9]",
+      "description": "Deleting a local record removes the links it is an end of, and leaves a link to the record with the same id in another repository.",
+      "steps": [
+        {
+          "cli": ["relation", "create"],
+          "stdin": { "relationType": "evidences", "sourceInstanceId": "$ALPHA", "sourceRepositoryId": "$ELSEWHERE", "targetInstanceId": "$BETA" },
+          "expect": { "ok": true }
+        },
+        {
+          "cli": ["relation", "create"],
+          "stdin": { "relationType": "evidences", "sourceInstanceId": "$ALPHA", "targetInstanceId": "$GAMMA", "targetRepositoryId": "$ELSEWHERE" },
+          "expect": { "ok": true }
+        },
+        {
+          "cli": ["record", "delete", "$ALPHA"],
+          "expect": { "ok": true, "payload": { "cascadedRelations": [{ "sourceInstanceId": "$ALPHA", "sourceRepositoryId": null }] } }
+        },
+        {
+          "cli": ["relation", "list"],
+          "expect": { "ok": true, "payload": { "relations": [{ "sourceInstanceId": "$ALPHA", "sourceRepositoryId": "$ELSEWHERE" }] } }
+        }
+      ]
+    },
+    {
+      "id": "slice-decides-by-the-local-end",
+      "rule": "RFC-062 [R8], [R11]",
+      "description": "A slice holding Alpha carries Alpha's link into another repository whole, omits Beta's link to the Alpha held elsewhere, and lists neither as cut.",
+      "steps": [
+        {
+          "cli": ["relation", "create"],
+          "stdin": { "relationType": "evidences", "sourceInstanceId": "$ALPHA", "targetInstanceId": "$BETA", "targetRepositoryId": "$ELSEWHERE" },
+          "expect": { "ok": true }
+        },
+        {
+          "cli": ["relation", "create"],
+          "stdin": { "relationType": "evidences", "sourceInstanceId": "$BETA", "targetInstanceId": "$ALPHA", "targetRepositoryId": "$ELSEWHERE" },
+          "expect": { "ok": true }
+        },
+        { "cli": ["container", "members", "add", "$ROOT_CONTAINER", "$ALPHA"], "expect": { "ok": true } },
+        {
+          "cli": ["--container", "$ROOT_CONTAINER", "slice", "export", "$TMP/slice.srs"],
+          "expect": { "ok": true, "payload": { "relationCount": 1, "externalRelationRefCount": 0 } }
+        },
+        { "cli": ["archive", "unpack", "--target", "$TMP/slice", "$TMP/slice.srs"], "expect": { "ok": true } },
+        {
+          "cli": ["relation", "list"],
+          "repo": "$TMP/slice",
+          "expect": { "ok": true, "payload": { "relations": [{ "sourceInstanceId": "$ALPHA", "sourceRepositoryId": null, "targetInstanceId": "$BETA", "targetRepositoryId": "$ELSEWHERE" }] } }
+        }
+      ]
+    }
+  ]
+}

@@ -96,7 +96,12 @@ env:
   # registry migration. It refuses revision-11 data and build.680 refuses
   # revision-12 data, so the corpus migration and this bump land together
   # (srs#1027). Builds 696 to 704 carry the same support but stayed drafts.
-  SRS_RUST_CLI_TAG: v0.1.0-build.705
+  # `v0.1.0-build.737` (srs-rust f0ffe83) carries srs-rust#1791 and #1793: dataModelRevision 13
+  # (RFC-062, a relation may name an endpoint in another repository) and the
+  # rfc062-cross-repository-relations registry migration, a re-stamp. Build 729 refuses
+  # revision-13 data and 737 refuses revision-12 data, so the corpus migration and this bump land
+  # together (srs#1112). Build 736 cannot migrate identity/, which borrows srs/package.
+  SRS_RUST_CLI_TAG: v0.1.0-build.737
 
 jobs:
   check-release-drift:
@@ -169,6 +174,12 @@ jobs:
           SRS_CLI_PATH: /tmp/srs-cli/srs
         run: node scripts/check-gallery-conformance.mjs
 
+      - name: Run identity spec check (srs#1108)
+        working-directory: srs
+        env:
+          SRS_CLI_PATH: /tmp/srs-cli/srs
+        run: node scripts/identity-spec.mjs --check
+
       # The programme repository conformance check moved with the programme repo itself
       # (srs#786): the-greenman/srs-programme is a published repo with its own `validate`
       # CI workflow (scripts/check-programme-conformance.mjs there), not checked here.
@@ -187,3 +198,43 @@ jobs:
           SRS_CLI_PATH: /tmp/srs-cli/srs
         run: node tests/arrangement-storage/run.mjs
 
+      # RFC-055 Change B conformance (srs#1031, srs#1098): a LINEAGE reference resolves to the
+      # highest installed version, in both load orders. A build that falls back to load order
+      # fails here.
+      - name: Run RFC-055 LINEAGE resolution scenarios (#1098)
+        working-directory: srs
+        env:
+          SRS_CLI_PATH: /tmp/srs-cli/srs
+        run: node tests/lineage-resolution/run.mjs
+
+      # Relation-layer conformance (srs#180) and links into another repository (RFC-062, srs#1112).
+      - name: Run relation scenarios (#180, #1112)
+        working-directory: srs
+        env:
+          SRS_CLI_PATH: /tmp/srs-cli/srs
+        run: node tests/relation-conformance/run.mjs
+
+      # Rollout unit 1 (srs#1093; srs-programme decision 97d244a4, design v7 J3). The comparison
+      # needs the pinned binary, so it runs here, where that binary is fetched and checksummed.
+      # With no candidate engine it compares the pinned build with itself and must report zero;
+      # the external corpora are cloned fresh at the fixed commits in corpora.json. The difference
+      # reports are kept as an artifact.
+      - name: Run the render comparison (#1093)
+        working-directory: srs
+        env:
+          SRS_CLI_PATH: /tmp/srs-cli/srs
+        run: node scripts/compare-renders.mjs --report-dir /tmp/render-comparison
+
+      - name: Run the render comparison bite test (#1093)
+        working-directory: srs
+        env:
+          SRS_CLI_PATH: /tmp/srs-cli/srs
+        run: node tests/render-comparison/run.mjs
+
+      - name: Keep the render comparison reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: render-comparison-reports
+          path: /tmp/render-comparison
+          if-no-files-found: ignore

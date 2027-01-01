@@ -1,0 +1,20 @@
+{
+  "instanceId": "0ad80daf-03c8-4963-9bc9-478a9185726a",
+  "typeId": "2a000004-0000-4000-a000-000000000004",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "concept",
+  "fieldValues": {
+    "canonical_key": "cell:portability",
+    "title": "Portability: changing provider, moving domain",
+    "description": "An identity must not be trapped by where it signed in or where it belongs. Because the home issues the identity's own id, a person who leaves GitHub keeps their identity and binds their new provider's id to it; stamps made under the old id keep resolving. The id never names its home, and every domain the person belongs to holds its own record of them, so **a home can be lost, rebuilt or left without anything else changing**: the other domains go on resolving from their own records, and a new home issues the same id. Each domain then moves its record's home to the new one, on evidence the person controls (a sign-in or a key already bound to their record there). The old home's cooperation is welcome but never required. Where two domains know one person under different ids, either can bind the other's id to its own record: a domain is one more issuer of ids.",
+    "notes": "Proposed, not yet a rule. Learned from AT Protocol and ActivityPub: an identity whose id contains its server (a Matrix id, an ActivityPub URL) cannot move without leaving its old stamps behind, while one whose id only points at its current home (an AT Protocol DID) can. Open: whether an identity carries a key only the person holds, as AT Protocol's rotation keys do, so that the home's own record of a person also needs the person and not only its steward; and whether a cooperating old home records a pointer to the new one (ActivityPub's `movedTo`)."
+  },
+  "createdAt": "2026-12-20T16:28:13.236603469+00:00",
+  "updatedAt": "2026-12-20T18:15:51.019749624+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

@@ -1,0 +1,20 @@
+{
+  "instanceId": "8a83720a-c3a9-420d-aa6f-4ca6f72ec04d",
+  "typeId": "2a000006-0000-4000-a000-000000000006",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "invariant",
+  "fieldValues": {
+    "invariant_number": "ID-2",
+    "title": "A resolved stamp is shown as claimed",
+    "normative_statement": "An implementation that shows a stamp as resolved to an identity MUST present it as the identity the stamp claims, and MUST NOT present it as verified unless a signing profile has verified it. Where it shows the identity's name and the stamp's own `name` differs, the stamp's name MUST remain available.",
+    "rationale": "Resolution matches strings, so it cannot tell a genuine stamp from a copied id."
+  },
+  "createdAt": "2026-12-20T14:45:25.927216697+00:00",
+  "updatedAt": "2026-12-20T14:45:25.927221881+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

@@ -1,0 +1,20 @@
+{
+  "instanceId": "4cd82be2-3af4-4732-a593-60a9da9cd26d",
+  "typeId": "2a000006-0000-4000-a000-000000000006",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "invariant",
+  "fieldValues": {
+    "invariant_number": "ID-4",
+    "title": "Agency and office are read from the domain, never from the stamp",
+    "normative_statement": "An implementation MUST read whom an identity acts for, and which roles it holds, only from the domain's `acts-for` and `holds-role` relations, never from a stamp's `name` or `id` text.",
+    "rationale": "Stamps are configured by hosts. Office has to come from a record the steward controls (rfc-decision-16b20c56: testimony is promoted into office only by verification)."
+  },
+  "createdAt": "2026-12-20T14:45:26.154221239+00:00",
+  "updatedAt": "2026-12-20T14:45:26.154224360+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

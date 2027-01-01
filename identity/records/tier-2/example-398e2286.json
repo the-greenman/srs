@@ -1,0 +1,18 @@
+{
+  "instanceId": "398e2286-4e49-424f-a1c6-298f28ffe07d",
+  "typeId": "2a000009-0000-4000-a000-000000000009",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "example",
+  "fieldValues": {
+    "title": "Signing in to srs-web with GitHub for the first time",
+    "content": "srs-web stamps `github:the-greenman`. The domain has no binding for it, so srs-web offers to create an identity: it proposes an `identity` record (human) with that id bound, on the evidence of the GitHub sign-in. The owner is the steward, so the proposal is accepted at once and the identity is active."
+  },
+  "createdAt": "2026-12-20T16:28:13.296049876+00:00",
+  "updatedAt": "2026-12-20T16:28:13.296058182+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

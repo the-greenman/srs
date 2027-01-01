@@ -1,0 +1,19 @@
+{
+  "instanceId": "cb04b1a6-6568-4355-a195-047d1a8a0b8c",
+  "typeId": "2a000004-0000-4000-a000-000000000004",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "concept",
+  "fieldValues": {
+    "canonical_key": "part:relational",
+    "title": "Relational: how an identity connects",
+    "description": "How an identity connects to other things: identities that turn out to be one, the domain it belongs to, the ids hosts issue for it, and the claims made about it, including whom an agent acts for."
+  },
+  "createdAt": "2026-12-20T16:28:12.813583139+00:00",
+  "updatedAt": "2026-12-20T16:28:12.813587939+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

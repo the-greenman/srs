@@ -1,0 +1,42 @@
+{
+  "instanceId": "aea9ba67-ea51-4a0e-b6e6-2019b8e29717",
+  "typeId": "6a000004-0000-4000-a000-000000000004",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "rfc-decision",
+  "fieldValues": {
+    "title": "A relation has at most one foreign end, and it may be either end",
+    "decision_date": "2026-12-21",
+    "decision_rationale": "A repository holds claims about its own content, and with forward-only storage a link in either direction needs either end to be foreign. A claim with no local end would make a repository a third-party annotation store, which RFC-049 D5 keeps out. Restricting relation types or requiring an actor would add exceptions the owner ruled against: attribution is never required for validity (`rfc-decision-16b20c56`).",
+    "decision_statement": "A relation has at most one endpoint in another repository, and it may be the source or the target. A relation with two foreign ends is invalid (`relation-not-local`). Every installed relation type may cross, `contains` and `precedes` included, and no actor is required on a cross-repository relation (owner rulings, 2026-12-20).",
+    "decision_scope": "RFC-062 [R2], Change A; RFC-062 Open Questions 1 and 2 as ruled.",
+    "governing_values": [
+      "local-autonomy",
+      "shared-coherence"
+    ],
+    "project_phase": "formation",
+    "alternatives_considered": "Both ends foreign (third-party annotation repositories). Only the target foreign (an inbound link from a foreign source could not be stored). A list of relation types allowed to cross. A required `createdBy` on a cross-repository relation.",
+    "accepted_costs": "A third party cannot record a link between two records it does not hold; a cross-repository `contains` or `precedes` adds nothing to the holder's tree or chain.",
+    "evidence_refs": [
+      "the-greenman/srs#1106 (RFC-062, accepted 2026-12-21)",
+      "rfcs/rfc-062-cross-repository-relations.md, Revision 10, Decisions",
+      "docs/schema/2.0/relation.json (sourceRepositoryId, targetRepositoryId)",
+      "rfcs/prototypes/rfc-062-063/model.mjs (executable model, 23 scenarios)",
+      "srs-programme vignette ddd4133e (owner rulings, 2026-12-20)"
+    ],
+    "review_trigger": "1. A real need for a third-party annotation repository linking two foreign records; then reconsidered against RFC-049 D5. *Checked at:* the first request for such a repository."
+  },
+  "lifecycleState": "accepted",
+  "tags": [
+    "topic:rfc",
+    "cell:repository",
+    "cell:assertion"
+  ],
+  "createdAt": "2026-12-21T08:51:29.323416638+00:00",
+  "updatedAt": "2026-12-21T08:51:29.589336471+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

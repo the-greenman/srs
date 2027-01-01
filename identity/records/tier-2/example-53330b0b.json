@@ -1,0 +1,18 @@
+{
+  "instanceId": "53330b0b-8bc9-43c3-9051-a0947e0706ae",
+  "typeId": "2a000009-0000-4000-a000-000000000009",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "example",
+  "fieldValues": {
+    "title": "One person in three domains",
+    "content": "A person keeps a personal domain as the home of their identity, and works in a community building's domain and an organisation's domain. Each of those holds its own record of the person, with the same id their home issued, affirmed by its own steward, so a stamp with that id resolves in all three. The person's agent is a separate matter in each: the building's steward also affirms a record for the agent and an `acts-for` to the person's record, so there the agent's writes resolve as the agent acting for the person. The organisation admits the person and not their agent: there the same stamp shows a known person, an unknown actor, and a delegation the organisation does not back."
+  },
+  "createdAt": "2026-12-20T17:08:42.665347086+00:00",
+  "updatedAt": "2026-12-20T18:15:50.287315308+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

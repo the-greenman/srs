@@ -1,0 +1,70 @@
+{
+  "$comment": "Design v7 G4, the closed list of output differences. The ledger srs#1060 is its source; adding a line is the owner's decision (J5 rule 4, ledger rule 3), so this file changes only in a PR that cites that decision.",
+  "source": "srs-programme source-documents/containers-and-sections-design-v7-approved.md, G4",
+  "lines": [
+    {
+      "n": 1,
+      "difference": "A missing View is a validation error, not a silent baseline."
+    },
+    {
+      "n": 2,
+      "difference": "A discovery section with no scope renders the repository, even when a container is passed."
+    },
+    {
+      "n": 3,
+      "difference": "A discovery section with explicit scope and no container is an error."
+    },
+    {
+      "n": 4,
+      "difference": "Below the first level, `contains` children take the section's order, as the first level does today, not always the default rule."
+    },
+    {
+      "n": 5,
+      "difference": "A `contains` child removed by a type filter promotes its children at every level."
+    },
+    {
+      "n": 6,
+      "difference": "A heading field that is carried but empty gives no heading; an ineligible field falls to `heading.else`."
+    },
+    {
+      "n": 7,
+      "difference": "A View that today \"does not fit\" renders the rows it can, not the baseline."
+    },
+    {
+      "n": 8,
+      "difference": "Navigation shows a container's entries in its own order and depth, only inside its home, and no longer merges them with `contains` children."
+    },
+    {
+      "n": 9,
+      "difference": "Tier 0 notes appear in JSON."
+    },
+    {
+      "n": 10,
+      "difference": "The JSON shape changes to the tree of part F. Compared through a mapping (J3)."
+    },
+    {
+      "n": 11,
+      "difference": "A container's scope follows `home`. It grows wherever a home is set and was not declared before, for export, for `find --container` and for membership tests. Each case is in the migration report."
+    },
+    {
+      "n": 12,
+      "difference": "Orphan entries and loops are validation errors, not repaired on load."
+    },
+    {
+      "n": 13,
+      "difference": "The document title comes from `title`, not from a five-step fallback."
+    },
+    {
+      "n": 14,
+      "difference": "A part that pointed at a container the repository does not have is in no document."
+    },
+    {
+      "n": 15,
+      "difference": "A record reached today only through `contains` from the navigation, and listed in no container, is reached through `unfiled`. A container with several possible homes leaves the menu until one is chosen."
+    },
+    {
+      "n": 16,
+      "difference": "A child container with no position is not rendered inline at the end of its parent. It is listed under \"Also here\"."
+    }
+  ]
+}

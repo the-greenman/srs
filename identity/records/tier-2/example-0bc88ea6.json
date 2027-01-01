@@ -1,0 +1,18 @@
+{
+  "instanceId": "0bc88ea6-34fd-4390-a172-d99720f301af",
+  "typeId": "2a000009-0000-4000-a000-000000000009",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "example",
+  "fieldValues": {
+    "title": "Writing to a repository whose domain is someone else's",
+    "content": "A person and their agent are given write access to a repository kept by another group, whose domain they have not joined. They may want either of two things, and the two go to different places.\n\n**A claim about one of the group's records** (it is relevant, they endorse it, it answers something of theirs) needs no write access. The person keeps it in their own repository, as a relation pointing at the group's record (RFC-062). The group's repository is not touched; the group can read those links or ignore them. A claim about two of the group's records is a record of the person's own with one relation to each, since a relation may have only one end elsewhere.\n\n**A change to one of the group's records** has to land in the group's repository, and that repository and its history are the record of it; a second copy kept at home is a second ledger of the same events and proves nothing to anyone else. What the change looks like depends on which host does the writing. Through the group's own host (their web editor or relay), the group's sign-in issues the id, and the writer cannot choose it. Pushing from their own machine, their own host stamps what it is configured with: the agent, acting for the person, under the ids their own home issued. SRS accepts the write either way, since identity never refuses one, and access is the git host's business. Read in the person's own domain, those stamps resolve and the delegation is backed. Read in the group's domain, they resolve to no one, until the group's steward admits the person; then the earlier stamps resolve too, and the agent stays unknown unless it is admitted as well. The person becomes the record's last writer (`updatedBy`). Nothing stops a pusher from stamping someone else's id, the steward's included, so a group that takes pushes from outside needs a signing profile, or can believe only the stamps its own hosts made."
+  },
+  "createdAt": "2026-12-20T18:50:59.543984248+00:00",
+  "updatedAt": "2026-12-20T21:17:50.667094960+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "10000004-0000-4000-8000-000000000004",
+  "namespace": "com.example.lineage",
+  "name": "title",
+  "version": 1,
+  "description": "title",
+  "aiGuidance": {
+    "purpose": "Fixture field title."
+  },
+  "fieldType": {
+    "datatype": "string"
+  },
+  "createdAt": "2026-11-13T00:00:00Z"
+}

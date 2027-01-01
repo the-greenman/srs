@@ -1,0 +1,14 @@
+{
+  "instanceId": "dd00c2f6-c4ee-41ad-a1db-3b653e99c51e",
+  "typeId": "3c000001-0000-4000-a000-000000000001",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.core",
+  "typeName": "purpose",
+  "fieldValues": {
+    "statement": "RFC-055 Change B fixture",
+    "title": "LINEAGE resolution conformance fixture"
+  },
+  "createdAt": "2026-12-09T08:25:11.602852042+00:00",
+  "updatedAt": "2026-12-09T08:25:11.602852042+00:00",
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

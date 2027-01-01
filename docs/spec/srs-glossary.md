@@ -11,6 +11,15 @@
 **Key**: record:concepts/ai-guidance
 
 
+### Actor
+
+**Definition**: Who performed an act: a `kind` (`human` or `ai`), a stable opaque `id`, an optional display `name`, and optionally `onBehalfOf`, the actor it acted for, one level only. Record, Note and Relation carry it as `createdBy`; Record and Note also as `updatedBy`, the writer of the latest change (RFC-046, RFC-063). The implementation stamps it from the session actor its host supplies, never from a request. It is testimony, never authority: it affects no validity.
+
+**Notes**: SRS never reads meaning into `id`; an identity layer, such as the SRS Identity Layer (`identity/`), says what an id stands for (RFC-063 [R1], [R2]). A host should issue ids it never reuses (RFC-063 [R5]).
+
+**Key**: record:concepts/actor
+
+
 ### Address
 
 **Definition**: A stable identifier for anything that can be referred to, across document, process and conversation space and across repositories. The Address is core (RFC-049): an implementation resolves an Address only within its boundary, the set of repositories the implementation declares; an Address it cannot resolve stays valid.
@@ -464,7 +473,7 @@ The nine Parts read front to back, each presupposing what came before it:
 
 **Definition**: A first-class, typed, independently identified assertion between two instances. It is always binary, a source and a target and never a set, and it always reads in one direction: source, relation type, target. Only the forward form is stored; the inverse is derived for display and never written. A Relation is a semantic claim carrying its own provenance, not a container, not ownership, and not a lifecycle act: asserting one never changes a state.
 
-**Notes**: Relations are reserved for assertions with semantic consequence. A lightweight prose mention or citation must not be modelled as one (Invariant 17). Relations span tiers, so a Note may be the target of edges from the Records it became.
+**Notes**: Relations are reserved for assertions with semantic consequence. A lightweight prose mention or citation must not be modelled as one (Invariant 17). Relations span tiers, so a Note may be the target of edges from the Records it became. An endpoint may be an instance in another repository, named by `sourceRepositoryId` or `targetRepositoryId` (RFC-062); the repository that holds the relation makes the claim.
 
 **Examples**: The canonical seven: `contains`, `depends-on`, `supersedes`, `refines`, `derived-from`, `evidences`, `precedes`.
 

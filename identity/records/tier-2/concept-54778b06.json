@@ -1,0 +1,19 @@
+{
+  "instanceId": "54778b06-839e-4087-9b1b-77b1840491a0",
+  "typeId": "2a000004-0000-4000-a000-000000000004",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.spec",
+  "typeName": "concept",
+  "fieldValues": {
+    "canonical_key": "part:individual",
+    "title": "Individual: one identity on its own",
+    "description": "What an identity is by itself: how it changes, the id it is known by, how it is described, and what it claims to have made. Nothing on this layer depends on any other identity or on the domain's rules."
+  },
+  "createdAt": "2026-12-20T16:28:12.584383975+00:00",
+  "updatedAt": "2026-12-20T16:28:12.584393644+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "claude-code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}
