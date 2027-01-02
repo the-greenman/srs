@@ -2,7 +2,7 @@
 
 # RFC-014: Import Tracking & Package Binding
 
-**Status**: Accepted (Revision 4)
+**Status**: Accepted (Revision 6)
 **Affects**: `Package`, `PackageRef`, `UpstreamPackage` in the Distribution Group; `ext:import-tracking` (repository-level divergence reporting); schema `manifest.json`
 **Author**: Peter Brownell (from issue the-greenman/srs#107)
 **Date**: 2026-07-02
@@ -19,6 +19,7 @@
 | 3 | 2026-07-02 | Address Revision 2 review findings: correct Change B (packageId already exists — update description, not add field); fix schema item (3) to cover both local and external modes; explicitly state upstreamPackage is not added to required array; add R4a (external-mode packageId MUST, behavioral); rewrite R6 to union resolution semantics with Invariant 50 inlined (removes per-version scoping and "created under that version"); fix R9 "invalid" → "non-conformant" with tool behavior clause and version-based end condition; add R10 (packageId linkage rule between upstreamPackage and PackageRef); add R1 read-time-validator exemption; add R4 offline fallback clause; add schema changes rows (5)(6)(7) for packageRefs, packageRef-singular fate, and packageName; update Change E ConflictRecord note to "not yet normative"; add [RESOLVED] markers; add manifest-only-validator exemption to Change C fallback; add conformance fixture structure specification. |
 | 4 | 2026-07-02 | Address Revision 3 review findings: add R10 manifest-only-validator exemption; add R10 rationale; label muDemocracy.org fixture reference informational. Zero blocking findings — RFC accepted. |
 | 5 | 2026-07-07 | Accepted; spec records authored in srs/srs (ext:import-tracking extension record, Invariants 83–84); schema changes applied to docs/schema/2.0/manifest.json. |
+| 6 | 2026-12-08 | Door 3 revision executing srs-programme decision b7ce7400 (owner session 2026-12-07, option A; principle 85dedac1): add R11, the primary package always lives at `package/package.json`, and a conforming validator reports any other `packageRef.path` as `primary-package-path-not-default`; `path` keeps its meaning for `packageRefs` entries. Description-only schema change, no shape change, no `dataModelRevision`. |
 
 ---
 
@@ -188,6 +189,8 @@ A divergence detected at the repository level SHOULD update `ImportRecord.confli
 > **[R9]** During a transition period, tools MUST read both `manifest.upstreamPackage` and `manifest.meta.upstreamPackage`, preferring the top-level location. A manifest that carries values at both locations is non-conformant (R7 prohibits writing `meta.upstreamPackage`; a manifest in that state is a migration error). A tool encountering both locations MUST treat this as a migration error: read the top-level value, silently ignore `meta.upstreamPackage`, and on next write complete the migration per the Migration section. The transition period ends when RFC-014 reaches 'Accepted' status and the conformance fixtures under `conformance/import-tracking/` are committed in RFC-014 format, or no later than the release of the first SRS tooling version that formally declares RFC-014 as stable; at that point, implementations MUST stop writing `meta.upstreamPackage` and MUST treat any manifest carrying it as requiring migration.
 
 > **[R10]** When `manifest.upstreamPackage` is set, there MUST exist at least one entry in `manifest.packageRefs` (or `manifest.packageRef`) whose `packageId` matches `manifest.upstreamPackage.packageId`. A manifest where no `PackageRef` entry's `packageId` matches `upstreamPackage.packageId` MUST be reported as a validation error. Manifest-only validators MAY skip this check when no `PackageRef` entry carries `packageId` (i.e., all local-mode entries predate RFC-014 and omit the field), and SHOULD report the repository state as indeterminate rather than emitting a validation error in that case.
+
+> **[R11]** (Revision 6; decision b7ce7400) When `manifest.packageRef.mode` is `"local"`, the singular `packageRef` names the primary package, which MUST live at `package/package.json`. Its `path` MUST be omitted or equal `package/package.json`. A conforming validator MUST report any other value as an error with the code `primary-package-path-not-default`, naming the value found. `path` keeps its meaning for `packageRefs` entries, which name sub-packages at their own boundary directories, and for `mode: "remote"` it is not used.
 
 ---
 

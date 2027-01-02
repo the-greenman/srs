@@ -147,7 +147,7 @@
         },
         "path": {
           "type": "string",
-          "description": "Relative path to the package directory or package.json (local mode)."
+          "description": "Local mode. For the singular packageRef (the primary package) the path is omitted or is package/package.json, the one place a primary package lives; any other value is reported as primary-package-path-not-default (RFC-014 Revision 6). For a packageRefs entry it is the relative path to that sub-package's directory or package.json."
         },
         "packageId": {
           "type": "string",
