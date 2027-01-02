@@ -1,7 +1,7 @@
 {
-  "id": "70659ac7-fb8a-4677-a63a-39bfd52a4449",
+  "id": "3fbdb27b-9e13-4ce3-9f73-be6888fe5452",
   "version": 1,
-  "key": "binds",
+  "key": "com.semanticops.identity/binds",
   "namespace": "com.semanticops.identity",
   "label": "Binds",
   "description": "Source binding belongs to the target identity: a stamp whose id equals the binding's bound_id resolves to that identity.",
